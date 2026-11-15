@@ -1,0 +1,95 @@
+---
+title: Gym Bud
+description: A local-first Flutter gym app that plans today's session from your real training history, the equipment where you stand, and how rested each muscle group is.
+template: splash
+hero:
+  title: Train what's behind. Skip what's tired.
+  tagline: Gym Bud plans today's workout from your own history, the equipment at the gym you're standing in, and each muscle group's fatigue. Then it runs the session, set by set. No account, no server. Your data stays on the phone.
+  actions:
+    - text: Download / Quickstart
+      link: /gym-bud/guides/getting-started/
+      icon: right-arrow
+      variant: primary
+    - text: Explore Features
+      link: '#features'
+      variant: secondary
+---
+
+import { Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import PhoneShowcase from '../../components/PhoneShowcase.astro';
+
+<div class="gb-specs">
+	<div><b>10</b><span>muscle groups with weekly set targets</span></div>
+	<div><b>12</b><span>beam width of the session planner</span></div>
+	<div><b>52</b><span>seed exercises · 28 equipment items</span></div>
+	<div><b>0<em>accounts</em></b><span>SQLite on device, JSON in and out</span></div>
+</div>
+
+<p class="gb-kicker" id="features">Inside the app</p>
+
+## Three screens do the work
+
+<PhoneShowcase />
+
+<p class="gb-kicker">Core pillars</p>
+
+## How it's built
+
+<CardGrid>
+	<Card title="Plans around real constraints" icon="random">
+		A STRIPS-style planner runs a beam search over the exercise catalog. It looks for the session that most
+		reduces each group's deficit against its weekly target. Groups that are still fatigued are left out, and so
+		is any exercise needing equipment the current gym doesn't have.
+		[How planning works →](/gym-bud/guides/workout-planning/)
+	</Card>
+	<Card title="Knows where you are" icon="seti:pipeline">
+		On launch, a GPS fix is matched to the nearest saved gym inside its radius (default 100 m), and that
+		gym's equipment list drives the plan. You can always pick a gym by hand, or choose "Sem equipamentos"
+		for a bodyweight-only session.
+	</Card>
+	<Card title="Runs the session for you" icon="seti:clock">
+		Log by reps or by time, with ±2.5 kg and ±5 s adjusters. Smart rest picks the length for you. Every
+		timer is stored as a timestamp in the database, so closing the app or rebooting the phone loses nothing.
+		[Tracking guide →](/gym-bud/guides/tracking-and-metrics/)
+	</Card>
+	<Card title="Yours, offline, portable" icon="document">
+		Drift on SQLite with versioned migrations (schema v3). There is no network code and no login. One JSON
+		format covers the seed data, backups and imports, and an import only ever adds data.
+		[Data schemas →](/gym-bud/reference/data-schemas/)
+	</Card>
+</CardGrid>
+
+<p class="gb-kicker">Quickstart</p>
+
+## Build it from source
+
+Gym Bud is distributed as source for now. You need a Flutter SDK with Dart 3.13 or newer. Android, iOS and Linux targets are in the repo.
+
+<Steps>
+
+1. Clone the repository and fetch dependencies.
+
+   ```sh
+   git clone https://github.com/Kreusch-Leo/gym-bud.git
+   cd gym-bud
+   flutter pub get
+   ```
+
+2. Generate the Drift database code.
+
+   ```sh
+   dart run build_runner build
+   ```
+
+3. Run on a connected device or emulator, or build a release APK with the bundled script.
+
+   ```sh
+   flutter run
+   # or
+   ./build_android.sh            # release APK
+   ./build_android.sh appbundle  # Play Store AAB
+   ```
+
+</Steps>
+
+More detail, including first-run setup of gyms and equipment, is in [Getting started](/gym-bud/guides/getting-started/).

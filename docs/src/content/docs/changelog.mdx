@@ -1,0 +1,56 @@
+---
+title: Changelog
+description: Changes to Gym Bud, newest first, taken from the git history.
+---
+
+Entries come from the commit history on `main`, newest first. The app has no tagged releases yet, so each entry is a commit.
+
+<p class="gb-kicker">2026-11-10 · e6c0425</p>
+
+## Workout overview, completion screen and calendar history
+
+### Features
+
+- **Workout overview** before starting: estimated duration, the exercise list, and **Iniciar** / **Reiniciar** / **Continuar · N%**.
+- **Completion screen**: summary of exercises, time and estimated calories, a perceived-effort prompt, and a weight field with a live BMI gauge.
+- **History calendar**: a monthly calendar of training days and a weekly summary (workouts, duration, ≈ kcal).
+
+### UI/UX Improvements
+
+- Confetti on finishing a workout.
+- **Hoje** now opens the overview first instead of jumping straight into the active workout.
+- **Concluir** on the completion screen returns to the start, and **Próximo** opens the history with the saved workout marked.
+- New widget test covering the full flow: overview → session → completion → history.
+
+<p class="gb-kicker">2026-11-10 · fdc57f3</p>
+
+## Effort, restart and estimates (schema v3)
+
+### Features
+
+- **Perceived effort** stored per workout (`Muito difícil` / `Na medida` / `Muito fácil`). Database schema v3 adds `Workouts.effort`, with a migration that keeps existing workouts.
+- **Restart** an active workout: same exercises and targets, sets cleared, clock reset.
+- **Estimates**: session duration from sets × (work + rest), and calories from MET 5 × body weight × hours.
+- The JSON backup now carries `effort`.
+
+### UI/UX Improvements
+
+- Calories formatted with one decimal below 10 kcal.
+- BMI categories moved into the shared data layer so every screen uses the same rule.
+
+<p class="gb-kicker">2026-11-10 · 846ec5e</p>
+
+## Initial release: local-first Gym Bud
+
+### Features
+
+- **Session planner** balancing weekly volume per muscle group, with fatigue and equipment-aware adaptation.
+- **Exercise and equipment catalog** with the seed loaded on first launch.
+- **Gyms** with GPS coordinates, radius and equipment, plus manual selection.
+- **Active workout** with **Tempo** and **Repetições** modes, smart rest, and timers that survive restarts.
+- **Body metrics** with BMI and charts.
+- **JSON backup** export and import.
+
+<p class="gb-kicker">Fixes</p>
+
+No bug-fix commits have been recorded yet. Fixes will be listed here when they land.

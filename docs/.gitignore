@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.astro/
+
+# The root .gitignore ignores any "reference" folder; keep the docs one.
+!src/content/docs/reference/

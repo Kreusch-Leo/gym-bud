@@ -1,0 +1,291 @@
+/* Athletic Telemetry — matte carbon surfaces, volt lime + cyan readouts. */
+
+:root {
+	--gb-volt: #a3e635;
+	--gb-volt-hi: #bef264;
+	--gb-cyan: #38bdf8;
+	--gb-carbon-0: #0b0d10;
+	--gb-carbon-1: #13171d;
+	--gb-carbon-2: #1a2028;
+	--gb-line: #262e39;
+	--gb-muted: #8a95a5;
+	--gb-display: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+	--gb-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+
+	--sl-font: var(--gb-display);
+	--sl-font-mono: var(--gb-mono);
+
+	--sl-color-accent-low: #1f2c0c;
+	--sl-color-accent: var(--gb-volt);
+	--sl-color-accent-high: #d9f99d;
+	--sl-color-white: #f2f5f8;
+	--sl-color-gray-1: #dbe1e8;
+	--sl-color-gray-2: #b4bdc9;
+	--sl-color-gray-3: var(--gb-muted);
+	--sl-color-gray-4: #4d5766;
+	--sl-color-gray-5: var(--gb-line);
+	--sl-color-gray-6: var(--gb-carbon-1);
+	--sl-color-black: var(--gb-carbon-0);
+	--sl-color-bg-nav: rgb(11 13 16 / 0.86);
+	--sl-color-bg-sidebar: var(--gb-carbon-0);
+	--sl-color-hairline: var(--gb-line);
+	--sl-color-hairline-light: #1d232c;
+	--sl-color-text-accent: var(--gb-volt-hi);
+}
+
+:root[data-theme='light'] {
+	--gb-carbon-0: #f6f8f4;
+	--gb-carbon-1: #ffffff;
+	--gb-carbon-2: #eef2ea;
+	--gb-line: #d6dccf;
+	--gb-muted: #5b6573;
+	--sl-color-accent-low: #e7f6c8;
+	--sl-color-accent: #3f6212;
+	--sl-color-accent-high: #2c4510;
+	--sl-color-white: #0b0d10;
+	--sl-color-gray-1: #1a2028;
+	--sl-color-gray-2: #333c48;
+	--sl-color-gray-3: #5b6573;
+	--sl-color-gray-4: #8a95a5;
+	--sl-color-gray-5: #d6dccf;
+	--sl-color-gray-6: #eef2ea;
+	--sl-color-gray-7: #f6f8f4;
+	--sl-color-black: #ffffff;
+	--sl-color-bg-nav: rgb(255 255 255 / 0.9);
+	--sl-color-bg-sidebar: #f6f8f4;
+	--sl-color-text-accent: #3f6212;
+}
+
+/* Headings: tight geometric display. */
+.sl-markdown-content :is(h1, h2, h3, h4),
+h1#_top,
+.hero h1 {
+	font-family: var(--gb-display);
+	letter-spacing: -0.02em;
+	font-weight: 700;
+}
+.sl-markdown-content h2 {
+	padding-top: 0.25rem;
+	border-top: 1px solid var(--sl-color-hairline);
+	margin-top: 2.5rem;
+}
+
+/* Numbers are telemetry: tabular everywhere they line up. */
+table,
+code,
+kbd,
+.gb-num {
+	font-variant-numeric: tabular-nums;
+}
+.gb-num {
+	font-family: var(--gb-mono);
+}
+
+.sl-markdown-content :not(pre) > code {
+	background: var(--sl-color-accent-low);
+	color: var(--sl-color-text-accent);
+	border: 0;
+	border-radius: 4px;
+	padding: 0.1em 0.35em;
+}
+
+.sl-markdown-content table {
+	display: table;
+	width: 100%;
+	font-size: var(--sl-text-sm);
+}
+.sl-markdown-content th {
+	font-family: var(--gb-mono);
+	text-transform: uppercase;
+	font-size: 0.72rem;
+	letter-spacing: 0.08em;
+	color: var(--sl-color-gray-3);
+}
+
+/* Header: a thin volt rule under the nav. */
+header.header {
+	backdrop-filter: blur(10px);
+	border-bottom: 1px solid var(--sl-color-hairline);
+	box-shadow: inset 0 -1px 0 0 color-mix(in srgb, var(--gb-volt) 25%, transparent);
+}
+.site-title {
+	font-family: var(--gb-display);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+}
+
+/* Sidebar current page: volt bar instead of a filled pill. */
+nav.sidebar a[aria-current='page'] {
+	background: linear-gradient(90deg, var(--sl-color-accent-low), transparent);
+	color: var(--sl-color-text-accent);
+	box-shadow: inset 3px 0 0 var(--sl-color-accent);
+	font-weight: 600;
+}
+
+/* Cards and asides as elevated carbon panels. */
+.card,
+.sl-markdown-content .starlight-aside {
+	border-radius: 10px;
+}
+.card {
+	background: var(--gb-carbon-1);
+	border-color: var(--sl-color-hairline);
+}
+
+/* ---------- Splash page ---------- */
+
+[data-has-hero] .page {
+	background:
+		radial-gradient(60rem 30rem at 85% -10%, color-mix(in srgb, var(--gb-cyan) 10%, transparent), transparent 70%),
+		radial-gradient(50rem 30rem at 0% 0%, color-mix(in srgb, var(--gb-volt) 9%, transparent), transparent 70%),
+		var(--sl-color-black);
+}
+[data-has-hero] .page::before {
+	/* Faint telemetry grid. */
+	content: '';
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background-image:
+		linear-gradient(var(--sl-color-hairline-light) 1px, transparent 1px),
+		linear-gradient(90deg, var(--sl-color-hairline-light) 1px, transparent 1px);
+	background-size: 48px 48px;
+	mask-image: linear-gradient(to bottom, black, transparent 38rem);
+	opacity: 0.6;
+}
+
+.hero {
+	position: relative;
+}
+.hero h1 {
+	font-size: clamp(2.4rem, 6vw, 4.2rem);
+	line-height: 1.02;
+}
+.hero .tagline {
+	color: var(--sl-color-gray-2);
+	max-width: 36rem;
+}
+.hero .sl-link-button.primary {
+	background: var(--gb-volt);
+	border-color: var(--gb-volt);
+	color: #0b0d10;
+	font-weight: 700;
+}
+.hero .sl-link-button.primary:hover {
+	background: var(--gb-volt-hi);
+}
+.hero .sl-link-button.secondary {
+	border-color: var(--sl-color-gray-4);
+}
+
+/* Section kicker used across the splash page. */
+.gb-kicker {
+	font-family: var(--gb-mono);
+	font-size: 0.75rem;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--gb-cyan);
+	margin-bottom: 0.25rem;
+}
+:root[data-theme='light'] .gb-kicker {
+	color: #0369a1;
+}
+
+/* Spec strip of hard numbers under the hero. */
+.gb-specs {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+	gap: 1px;
+	background: var(--sl-color-hairline);
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: 10px;
+	overflow: hidden;
+	margin: 0 0 2rem;
+}
+.gb-specs > div {
+	background: var(--gb-carbon-1);
+	padding: 0.9rem 1rem;
+}
+.gb-specs b {
+	display: block;
+	font-family: var(--gb-mono);
+	font-size: 1.6rem;
+	font-weight: 600;
+	color: var(--sl-color-white);
+	font-variant-numeric: tabular-nums;
+	line-height: 1.1;
+}
+.gb-specs b em {
+	font-style: normal;
+	color: var(--sl-color-accent);
+	font-size: 0.95rem;
+	margin-left: 0.15rem;
+}
+.gb-specs span {
+	font-size: 0.8rem;
+	color: var(--sl-color-gray-3);
+}
+
+/* Roadmap milestone tracker. */
+.gb-track {
+	display: grid;
+	gap: 0.75rem;
+	margin-top: 1rem;
+}
+.gb-track > div {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 0.15rem 0.9rem;
+	align-items: baseline;
+	background: var(--gb-carbon-1);
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: 8px;
+	padding: 0.8rem 1rem;
+	margin: 0;
+}
+.gb-track .gb-state {
+	grid-row: span 2;
+	font-family: var(--gb-mono);
+	font-size: 0.7rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--gb-state, var(--sl-color-gray-3));
+	min-width: 5.5rem;
+}
+.gb-track .gb-state::before {
+	content: '';
+	display: inline-block;
+	width: 0.45rem;
+	height: 0.45rem;
+	margin-right: 0.45rem;
+	border-radius: 50%;
+	background: currentColor;
+	vertical-align: 0.05rem;
+}
+.gb-track .active .gb-state::before {
+	box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 25%, transparent);
+}
+.gb-track strong {
+	color: var(--sl-color-white);
+}
+.gb-track p {
+	margin: 0;
+	grid-column: 2;
+	color: var(--sl-color-gray-2);
+	font-size: var(--sl-text-sm);
+}
+.gb-track .done {
+	--gb-state: var(--gb-volt);
+}
+.gb-track .active {
+	--gb-state: var(--gb-cyan);
+}
+.gb-track .next {
+	--gb-state: var(--sl-color-gray-3);
+}
+:root[data-theme='light'] .gb-track .done {
+	--gb-state: #4d7c0f;
+}
+:root[data-theme='light'] .gb-track .active {
+	--gb-state: #0369a1;
+}
