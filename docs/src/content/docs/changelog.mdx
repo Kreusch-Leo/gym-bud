@@ -5,6 +5,29 @@ description: Changes to Gym Bud, newest first, taken from the git history.
 
 Entries come from the commit history on `main`, newest first. The app has no tagged releases yet, so each entry is a commit.
 
+<p class="gb-kicker">Unreleased</p>
+
+## New workout flow: day's workout, routines by group, editing and Prepare-se
+
+### Features
+
+- **Hoje**: a compact location chip, a highlighted **TREINO DO DIA** card (groups, ≈ min, exercises, sets, **Ver treino**) and **Foco por grupo**: Peito, Costas, Pernas, Ombros, Braços and Abdômen, each with **Iniciante** (4), **Intermediário** (6) and **Avançado** (8) routines built from the exercises the location supports.
+- **Overview editing** before and during a workout: drag to reorder, **⇄** swap for an exercise of the same main group that fits the location, remove.
+- **Prepare-se**: 15 s countdown before the first set when starting or restarting, with **Começar agora** to skip.
+
+### UI/UX Improvements
+
+- Overview with a large header (routine or groups, ≈ min, exercises), exercise thumbnails and **Continuar** · N% concluído.
+- Exercise and rest screens restyled to match the new mockups; behaviour unchanged.
+
+## Exercise catalog with bundled animations (schema v4)
+
+### Features
+
+- **96-exercise seed catalog** (the 52 existing plus 44 new), each with a WebP animation bundled in `assets/exercises/`.
+- **Bundled media**: `mediaPath` and the JSON `media` field accept `asset:assets/exercises/<slug>.webp`; import keeps it and export writes it back. One `ExerciseMedia` widget shows asset, file or a placeholder icon on every screen with media.
+- **Schema v4** migration applies the new catalog additively in one transaction: new exercises are added, existing ones only gain the animation when they had no media. Nothing is deleted or overwritten.
+
 <p class="gb-kicker">2026-11-10 · e6c0425</p>
 
 ## Workout overview, completion screen and calendar history

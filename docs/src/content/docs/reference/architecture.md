@@ -24,7 +24,7 @@ Gym Bud is about 5,200 lines of Dart (excluding generated code) in a single Flut
 flowchart LR
   subgraph Device
     GPS[(GPS)] --> LOC[LocationController<br/>locating · gps · manual · unknown]
-    DB[(SQLite<br/>Drift schema v3)] --> REPO[Repositories<br/>Catalog · Gym · Workout · Metrics]
+    DB[(SQLite<br/>Drift schema v4)] --> REPO[Repositories<br/>Catalog · Gym · Workout · Metrics]
     REPO -->|watch streams| PROV[Riverpod providers]
     LOC --> SUG[suggestionProvider]
     PROV -->|catalog · gyms · last 30 days| SUG
@@ -91,12 +91,13 @@ Kill the app mid-rest and reopen it, and the countdown resumes at the right seco
 
 ## Migrations
 
-`schemaVersion` is **3**. Drift's `MigrationStrategy` upgrades in place:
+`schemaVersion` is **4**. Drift's `MigrationStrategy` upgrades in place:
 
 | From | Change |
 | --- | --- |
 | v1 → v2 | Tracking modes: `trackingMode` on exercises; `mode`, `targetReps`, `targetSeconds`, `targetWeightKg` on workout exercises. `Workouts` is rebuilt (fixed rest columns replaced by `restCustomSec` and `timerEndsAt`), and `WorkoutSets` gains `durationSec`, with `reps` becoming optional |
 | v2 → v3 | `effort` column on `Workouts` |
+| v3 → v4 | No schema change. The seed catalog is applied additively in one transaction: new exercises and equipment are added by name, existing exercises only get the bundled animation when their `mediaPath` is empty. Muscle groups and mode of existing exercises are left alone |
 
 `PRAGMA foreign_keys = ON` runs on every open, so deleting a workout or exercise cascades to its links and sets.
 
@@ -105,7 +106,7 @@ Kill the app mid-rest and reopen it, and the countdown resumes at the right seco
 | File | Covers |
 | --- | --- |
 | `test/planner_test.dart` | Empty history, equipment feasibility, fatigue exclusion, balance goal, every adaptation strategy |
-| `test/data_test.dart` | Seed, tracking modes and rest, smart rest, v1 and v2 migrations, backup round-trip and rejection, BMI, estimates, restart and effort |
+| `test/data_test.dart` | Seed, tracking modes and rest, smart rest, v1, v2 and v3 migrations, seed assets on disk, backup round-trip (bundled media included) and rejection, BMI, estimates, restart and effort |
 | `test/active_workout_screen_test.dart` | Step-by-step session UI, rest and timers |
 | `test/workout_flow_test.dart` | Overview → session → completion → history |
 

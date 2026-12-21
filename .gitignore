@@ -48,3 +48,8 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Gerador de animações de exercícios
+tool/exercise_anim/.venv/
+tool/exercise_anim/out/
+tool/exercise_anim/__pycache__/

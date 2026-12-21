@@ -5,6 +5,8 @@ import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_bud/core/effort.dart';
+import 'package:gym_bud/core/exercise_media.dart';
+import 'package:gym_bud/core/muscle_group.dart';
 import 'package:gym_bud/core/tracking_mode.dart';
 import 'package:gym_bud/data/backup.dart';
 import 'package:gym_bud/data/database.dart';
@@ -23,8 +25,13 @@ void main() {
     addTearDown(db.close);
     final exercises = await CatalogRepository(db).watchExercises().first;
     final equipment = await CatalogRepository(db).watchEquipment().first;
-    expect(exercises, hasLength(52));
+    expect(exercises, hasLength(96));
     expect(equipment, hasLength(28));
+    expect(
+      exercises.map((e) => e.exercise.mediaPath),
+      everyElement(startsWith(assetMediaPrefix)),
+      reason: 'todo exercício do seed vem com animação empacotada',
+    );
     // Equipamento granular e lista estrita por exercício.
     expect(
       equipment.map((e) => e.name),
@@ -44,6 +51,12 @@ void main() {
       final ids = [exercises[0].exercise.id, exercises[1].exercise.id];
 
       final id = await repo.start(exerciseIds: ids);
+      expect(
+        (await repo.byId(id))!.restEndsAt,
+        isNotNull,
+        reason: 'treino com exercícios abre no "Prepare-se"',
+      );
+      await repo.setRestEndsAt(id, null);
       expect(
         await repo.start(),
         id,
@@ -91,6 +104,7 @@ void main() {
         .exercise;
 
     final id = await repo.start(exerciseIds: [plank.id, other.id]);
+    await repo.setRestEndsAt(id, null); // pula o "Prepare-se"
     var active = (await repo.watchActive().first)!;
     final [timed, byReps] = active.entries.map((e) => e.link).toList();
     expect(
@@ -205,6 +219,7 @@ void main() {
 
     // As tabelas recriadas aceitam o que a v2 grava.
     final id = await repo.start(exerciseIds: [entry.exercise.id]);
+    await repo.setRestEndsAt(id, null); // pula o "Prepare-se"
     final link = (await repo.watchActive().first)!.entries.single.link;
     expect((link.targetWeightKg, link.targetReps), (40, 10));
     await repo.setTargets(link.id, mode: TrackingMode.time);
@@ -221,6 +236,11 @@ void main() {
     addTearDown(db.close);
     final repo = WorkoutRepository(db);
     final id = await repo.start();
+    expect(
+      (await repo.byId(id))!.restEndsAt,
+      isNull,
+      reason: 'treino livre, sem exercícios, não tem "Prepare-se"',
+    );
     expect(await repo.finish(id), isFalse);
     expect(await repo.watchHistory().first, isEmpty);
     expect(await repo.watchActive().first, isNull);
@@ -240,6 +260,7 @@ void main() {
     );
     final workouts = WorkoutRepository(source);
     final id = await workouts.start(exerciseIds: [exercises.first.exercise.id]);
+    await workouts.setRestEndsAt(id, null); // pula o "Prepare-se"
     final active = (await workouts.watchActive().first)!;
     final link = active.entries.single.link.id;
     await workouts.setTargets(link, weightKg: 60, reps: 5);
@@ -267,7 +288,7 @@ void main() {
     final target = open(seed: false);
     addTearDown(target.close);
     final result = await importBackup(target, json);
-    expect(result.exercises, 52);
+    expect(result.exercises, 96);
     expect(result.equipment, 28);
     expect(result.gyms, 1);
     expect(result.workouts, 1);
@@ -293,6 +314,14 @@ void main() {
           .exercise
           .trackingMode,
       TrackingMode.time,
+    );
+    expect(
+      (await CatalogRepository(target).watchExercises().first)
+          .singleWhere((e) => e.exercise.name == 'Afundo')
+          .exercise
+          .mediaPath,
+      'asset:assets/exercises/afundo.webp',
+      reason: 'importação aceita mídia empacotada',
     );
     expect(await exportBackup(target), json, reason: 'ida e volta sem perdas');
 
@@ -340,6 +369,7 @@ void main() {
         .exercise;
 
     final id = await repo.start(exerciseIds: [plank.id, other.id]);
+    await repo.setRestEndsAt(id, null); // pula o "Prepare-se"
     var active = (await repo.watchActive().first)!;
     final [timed, byReps] = active.entries.map((e) => e.link).toList();
     await repo.setTargets(timed.id, sets: 2, seconds: 40);
@@ -354,11 +384,17 @@ void main() {
     expect(active.totalSets, 1);
     expect(active.estimatedRemaining, const Duration(seconds: 175));
 
+    final beforeRestart = DateTime.now();
     await repo.restart(id);
     active = (await repo.watchActive().first)!;
     expect(active.workout.id, id);
     expect(active.totalSets, 0);
-    expect(active.workout.restEndsAt, isNull);
+    // Reiniciar volta ao "Prepare-se": 15 s antes da primeira série.
+    expect(
+      active.workout.restEndsAt!.difference(beforeRestart).inSeconds,
+      inInclusiveRange(14, 15),
+    );
+    await repo.setRestEndsAt(id, null);
     expect(active.entries.map((e) => e.link.done), everyElement(isFalse));
     expect(active.entries.map((e) => e.link.targetSeconds).first, 40);
 
@@ -376,6 +412,40 @@ void main() {
       restored,
     ).watchHistory().first).single;
     expect(copy.workout.effort, Effort.right);
+  });
+
+  test('editar o treino ativo: reordenar e trocar exercício', () async {
+    final db = open();
+    addTearDown(db.close);
+    final repo = WorkoutRepository(db);
+    final exercises = await CatalogRepository(db).watchExercises().first;
+    final [a, b, c, d] = [for (final e in exercises.take(4)) e.exercise.id];
+
+    final id = await repo.start(exerciseIds: [a, b, c]);
+    await repo.setRestEndsAt(id, null);
+    var active = (await repo.watchActive().first)!;
+    final links = [for (final e in active.entries) e.link.id];
+
+    await repo.reorderExercises(id, [links[2], links[0], links[1]]);
+    active = (await repo.watchActive().first)!;
+    expect(active.entries.map((e) => e.exercise.id), [c, a, b]);
+
+    // Troca no meio: mesma posição, metas do novo exercício.
+    await repo.setTargets(links[0], sets: 5);
+    await repo.replaceExercise(links[0], d);
+    active = (await repo.watchActive().first)!;
+    expect(active.entries.map((e) => e.exercise.id), [c, d, b]);
+    expect(active.entries[1].link.targetSets, defaultTargetSets);
+
+    // Com séries registradas não troca, e nada muda.
+    await repo.completeSet(active.entries[0].link.id);
+    await expectLater(
+      repo.replaceExercise(active.entries[0].link.id, a),
+      throwsStateError,
+    );
+    active = (await repo.watchActive().first)!;
+    expect(active.entries.map((e) => e.exercise.id), [c, d, b]);
+    expect(active.entries[0].sets, hasLength(1));
   });
 
   test('estimativa de calorias: MET 5 × peso × horas', () {
@@ -403,4 +473,133 @@ void main() {
     await WorkoutRepository(db).setEffort(before.id, Effort.hard);
     expect((await db.select(db.workouts).getSingle()).effort, Effort.hard);
   });
+
+  test(
+    'todo exercício do seed tem o asset no disco e registrado no pubspec',
+    () {
+      final seed = jsonDecode(
+        File('assets/seed/exercises.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final exercises = (seed['exercises'] as List)
+          .cast<Map<String, dynamic>>();
+      expect(exercises, hasLength(96));
+      expect(exercises.map((e) => e['name']).toSet(), hasLength(96));
+      for (final e in exercises) {
+        final media = e['media'] as String;
+        expect(media, startsWith('${assetMediaPrefix}assets/exercises/'));
+        expect(
+          File(media.substring(assetMediaPrefix.length)).existsSync(),
+          isTrue,
+          reason: media,
+        );
+      }
+      expect(
+        File('pubspec.yaml').readAsStringSync(),
+        contains('- assets/exercises/'),
+      );
+    },
+  );
+
+  test(
+    'importação aceita mídia empacotada e descarta arquivo inexistente',
+    () async {
+      final db = open(seed: false);
+      addTearDown(db.close);
+      await importBackup(
+        db,
+        jsonEncode({
+          'exercises': [
+            {
+              'name': 'A',
+              'primary': 'peito',
+              'media': 'asset:assets/exercises/afundo.webp',
+            },
+            {'name': 'B', 'primary': 'peito', 'media': '/nao/existe.gif'},
+          ],
+        }),
+      );
+      final exported = (jsonDecode(await exportBackup(db))['exercises'] as List)
+          .cast<Map<String, dynamic>>();
+      expect(
+        {for (final e in exported) e['name']: e['media']},
+        {'A': 'asset:assets/exercises/afundo.webp', 'B': null},
+      );
+    },
+  );
+
+  test(
+    'migração da v3 acrescenta o catálogo novo sem perder dados do usuário',
+    () async {
+      final dir = await Directory.systemTemp.createTemp('gym_bud_v3');
+      addTearDown(() => dir.delete(recursive: true));
+      final file = File('${dir.path}/db.sqlite');
+
+      // Banco v3: o esquema não mudou na v4, só o catálogo.
+      final v3 = AppDatabase(executor: NativeDatabase(file));
+      final catalog = CatalogRepository(v3);
+      await catalog.saveExercise(
+        name: 'Supino Reto com Barra',
+        primary: MuscleGroup.peito,
+        secondary: const [],
+        equipmentIds: const {},
+        mediaPath: null,
+        trackingMode: TrackingMode.reps,
+      );
+      await catalog.saveExercise(
+        name: 'Mergulho nas Paralelas',
+        primary: MuscleGroup.triceps,
+        secondary: const [],
+        equipmentIds: const {},
+        mediaPath: '/fotos/meu-mergulho.gif',
+        trackingMode: TrackingMode.time,
+      );
+      await catalog.saveExercise(
+        name: 'Exercício do Usuário',
+        primary: MuscleGroup.biceps,
+        secondary: const [],
+        equipmentIds: const {},
+        mediaPath: null,
+        trackingMode: TrackingMode.reps,
+      );
+      final workouts = WorkoutRepository(v3);
+      final ids = [
+        for (final e in await catalog.watchExercises().first) e.exercise.id,
+      ];
+      final workout = await workouts.start(exerciseIds: ids);
+      await workouts.setRestEndsAt(workout, null); // pula o "Prepare-se"
+      final link = (await workouts.watchActive().first)!.entries.first.link.id;
+      await workouts.setTargets(link, weightKg: 50, reps: 8);
+      await workouts.completeSet(link);
+      await workouts.finish(workout);
+      await v3.customStatement('PRAGMA user_version = 3');
+      await v3.close();
+
+      final db = AppDatabase(
+        executor: NativeDatabase(file),
+        loadSeed: () => File('assets/seed/exercises.json').readAsString(),
+      );
+      addTearDown(db.close);
+      final byName = {
+        for (final e in await CatalogRepository(db).watchExercises().first)
+          e.exercise.name: e.exercise,
+      };
+      expect(byName, hasLength(97), reason: '96 do catálogo + 1 do usuário');
+      expect(
+        byName['Supino Reto com Barra']!.mediaPath,
+        'asset:assets/exercises/supino-reto-com-barra.webp',
+        reason: 'sem mídia, ganha a do catálogo',
+      );
+      final dip = byName['Mergulho nas Paralelas']!;
+      expect(
+        (dip.mediaPath, dip.primaryMuscle, dip.trackingMode),
+        ('/fotos/meu-mergulho.gif', MuscleGroup.triceps, TrackingMode.time),
+        reason: 'o que o usuário definiu fica',
+      );
+      expect(dip.secondaryMuscles, isEmpty);
+      expect(byName['Exercício do Usuário']!.mediaPath, isNull);
+      expect(byName['Afundo']!.mediaPath, 'asset:assets/exercises/afundo.webp');
+      final history = (await WorkoutRepository(db).watchHistory().first).single;
+      expect(history.entries.single.sets.single.weightKg, 50);
+    },
+  );
 }

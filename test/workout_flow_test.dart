@@ -37,14 +37,21 @@ void main() {
       }
     }
 
-    late int exerciseId;
+    late List<int> plan;
     await tester.runAsync(() async {
-      exerciseId = await CatalogRepository(db).saveExercise(
-        name: 'Supino',
-        primary: MuscleGroup.peito,
+      final catalog = CatalogRepository(db);
+      Future<int> add(String name, MuscleGroup group) => catalog.saveExercise(
+        name: name,
+        primary: group,
         secondary: [],
         equipmentIds: {},
       );
+      plan = [
+        await add('Supino', MuscleGroup.peito),
+        await add('Flexão', MuscleGroup.peito),
+      ];
+      await add('Crucifixo', MuscleGroup.peito);
+      await add('Remada', MuscleGroup.costas);
       await MetricsRepository(db).add(
         BodyMetricsCompanion.insert(
           date: DateTime(2026, 1, 1),
@@ -68,8 +75,10 @@ void main() {
               body: TextButton(
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
-                    builder: (_) =>
-                        WorkoutOverviewScreen(exerciseIds: [exerciseId]),
+                    builder: (_) => WorkoutOverviewScreen(
+                      exerciseIds: plan,
+                      title: 'Treino do teste',
+                    ),
                   ),
                 ),
                 child: const Text('abrir'),
@@ -82,12 +91,39 @@ void main() {
     await tester.tap(find.text('abrir'));
     await settle();
 
-    // Plano ainda não iniciado: 3 séries × (12 reps × 3 s + 60 s de descanso).
-    expect(find.text('≈ 5 min · 1 exercício'), findsOneWidget);
-    expect(find.text('3 × ×12'), findsOneWidget);
+    // Plano não iniciado: 2 × 3 séries × (12 reps × 3 s + 45 s de descanso).
+    expect(find.text('Treino do teste'), findsOneWidget);
+    expect(find.text('≈ 9 min'), findsOneWidget);
+    expect(find.text('2 exercícios'), findsOneWidget);
+    expect(find.text('3 séries · ×12'), findsNWidgets(2));
     expect(find.text('Reiniciar'), findsNothing);
 
+    // Editar o plano antes de iniciar: trocar o Supino e remover o outro.
+    await tester.tap(find.text('Editar'));
+    await settle();
+    await tester.tap(find.byTooltip('Trocar exercício').first);
+    await settle();
+    expect(find.text('Trocar Supino'), findsOneWidget);
+    expect(
+      find.text('Remada'),
+      findsNothing,
+      reason: 'só exercícios do mesmo grupo principal',
+    );
+    await tester.tap(find.text('Crucifixo'));
+    await settle();
+    await tester.tap(find.byTooltip('Remover').last);
+    await tester.tap(find.text('Concluir'));
+    await settle();
+    expect(find.text('Crucifixo'), findsOneWidget);
+    expect(find.text('Supino'), findsNothing);
+    expect(find.text('1 exercício'), findsOneWidget);
+
+    // Iniciar abre no "Prepare-se"; "Começar agora" vai para a primeira série.
     await tester.tap(find.text('Iniciar'));
+    await settle();
+    expect(find.text('PREPARE-SE!'), findsOneWidget);
+    expect(find.text('Crucifixo'), findsOneWidget);
+    await tester.tap(find.byTooltip('Começar agora'));
     await settle();
     expect(find.text('Série 1 de 3'), findsOneWidget);
 
@@ -97,12 +133,16 @@ void main() {
     await tester.pageBack();
     await settle();
     expect(find.text('Reiniciar'), findsOneWidget);
-    expect(find.text('Continuar · 33%'), findsOneWidget);
-    expect(find.text('1/3 · ×12'), findsOneWidget);
+    expect(find.text('33% concluído'), findsOneWidget);
+    expect(find.text('1/3 séries · ×12'), findsOneWidget);
 
+    // Reiniciar volta ao "Prepare-se".
     await tester.tap(find.text('Reiniciar'));
     await settle();
     await tester.tap(find.widgetWithText(FilledButton, 'Reiniciar').last);
+    await settle();
+    expect(find.text('PREPARE-SE!'), findsOneWidget);
+    await tester.tap(find.byTooltip('Começar agora'));
     await settle();
     expect(find.text('Série 1 de 3'), findsOneWidget);
 

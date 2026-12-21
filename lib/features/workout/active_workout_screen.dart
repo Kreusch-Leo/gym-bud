@@ -1,11 +1,11 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:flutter/cupertino.dart'
     show CupertinoPicker, FixedExtentScrollController;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/exercise_media.dart';
 import '../../core/format.dart';
 import '../../core/tracking_mode.dart';
 import '../../data/database.dart';
@@ -219,8 +219,41 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
   }
 
   /// `null` quando nada foi registrado: o treino vazio é apagado em vez de salvo.
-  Future<int?> _finishAndGetId(Workout workout) async =>
-      await _repo.finish(workout.id) ? workout.id : null;
+  Future<int?> _finishAndGetId(Workout workout) async {
+    if (!await _repo.finish(workout.id)) return null;
+    final saved = await _repo.byId(workout.id);
+    if (saved != null && mounted) {
+      await ref
+          .read(healthConnectProvider)
+          .recordWorkout(saved, explain: _explainHealthConnect);
+    }
+    return workout.id;
+  }
+
+  Future<bool> _explainHealthConnect() async =>
+      await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Enviar treinos ao Health Connect?'),
+          content: const Text(
+            'O Gym Bud pode gravar cada treino finalizado (início, fim e tipo: '
+            'musculação) no Health Connect, para que outros apps, como o Manager, '
+            'o vejam. Nada é lido, e você pode revogar a qualquer momento nas '
+            'configurações do Health Connect.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Agora não'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Permitir'),
+            ),
+          ],
+        ),
+      ) ??
+      false;
 
   Future<void> _discard(Workout workout) async {
     if (!await _confirm(
@@ -333,13 +366,16 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
     final now = DateTime.now();
     final current = _current(detail);
     final resting = workout.restEndsAt != null && current != null;
+    // O descanso antes da primeira série é o "Prepare-se" (início ou reinício).
+    final preparing = resting && detail.totalSets == 0;
+    final restScreen = resting && !preparing;
     final scheme = Theme.of(context).colorScheme;
 
     return Scaffold(
-      backgroundColor: resting ? scheme.primaryContainer : null,
+      backgroundColor: restScreen ? scheme.primaryContainer : null,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
-        foregroundColor: resting ? scheme.onPrimaryContainer : null,
+        foregroundColor: restScreen ? scheme.onPrimaryContainer : null,
         title: Text(
           formatDuration(now.difference(workout.startedAt)),
           style: const TextStyle(fontFeatures: _tabular),
@@ -376,6 +412,8 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
             duration: const Duration(milliseconds: 300),
             child: current == null
                 ? _empty(workout)
+                : preparing
+                ? _ready(detail, current, now)
                 : resting
                 ? _rest(detail, current, now)
                 : _exercise(detail, current, now),
@@ -433,12 +471,16 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
         const SizedBox(height: 12),
         LinearProgressIndicator(
           value: plannedSets == 0 ? 0 : doneSets / plannedSets,
-          borderRadius: BorderRadius.circular(4),
+          minHeight: 6,
+          borderRadius: BorderRadius.circular(3),
         ),
         const SizedBox(height: 12),
+        const SizedBox(height: 4),
         Text(
           entry.exercise.name,
-          style: theme.textTheme.headlineSmall,
+          style: theme.textTheme.headlineSmall?.copyWith(
+            fontWeight: FontWeight.w500,
+          ),
           textAlign: TextAlign.center,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
@@ -544,6 +586,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
           spacing: 12,
           children: [
             IconButton.filledTonal(
+              style: _squareButton,
               icon: const Icon(Icons.skip_previous),
               tooltip: 'Exercício anterior',
               onPressed: () => _step(detail, entry, -1),
@@ -552,6 +595,11 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
               child: SizedBox(
                 height: 64,
                 child: FilledButton(
+                  style: FilledButton.styleFrom(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                  ),
                   onPressed: !timed
                       ? () => _complete(detail, entry)
                       : running
@@ -574,12 +622,101 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
               ),
             ),
             IconButton.filledTonal(
+              style: _squareButton,
               icon: const Icon(Icons.skip_next),
               tooltip: 'Próximo exercício',
               onPressed: () => _step(detail, entry, 1),
             ),
           ],
         ),
+      ],
+    );
+  }
+
+  /// "Prepare-se": o descanso antes da primeira série, com a contagem em círculo.
+  /// "Começar agora" pula como no descanso (exercício por tempo já sai contando).
+  Widget _ready(WorkoutDetail detail, WorkoutEntry first, DateTime now) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final link = first.link;
+    final remaining = _ceil(detail.workout.restEndsAt!.difference(now));
+    final seconds = remaining.isNegative ? 0 : remaining.inSeconds;
+    return Column(
+      key: const ValueKey('ready'),
+      children: [
+        Expanded(child: _Media(first.exercise)),
+        const SizedBox(height: 16),
+        Text(
+          'PREPARE-SE!',
+          style: theme.textTheme.headlineMedium?.copyWith(
+            color: scheme.primary,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 1,
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          first.exercise.name,
+          style: theme.textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.w500,
+          ),
+          textAlign: TextAlign.center,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+        Text(
+          [
+            'Série ${first.sets.length + 1} de ${link.targetSets}',
+            _targetLabel(link),
+            if (link.targetWeightKg > 0)
+              '${formatNumber(link.targetWeightKg)} kg',
+          ].join(' · '),
+          style: theme.textTheme.bodyMedium?.copyWith(
+            color: scheme.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: 18),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          spacing: 24,
+          children: [
+            // Contrapeso do botão, para o círculo ficar no centro.
+            const SizedBox(width: 44),
+            SizedBox.square(
+              dimension: 132,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  CircularProgressIndicator(
+                    value:
+                        (remaining.inMilliseconds /
+                                prepareDuration.inMilliseconds)
+                            .clamp(0, 1),
+                    strokeWidth: 10,
+                    strokeCap: StrokeCap.round,
+                    backgroundColor: scheme.surfaceContainerHighest,
+                    semanticsLabel: 'Começa em $seconds segundos',
+                  ),
+                  Center(
+                    child: Text(
+                      '$seconds',
+                      style: theme.textTheme.displayMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        fontFeatures: _tabular,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            IconButton.filledTonal(
+              icon: const Icon(Icons.skip_next),
+              tooltip: 'Começar agora',
+              onPressed: () => _endRest(detail),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
       ],
     );
   }
@@ -601,7 +738,9 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
         Text(
           'PRÓXIMO ${detail.entries.indexOf(next) + 1}/${detail.entries.length}',
           style: theme.textTheme.labelLarge?.copyWith(
-            color: on.withValues(alpha: 0.7),
+            color: on.withValues(alpha: 0.8),
+            fontWeight: FontWeight.w700,
+            letterSpacing: 1.5,
           ),
         ),
         Row(
@@ -610,7 +749,10 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
             Expanded(
               child: Text(
                 next.exercise.name,
-                style: theme.textTheme.titleLarge?.copyWith(color: on),
+                style: theme.textTheme.titleLarge?.copyWith(
+                  color: on,
+                  fontWeight: FontWeight.w500,
+                ),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -641,15 +783,15 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
           textAlign: TextAlign.center,
           style: theme.textTheme.titleMedium?.copyWith(
             color: on,
-            letterSpacing: 2,
+            letterSpacing: 3,
           ),
         ),
         Text(
           formatDuration(_ceil(workout.restEndsAt!.difference(now))),
           textAlign: TextAlign.center,
           style: theme.textTheme.displayLarge?.copyWith(
-            color: on,
-            fontWeight: FontWeight.w600,
+            color: Colors.white,
+            fontWeight: FontWeight.w700,
             fontFeatures: _tabular,
           ),
         ),
@@ -705,6 +847,12 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
   }
 }
 
+/// Botões laterais da fase de exercício: quadrados de cantos arredondados.
+final _squareButton = IconButton.styleFrom(
+  fixedSize: const Size.square(64),
+  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+);
+
 /// `×12` ou `00:30`, conforme o modo.
 String _targetLabel(WorkoutExercise link) =>
     formatTarget(link.mode, reps: link.targetReps, seconds: link.targetSeconds);
@@ -722,27 +870,11 @@ class _Media extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final path = exercise.mediaPath;
     return ClipRRect(
       borderRadius: BorderRadius.circular(24),
       child: ColoredBox(
-        color: scheme.surfaceContainerHigh,
-        child: SizedBox.expand(
-          child: path != null && File(path).existsSync()
-              ? Image.file(File(path), fit: BoxFit.contain)
-              : FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Icon(
-                      Icons.fitness_center,
-                      size: 96,
-                      color: scheme.onSurfaceVariant,
-                    ),
-                  ),
-                ),
-        ),
+        color: Theme.of(context).colorScheme.surfaceContainerHigh,
+        child: SizedBox.expand(child: ExerciseMedia(exercise.mediaPath)),
       ),
     );
   }

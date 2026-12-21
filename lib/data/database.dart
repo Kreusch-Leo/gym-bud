@@ -39,7 +39,8 @@ class Exercises extends Table {
       .map(const MuscleListConverter())
       .withDefault(const Constant('[]'))();
 
-  /// Caminho de um GIF/imagem copiado para a pasta do app.
+  /// Caminho de um GIF/imagem copiado para a pasta do app, ou asset empacotado
+  /// com o prefixo `asset:` (ver `core/exercise_media.dart`).
   TextColumn get mediaPath => text().nullable()();
 
   /// Modo padrão do exercício; cada treino pode trocar o seu (ver [WorkoutExercises.mode]).
@@ -160,18 +161,19 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase({QueryExecutor? executor, this.loadSeed})
     : super(executor ?? driftDatabase(name: 'gym_bud'));
 
-  /// JSON (formato de `backup.dart`) carregado uma única vez, na criação do banco.
+  /// JSON (formato de `backup.dart`) aplicado na criação do banco e, de forma
+  /// aditiva, quando uma migração traz catálogo novo (ver [applySeed]).
   final Future<String> Function()? loadSeed;
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) async {
       await m.createAll();
       final seed = await loadSeed?.call();
-      if (seed != null) await importBackup(this, seed);
+      if (seed != null) await applySeed(this, seed);
     },
     onUpgrade: (m, from, to) async {
       if (from < 2) {
@@ -197,6 +199,11 @@ class AppDatabase extends _$AppDatabase {
       } else if (from < 3) {
         // Quem vem da v1 já ganhou a coluna ao recriar a tabela acima.
         await m.addColumn(workouts, workouts.effort);
+      }
+      if (from < 4) {
+        // Catálogo novo (96 exercícios com animação): só acrescenta.
+        final seed = await loadSeed?.call();
+        if (seed != null) await applySeed(this, seed);
       }
     },
     beforeOpen: (details) async {

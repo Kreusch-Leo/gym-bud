@@ -8,9 +8,12 @@ import '../../providers.dart';
 /// Lista de exercícios com busca e filtro por grupo muscular.
 /// Usada na aba Exercícios (tocar edita) e como seletor no treino (tocar escolhe).
 class ExerciseList extends ConsumerStatefulWidget {
-  const ExerciseList({super.key, required this.onTap});
+  const ExerciseList({super.key, required this.onTap, this.where});
 
   final void Function(ExerciseInfo exercise) onTap;
+
+  /// Restringe os exercícios listados (ex.: só os que podem substituir outro).
+  final bool Function(ExerciseInfo exercise)? where;
 
   @override
   ConsumerState<ExerciseList> createState() => _ExerciseListState();
@@ -67,7 +70,8 @@ class _ExerciseListState extends ConsumerState<ExerciseList> {
             data: (all) {
               final filtered = [
                 for (final info in all)
-                  if ((_group == null ||
+                  if ((widget.where?.call(info) ?? true) &&
+                      (_group == null ||
                           info.exercise.primaryMuscle == _group) &&
                       info.exercise.name.toLowerCase().contains(_query))
                     info,
@@ -104,12 +108,18 @@ class _ExerciseListState extends ConsumerState<ExerciseList> {
 }
 
 /// Abre o seletor em tela cheia; devolve o exercício escolhido ou `null`.
-Future<ExerciseInfo?> pickExercise(BuildContext context) =>
-    Navigator.of(context).push(
-      MaterialPageRoute<ExerciseInfo>(
-        builder: (context) => Scaffold(
-          appBar: AppBar(title: const Text('Adicionar exercício')),
-          body: ExerciseList(onTap: (info) => Navigator.of(context).pop(info)),
-        ),
+Future<ExerciseInfo?> pickExercise(
+  BuildContext context, {
+  String title = 'Adicionar exercício',
+  bool Function(ExerciseInfo exercise)? where,
+}) => Navigator.of(context).push(
+  MaterialPageRoute<ExerciseInfo>(
+    builder: (context) => Scaffold(
+      appBar: AppBar(title: Text(title)),
+      body: ExerciseList(
+        where: where,
+        onTap: (info) => Navigator.of(context).pop(info),
       ),
-    );
+    ),
+  ),
+);

@@ -283,6 +283,8 @@ class WorkoutRepository {
           .map(_group);
 
   /// Inicia um treino; se já houver um ativo, devolve o id dele sem criar outro.
+  /// Com exercícios, o treino abre no "Prepare-se": um descanso de
+  /// [prepareDuration] antes da primeira série.
   Future<int> start({int? gymId, List<int> exerciseIds = const []}) =>
       db.transaction(() async {
         final active = await (db.select(
@@ -295,13 +297,17 @@ class WorkoutRepository {
                   ..orderBy([(t) => OrderingTerm.desc(t.startedAt)])
                   ..limit(1))
                 .getSingleOrNull();
+        final now = DateTime.now();
         final id = await db
             .into(db.workouts)
             .insert(
               WorkoutsCompanion.insert(
-                startedAt: DateTime.now(),
+                startedAt: now,
                 gymId: Value(gymId),
                 restCustomSec: Value(last?.restCustomSec),
+                restEndsAt: Value(
+                  exerciseIds.isEmpty ? null : now.add(prepareDuration),
+                ),
               ),
             );
         for (final (i, exerciseId) in exerciseIds.indexed) {
@@ -350,6 +356,33 @@ class WorkoutRepository {
                 .map((row) => row.read(position))
                 .getSingle();
         await _insertExercise(workoutId, exerciseId, (last ?? -1) + 1);
+      });
+
+  /// Reordena os exercícios do treino: [workoutExerciseIds] na nova ordem.
+  Future<void> reorderExercises(int workoutId, List<int> workoutExerciseIds) =>
+      db.transaction(() async {
+        for (final (i, id) in workoutExerciseIds.indexed) {
+          await (db.update(db.workoutExercises)
+                ..where((t) => t.id.equals(id) & t.workoutId.equals(workoutId)))
+              .write(WorkoutExercisesCompanion(position: Value(i)));
+        }
+      });
+
+  /// Troca o exercício de um item do treino, na mesma posição e com as metas do
+  /// novo exercício. Só vale para item sem séries registradas.
+  Future<void> replaceExercise(int workoutExerciseId, int exerciseId) =>
+      db.transaction(() async {
+        final link = await (db.select(
+          db.workoutExercises,
+        )..where((t) => t.id.equals(workoutExerciseId))).getSingle();
+        final sets = await (db.select(
+          db.workoutSets,
+        )..where((t) => t.workoutExerciseId.equals(workoutExerciseId))).get();
+        if (sets.isNotEmpty) {
+          throw StateError('Exercício com séries registradas não é trocado.');
+        }
+        await removeExercise(workoutExerciseId);
+        await _insertExercise(link.workoutId, exerciseId, link.position);
       });
 
   Future<void> removeExercise(int workoutExerciseId) => (db.delete(
@@ -479,8 +512,8 @@ class WorkoutRepository {
         WorkoutsCompanion(effort: Value(effort)),
       );
 
-  /// Recomeça o treino ativo do zero: mesmos exercícios e metas, sem séries e com o
-  /// relógio zerado.
+  /// Recomeça o treino ativo do zero: mesmos exercícios e metas, sem séries, com o
+  /// relógio zerado e de volta ao "Prepare-se" (se houver exercícios).
   Future<void> restart(int workoutId) => db.transaction(() async {
     final links = db.selectOnly(db.workoutExercises)
       ..addColumns([db.workoutExercises.id])
@@ -491,10 +524,14 @@ class WorkoutRepository {
     await (db.update(db.workoutExercises)
           ..where((t) => t.workoutId.equals(workoutId)))
         .write(const WorkoutExercisesCompanion(done: Value(false)));
+    final entries = await (db.select(
+      db.workoutExercises,
+    )..where((t) => t.workoutId.equals(workoutId))).get();
+    final now = DateTime.now();
     await (db.update(db.workouts)..where((t) => t.id.equals(workoutId))).write(
       WorkoutsCompanion(
-        startedAt: Value(DateTime.now()),
-        restEndsAt: const Value(null),
+        startedAt: Value(now),
+        restEndsAt: Value(entries.isEmpty ? null : now.add(prepareDuration)),
         timerEndsAt: const Value(null),
       ),
     );
@@ -532,6 +569,10 @@ class WorkoutRepository {
     return true;
   });
 
+  Future<Workout?> byId(int workoutId) => (db.select(
+    db.workouts,
+  )..where((t) => t.id.equals(workoutId))).getSingleOrNull();
+
   Future<void> delete(int workoutId) =>
       (db.delete(db.workouts)..where((t) => t.id.equals(workoutId))).go();
 }
@@ -567,6 +608,9 @@ String bmiCategory(double bmi) => switch (bmi) {
   _ => 'obesidade',
 };
 
+/// Contagem do "Prepare-se" antes da primeira série (ao iniciar e ao reiniciar).
+const prepareDuration = Duration(seconds: 15);
+
 /// Ritmo assumido para estimar a duração de uma série por repetições.
 const secondsPerRep = 3;
 
@@ -590,6 +634,13 @@ Duration estimateSets({
       smartRestSec(mode: mode, weightKg: weightKg, sameExercise: true);
   return Duration(seconds: sets * (work + rest));
 }
+
+/// Duração prevista de um plano ainda não iniciado: [defaultTargetSets] séries de
+/// cada exercício, no modo padrão dele.
+Duration estimatePlan(Iterable<TrackingMode> modes) => modes.fold(
+  Duration.zero,
+  (total, mode) => total + estimateSets(sets: defaultTargetSets, mode: mode),
+);
 
 /// Peso assumido na estimativa de calorias enquanto não há medição.
 const defaultBodyWeightKg = 70.0;

@@ -10,7 +10,7 @@
 - [x] Criar tela de listagem de exercícios com busca e filtros por grupo muscular.
 - [x] Implementar Seed Inicial: carregar JSON de exercícios básicos na primeira instalação.
 - [x] Importação/Exportação JSON: permitir backup e adição de treinos/exercícios.
-- [ ] Suporte a mídia local (GIFs/Vídeos curtos) empacotados ou importados da galeria. _(parcial: GIF/imagem importados da galeria; vídeo e mídia empacotada não feitos)_
+- [ ] Suporte a mídia local (GIFs/Vídeos curtos) empacotados ou importados da galeria. _(parcial: GIF/imagem importados da galeria e animações WebP empacotadas para os 96 exercícios do seed (`asset:assets/exercises/…`) feitos; vídeo curto não feito)_
 
 ## 3. Execução do Treino (Workout Tracker)
 - [x] Criar interface de "Treino Ativo" (Dark Mode, UI para uma mão).

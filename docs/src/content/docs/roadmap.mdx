@@ -12,7 +12,7 @@ This roadmap follows the project's `backlog.md` and git history. **Shipped** ite
 <div class="gb-track">
 	<div class="done"><span class="gb-state">shipped</span><strong>Equipment-aware session planner</strong><p>STRIPS-style beam search over volume deficit and fatigue, run in an isolate. Adapts to missing equipment by substituting exercises or switching groups.</p></div>
 	<div class="done"><span class="gb-state">shipped</span><strong>Gyms with GPS matching</strong><p>Coordinates, tolerance radius and a granular equipment checklist per location. Manual pick and a bodyweight-only fallback.</p></div>
-	<div class="done"><span class="gb-state">shipped</span><strong>Exercise catalog and seed</strong><p>52 exercises and 28 equipment items on first launch. Search, group filter, editing, and GIF or image media picked from the gallery.</p></div>
+	<div class="done"><span class="gb-state">shipped</span><strong>Exercise catalog and seed</strong><p>96 exercises and 28 equipment items on first launch, each with a bundled animation. Search, group filter, editing, and GIF or image media picked from the gallery. Updates add new catalog exercises without touching yours (schema v4).</p></div>
 	<div class="done"><span class="gb-state">shipped</span><strong>Active workout, reps or time</strong><p>Step-by-step sets, targets taken from your last set, smart or custom rest, a global clock, and timers stored as timestamps, with local notifications.</p></div>
 	<div class="done"><span class="gb-state">shipped</span><strong>Overview, completion and effort</strong><p>Duration estimate, Iniciar / Reiniciar / Continuar, a completion summary with estimated kcal, perceived effort (schema v3), and a live BMI gauge.</p></div>
 	<div class="done"><span class="gb-state">shipped</span><strong>History and body metrics</strong><p>Monthly calendar, weekly summary, per-workout volume. Body measurements with derived BMI and <code>fl_chart</code> line charts.</p></div>
@@ -24,7 +24,7 @@ This roadmap follows the project's `backlog.md` and git history. **Shipped** ite
 ## Open in the backlog
 
 <div class="gb-track">
-	<div class="active"><span class="gb-state">in progress</span><strong>Local exercise media: video and bundled files</strong><p>The one open backlog item, partly done. GIFs and images can already be attached from the gallery. Short videos and media bundled with the seed are still to do.</p></div>
+	<div class="active"><span class="gb-state">in progress</span><strong>Local exercise media: video</strong><p>The one open backlog item, mostly done. GIFs and images can be attached from the gallery, and every seed exercise ships with a bundled animation. Short videos are still to do.</p></div>
 </div>
 
 <p class="gb-kicker">Future targets</p>
@@ -37,7 +37,6 @@ Nothing in this section exists in the app or the codebase today. These are direc
 
 <div class="gb-track">
 	<div class="next"><span class="gb-state">future</span><strong>Strength progression charts</strong><p>Estimated 1RM and per-exercise load trends from logged sets. Today, charts cover body metrics only.</p></div>
-	<div class="next"><span class="gb-state">future</span><strong>Bundled exercise animations</strong><p>Reference animations shipped with the app, so the seed catalog has visuals out of the box.</p></div>
 	<div class="next"><span class="gb-state">future</span><strong>Wearable integration</strong><p>Heart rate or activity data from a watch or health platform. Today the app makes no network or health-API calls.</p></div>
 	<div class="next"><span class="gb-state">future</span><strong>Configurable targets and periodization</strong><p>Editable weekly set targets per group, and planned cycles. Today the targets are fixed in <code>MuscleGroup</code>.</p></div>
 </div>

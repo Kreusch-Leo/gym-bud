@@ -27,6 +27,11 @@ const int _beamWidth = 12;
 /// distância em ~0,5.
 const double switchPenaltyPerGroup = 0.05;
 
+/// Pré-condição de equipamento: o exercício é viável se o local tem tudo o que ele
+/// exige (lista estrita). Vale para a sugestão, as rotinas por grupo e as trocas.
+bool isFeasible(Set<int> requiredEquipment, Set<int> availableEquipment) =>
+    availableEquipment.containsAll(requiredEquipment);
+
 class PlannerExercise {
   const PlannerExercise({
     required this.id,
@@ -220,7 +225,7 @@ Suggestion plan(PlannerInput input) {
   // Filtro de viabilidade: elimina ações cuja pré-condição de equipamento falha.
   final feasible = [
     for (final e in input.exercises)
-      if (input.availableEquipment.containsAll(e.equipment)) e,
+      if (isFeasible(e.equipment, input.availableEquipment)) e,
   ];
 
   final ideal = _search(initial, input.exercises, input);

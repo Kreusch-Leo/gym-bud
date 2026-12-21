@@ -41,7 +41,9 @@
     "Barra Olímpica 20kg",
     "Anilhas até 100kg",
     "Banco Reto"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/supino-reto-com-barra.webp"
   },
   {
    "name": "Supino Inclinado com Halteres",
@@ -53,7 +55,9 @@
    "equipment": [
     "Halteres até 30kg",
     "Banco Inclinado"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/supino-inclinado-com-halteres.webp"
   },
   {
    "name": "Supino Máquina",
@@ -63,7 +67,9 @@
    ],
    "equipment": [
     "Supino Máquina"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/supino-maquina.webp"
   },
   {
    "name": "Crucifixo no Peck Deck",
@@ -71,7 +77,9 @@
    "secondary": [],
    "equipment": [
     "Peck Deck"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/crucifixo-no-peck-deck.webp"
   },
   {
    "name": "Crossover",
@@ -79,7 +87,9 @@
    "secondary": [],
    "equipment": [
     "Crossover"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/crossover.webp"
   },
   {
    "name": "Flexão de Braço",
@@ -88,17 +98,22 @@
     "triceps",
     "ombros"
    ],
-   "equipment": []
+   "equipment": [],
+   "mode": "reps",
+   "media": "asset:assets/exercises/flexao-de-braco.webp"
   },
   {
    "name": "Mergulho nas Paralelas",
    "primary": "peito",
    "secondary": [
-    "triceps"
+    "triceps",
+    "ombros"
    ],
    "equipment": [
     "Paralelas"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/mergulho-nas-paralelas.webp"
   },
   {
    "name": "Barra Fixa",
@@ -108,7 +123,9 @@
    ],
    "equipment": [
     "Barra Fixa"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/barra-fixa.webp"
   },
   {
    "name": "Puxada Alta",
@@ -118,7 +135,9 @@
    ],
    "equipment": [
     "Polia Alta"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/puxada-alta.webp"
   },
   {
    "name": "Remada Curvada com Barra",
@@ -130,7 +149,9 @@
    "equipment": [
     "Barra Olímpica 20kg",
     "Anilhas até 100kg"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/remada-curvada-com-barra.webp"
   },
   {
    "name": "Remada Unilateral com Halter",
@@ -141,7 +162,9 @@
    "equipment": [
     "Halteres até 30kg",
     "Banco Reto"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/remada-unilateral-com-halter.webp"
   },
   {
    "name": "Remada Baixa na Polia",
@@ -151,7 +174,9 @@
    ],
    "equipment": [
     "Polia Baixa"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/remada-baixa-na-polia.webp"
   },
   {
    "name": "Remada Máquina",
@@ -161,7 +186,9 @@
    ],
    "equipment": [
     "Remada Máquina"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/remada-maquina.webp"
   },
   {
    "name": "Remada Invertida com Elástico",
@@ -171,7 +198,9 @@
    ],
    "equipment": [
     "Elásticos"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/remada-invertida-com-elastico.webp"
   },
   {
    "name": "Superman",
@@ -179,7 +208,9 @@
    "secondary": [
     "gluteos"
    ],
-   "equipment": []
+   "equipment": [],
+   "mode": "reps",
+   "media": "asset:assets/exercises/superman.webp"
   },
   {
    "name": "Desenvolvimento com Halteres",
@@ -189,7 +220,9 @@
    ],
    "equipment": [
     "Halteres até 30kg"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/desenvolvimento-com-halteres.webp"
   },
   {
    "name": "Desenvolvimento Máquina",
@@ -199,7 +232,9 @@
    ],
    "equipment": [
     "Desenvolvimento Máquina"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/desenvolvimento-maquina.webp"
   },
   {
    "name": "Elevação Lateral",
@@ -207,7 +242,9 @@
    "secondary": [],
    "equipment": [
     "Halteres até 10kg"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/elevacao-lateral.webp"
   },
   {
    "name": "Elevação Lateral com Elástico",
@@ -215,7 +252,9 @@
    "secondary": [],
    "equipment": [
     "Elásticos"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/elevacao-lateral-com-elastico.webp"
   },
   {
    "name": "Flexão Pike",
@@ -223,7 +262,9 @@
    "secondary": [
     "triceps"
    ],
-   "equipment": []
+   "equipment": [],
+   "mode": "reps",
+   "media": "asset:assets/exercises/flexao-pike.webp"
   },
   {
    "name": "Rosca Direta com Barra W",
@@ -232,7 +273,9 @@
    "equipment": [
     "Barra W",
     "Anilhas até 100kg"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/rosca-direta-com-barra-w.webp"
   },
   {
    "name": "Rosca Alternada com Halteres",
@@ -240,7 +283,9 @@
    "secondary": [],
    "equipment": [
     "Halteres até 10kg"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/rosca-alternada-com-halteres.webp"
   },
   {
    "name": "Rosca Martelo",
@@ -248,7 +293,9 @@
    "secondary": [],
    "equipment": [
     "Halteres até 30kg"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/rosca-martelo.webp"
   },
   {
    "name": "Rosca com Elástico",
@@ -256,7 +303,9 @@
    "secondary": [],
    "equipment": [
     "Elásticos"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/rosca-com-elastico.webp"
   },
   {
    "name": "Tríceps na Polia",
@@ -264,7 +313,9 @@
    "secondary": [],
    "equipment": [
     "Polia Alta"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/triceps-na-polia.webp"
   },
   {
    "name": "Tríceps Testa com Barra W",
@@ -274,7 +325,9 @@
     "Barra W",
     "Anilhas até 100kg",
     "Banco Reto"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/triceps-testa-com-barra-w.webp"
   },
   {
    "name": "Tríceps Francês com Halter",
@@ -282,7 +335,9 @@
    "secondary": [],
    "equipment": [
     "Halteres até 10kg"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/triceps-frances-com-halter.webp"
   },
   {
    "name": "Flexão Diamante",
@@ -290,7 +345,9 @@
    "secondary": [
     "peito"
    ],
-   "equipment": []
+   "equipment": [],
+   "mode": "reps",
+   "media": "asset:assets/exercises/flexao-diamante.webp"
   },
   {
    "name": "Agachamento Livre",
@@ -303,7 +360,9 @@
     "Barra Olímpica 20kg",
     "Anilhas até 100kg",
     "Rack de Agachamento"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/agachamento-livre.webp"
   },
   {
    "name": "Agachamento no Smith",
@@ -314,7 +373,9 @@
    "equipment": [
     "Smith",
     "Anilhas até 100kg"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/agachamento-no-smith.webp"
   },
   {
    "name": "Leg Press 45",
@@ -325,7 +386,9 @@
    "equipment": [
     "Leg Press 45",
     "Anilhas até 200kg"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/leg-press-45.webp"
   },
   {
    "name": "Leg Press 90",
@@ -335,7 +398,9 @@
    ],
    "equipment": [
     "Leg Press 90"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/leg-press-90.webp"
   },
   {
    "name": "Cadeira Extensora",
@@ -343,7 +408,9 @@
    "secondary": [],
    "equipment": [
     "Cadeira Extensora"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/cadeira-extensora.webp"
   },
   {
    "name": "Agachamento Goblet",
@@ -353,7 +420,9 @@
    ],
    "equipment": [
     "Kettlebell até 16kg"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/agachamento-goblet.webp"
   },
   {
    "name": "Agachamento com Peso Corporal",
@@ -361,7 +430,9 @@
    "secondary": [
     "gluteos"
    ],
-   "equipment": []
+   "equipment": [],
+   "mode": "reps",
+   "media": "asset:assets/exercises/agachamento-com-peso-corporal.webp"
   },
   {
    "name": "Afundo",
@@ -370,7 +441,9 @@
     "gluteos",
     "posteriores"
    ],
-   "equipment": []
+   "equipment": [],
+   "mode": "reps",
+   "media": "asset:assets/exercises/afundo.webp"
   },
   {
    "name": "Levantamento Terra",
@@ -382,7 +455,9 @@
    "equipment": [
     "Barra Olímpica 20kg",
     "Anilhas até 100kg"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/levantamento-terra.webp"
   },
   {
    "name": "Stiff com Halteres",
@@ -392,7 +467,9 @@
    ],
    "equipment": [
     "Halteres até 30kg"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/stiff-com-halteres.webp"
   },
   {
    "name": "Mesa Flexora",
@@ -400,7 +477,9 @@
    "secondary": [],
    "equipment": [
     "Mesa Flexora"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/mesa-flexora.webp"
   },
   {
    "name": "Cadeira Flexora",
@@ -408,13 +487,17 @@
    "secondary": [],
    "equipment": [
     "Cadeira Flexora"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/cadeira-flexora.webp"
   },
   {
    "name": "Flexão Nórdica",
    "primary": "posteriores",
    "secondary": [],
-   "equipment": []
+   "equipment": [],
+   "mode": "reps",
+   "media": "asset:assets/exercises/flexao-nordica.webp"
   },
   {
    "name": "Elevação Pélvica com Barra",
@@ -426,7 +509,9 @@
     "Barra Olímpica 20kg",
     "Anilhas até 100kg",
     "Banco Reto"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/elevacao-pelvica-com-barra.webp"
   },
   {
    "name": "Cadeira Abdutora",
@@ -434,7 +519,9 @@
    "secondary": [],
    "equipment": [
     "Cadeira Abdutora"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/cadeira-abdutora.webp"
   },
   {
    "name": "Swing com Kettlebell",
@@ -444,7 +531,9 @@
    ],
    "equipment": [
     "Kettlebell até 16kg"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/swing-com-kettlebell.webp"
   },
   {
    "name": "Ponte de Glúteos",
@@ -452,7 +541,9 @@
    "secondary": [
     "posteriores"
    ],
-   "equipment": []
+   "equipment": [],
+   "mode": "reps",
+   "media": "asset:assets/exercises/ponte-de-gluteos.webp"
   },
   {
    "name": "Panturrilha na Máquina",
@@ -460,7 +551,9 @@
    "secondary": [],
    "equipment": [
     "Panturrilha Máquina"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/panturrilha-na-maquina.webp"
   },
   {
    "name": "Panturrilha no Leg Press",
@@ -469,26 +562,33 @@
    "equipment": [
     "Leg Press 45",
     "Anilhas até 100kg"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/panturrilha-no-leg-press.webp"
   },
   {
    "name": "Panturrilha em Pé",
    "primary": "panturrilhas",
    "secondary": [],
-   "equipment": []
+   "equipment": [],
+   "mode": "reps",
+   "media": "asset:assets/exercises/panturrilha-em-pe.webp"
   },
   {
    "name": "Abdominal Supra",
    "primary": "abdomen",
    "secondary": [],
-   "equipment": []
+   "equipment": [],
+   "mode": "reps",
+   "media": "asset:assets/exercises/abdominal-supra.webp"
   },
   {
    "name": "Prancha",
    "primary": "abdomen",
    "secondary": [],
    "equipment": [],
-   "mode": "time"
+   "mode": "time",
+   "media": "asset:assets/exercises/prancha.webp"
   },
   {
    "name": "Elevação de Pernas na Barra",
@@ -496,7 +596,9 @@
    "secondary": [],
    "equipment": [
     "Barra Fixa"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/elevacao-de-pernas-na-barra.webp"
   },
   {
    "name": "Abdominal na Polia",
@@ -504,7 +606,510 @@
    "secondary": [],
    "equipment": [
     "Polia Alta"
-   ]
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/abdominal-na-polia.webp"
+  },
+  {
+   "name": "Supino Inclinado com Barra",
+   "primary": "peito",
+   "secondary": [
+    "ombros",
+    "triceps"
+   ],
+   "equipment": [
+    "Barra Olímpica 20kg",
+    "Anilhas até 100kg",
+    "Banco Inclinado"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/supino-inclinado-com-barra.webp"
+  },
+  {
+   "name": "Supino Reto com Halteres",
+   "primary": "peito",
+   "secondary": [
+    "triceps",
+    "ombros"
+   ],
+   "equipment": [
+    "Halteres até 30kg",
+    "Banco Reto"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/supino-reto-com-halteres.webp"
+  },
+  {
+   "name": "Crucifixo com Halteres",
+   "primary": "peito",
+   "secondary": [],
+   "equipment": [
+    "Halteres até 30kg",
+    "Banco Reto"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/crucifixo-com-halteres.webp"
+  },
+  {
+   "name": "Flexão Declinada",
+   "primary": "peito",
+   "secondary": [
+    "ombros",
+    "triceps"
+   ],
+   "equipment": [
+    "Banco Reto"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/flexao-declinada.webp"
+  },
+  {
+   "name": "Remada Cavalinho",
+   "primary": "costas",
+   "secondary": [
+    "biceps",
+    "posteriores"
+   ],
+   "equipment": [
+    "Barra Olímpica 20kg",
+    "Anilhas até 100kg"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/remada-cavalinho.webp"
+  },
+  {
+   "name": "Puxada com Triângulo",
+   "primary": "costas",
+   "secondary": [
+    "biceps"
+   ],
+   "equipment": [
+    "Polia Alta"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/puxada-com-triangulo.webp"
+  },
+  {
+   "name": "Pull-over com Halter",
+   "primary": "costas",
+   "secondary": [
+    "peito",
+    "triceps"
+   ],
+   "equipment": [
+    "Halteres até 30kg",
+    "Banco Reto"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/pull-over-com-halter.webp"
+  },
+  {
+   "name": "Remada Curvada com Halteres",
+   "primary": "costas",
+   "secondary": [
+    "biceps",
+    "posteriores"
+   ],
+   "equipment": [
+    "Halteres até 30kg"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/remada-curvada-com-halteres.webp"
+  },
+  {
+   "name": "Bird Dog",
+   "primary": "costas",
+   "secondary": [
+    "gluteos",
+    "abdomen"
+   ],
+   "equipment": [],
+   "mode": "reps",
+   "media": "asset:assets/exercises/bird-dog.webp"
+  },
+  {
+   "name": "Desenvolvimento Militar com Barra",
+   "primary": "ombros",
+   "secondary": [
+    "triceps"
+   ],
+   "equipment": [
+    "Barra Olímpica 20kg",
+    "Anilhas até 100kg"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/desenvolvimento-militar-com-barra.webp"
+  },
+  {
+   "name": "Elevação Frontal com Halteres",
+   "primary": "ombros",
+   "secondary": [
+    "peito"
+   ],
+   "equipment": [
+    "Halteres até 10kg"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/elevacao-frontal-com-halteres.webp"
+  },
+  {
+   "name": "Crucifixo Inverso no Peck Deck",
+   "primary": "ombros",
+   "secondary": [
+    "costas"
+   ],
+   "equipment": [
+    "Peck Deck"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/crucifixo-inverso-no-peck-deck.webp"
+  },
+  {
+   "name": "Remada Alta com Barra W",
+   "primary": "ombros",
+   "secondary": [
+    "biceps"
+   ],
+   "equipment": [
+    "Barra W",
+    "Anilhas até 100kg"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/remada-alta-com-barra-w.webp"
+  },
+  {
+   "name": "Face Pull",
+   "primary": "ombros",
+   "secondary": [
+    "costas"
+   ],
+   "equipment": [
+    "Polia Alta"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/face-pull.webp"
+  },
+  {
+   "name": "Rosca Concentrada",
+   "primary": "biceps",
+   "secondary": [],
+   "equipment": [
+    "Halteres até 10kg",
+    "Banco Reto"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/rosca-concentrada.webp"
+  },
+  {
+   "name": "Rosca Inclinada com Halteres",
+   "primary": "biceps",
+   "secondary": [],
+   "equipment": [
+    "Halteres até 10kg",
+    "Banco Inclinado"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/rosca-inclinada-com-halteres.webp"
+  },
+  {
+   "name": "Rosca Direta com Barra",
+   "primary": "biceps",
+   "secondary": [
+    "ombros"
+   ],
+   "equipment": [
+    "Barra Olímpica 20kg",
+    "Anilhas até 100kg"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/rosca-direta-com-barra.webp"
+  },
+  {
+   "name": "Rosca na Polia Baixa",
+   "primary": "biceps",
+   "secondary": [],
+   "equipment": [
+    "Polia Baixa"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/rosca-na-polia-baixa.webp"
+  },
+  {
+   "name": "Tríceps Corda",
+   "primary": "triceps",
+   "secondary": [],
+   "equipment": [
+    "Polia Alta"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/triceps-corda.webp"
+  },
+  {
+   "name": "Tríceps no Banco",
+   "primary": "triceps",
+   "secondary": [
+    "ombros",
+    "peito"
+   ],
+   "equipment": [
+    "Banco Reto"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/triceps-no-banco.webp"
+  },
+  {
+   "name": "Tríceps Coice",
+   "primary": "triceps",
+   "secondary": [],
+   "equipment": [
+    "Halteres até 10kg",
+    "Banco Reto"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/triceps-coice.webp"
+  },
+  {
+   "name": "Supino Fechado",
+   "primary": "triceps",
+   "secondary": [
+    "peito",
+    "ombros"
+   ],
+   "equipment": [
+    "Barra Olímpica 20kg",
+    "Anilhas até 100kg",
+    "Banco Reto"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/supino-fechado.webp"
+  },
+  {
+   "name": "Tríceps com Elástico",
+   "primary": "triceps",
+   "secondary": [],
+   "equipment": [
+    "Elásticos"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/triceps-com-elastico.webp"
+  },
+  {
+   "name": "Agachamento Búlgaro",
+   "primary": "quadriceps",
+   "secondary": [
+    "gluteos"
+   ],
+   "equipment": [
+    "Halteres até 10kg",
+    "Banco Reto"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/agachamento-bulgaro.webp"
+  },
+  {
+   "name": "Cadeira na Parede",
+   "primary": "quadriceps",
+   "secondary": [
+    "gluteos"
+   ],
+   "equipment": [],
+   "mode": "time",
+   "media": "asset:assets/exercises/cadeira-na-parede.webp"
+  },
+  {
+   "name": "Agachamento Frontal",
+   "primary": "quadriceps",
+   "secondary": [
+    "gluteos"
+   ],
+   "equipment": [
+    "Barra Olímpica 20kg",
+    "Anilhas até 100kg",
+    "Rack de Agachamento"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/agachamento-frontal.webp"
+  },
+  {
+   "name": "Step-up no Banco",
+   "primary": "quadriceps",
+   "secondary": [
+    "gluteos"
+   ],
+   "equipment": [
+    "Halteres até 10kg",
+    "Banco Reto"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/step-up-no-banco.webp"
+  },
+  {
+   "name": "Stiff com Barra",
+   "primary": "posteriores",
+   "secondary": [
+    "gluteos"
+   ],
+   "equipment": [
+    "Barra Olímpica 20kg",
+    "Anilhas até 100kg"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/stiff-com-barra.webp"
+  },
+  {
+   "name": "Bom Dia",
+   "primary": "posteriores",
+   "secondary": [
+    "gluteos"
+   ],
+   "equipment": [],
+   "mode": "reps",
+   "media": "asset:assets/exercises/bom-dia.webp"
+  },
+  {
+   "name": "Agachamento Sumô",
+   "primary": "gluteos",
+   "secondary": [
+    "quadriceps"
+   ],
+   "equipment": [
+    "Halteres até 30kg"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/agachamento-sumo.webp"
+  },
+  {
+   "name": "Coice no Chão",
+   "primary": "gluteos",
+   "secondary": [
+    "posteriores"
+   ],
+   "equipment": [],
+   "mode": "reps",
+   "media": "asset:assets/exercises/coice-no-chao.webp"
+  },
+  {
+   "name": "Elevação Pélvica Unilateral",
+   "primary": "gluteos",
+   "secondary": [
+    "posteriores"
+   ],
+   "equipment": [],
+   "mode": "reps",
+   "media": "asset:assets/exercises/elevacao-pelvica-unilateral.webp"
+  },
+  {
+   "name": "Hidrante",
+   "primary": "gluteos",
+   "secondary": [],
+   "equipment": [],
+   "mode": "reps",
+   "media": "asset:assets/exercises/hidrante.webp"
+  },
+  {
+   "name": "Coice na Polia",
+   "primary": "gluteos",
+   "secondary": [
+    "posteriores"
+   ],
+   "equipment": [
+    "Polia Baixa"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/coice-na-polia.webp"
+  },
+  {
+   "name": "Abdução com Elástico",
+   "primary": "gluteos",
+   "secondary": [],
+   "equipment": [
+    "Elásticos"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/abducao-com-elastico.webp"
+  },
+  {
+   "name": "Panturrilha Unilateral no Degrau",
+   "primary": "panturrilhas",
+   "secondary": [],
+   "equipment": [],
+   "mode": "reps",
+   "media": "asset:assets/exercises/panturrilha-unilateral-no-degrau.webp"
+  },
+  {
+   "name": "Panturrilha Sentado com Halteres",
+   "primary": "panturrilhas",
+   "secondary": [],
+   "equipment": [
+    "Halteres até 30kg",
+    "Banco Reto"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/panturrilha-sentado-com-halteres.webp"
+  },
+  {
+   "name": "Polichinelo",
+   "primary": "panturrilhas",
+   "secondary": [
+    "ombros",
+    "quadriceps"
+   ],
+   "equipment": [],
+   "mode": "time",
+   "media": "asset:assets/exercises/polichinelo.webp"
+  },
+  {
+   "name": "Prancha Lateral",
+   "primary": "abdomen",
+   "secondary": [
+    "ombros"
+   ],
+   "equipment": [],
+   "mode": "time",
+   "media": "asset:assets/exercises/prancha-lateral.webp"
+  },
+  {
+   "name": "Mountain Climber",
+   "primary": "abdomen",
+   "secondary": [
+    "ombros",
+    "quadriceps"
+   ],
+   "equipment": [],
+   "mode": "time",
+   "media": "asset:assets/exercises/mountain-climber.webp"
+  },
+  {
+   "name": "Abdominal Bicicleta",
+   "primary": "abdomen",
+   "secondary": [],
+   "equipment": [],
+   "mode": "reps",
+   "media": "asset:assets/exercises/abdominal-bicicleta.webp"
+  },
+  {
+   "name": "Elevação de Pernas Deitado",
+   "primary": "abdomen",
+   "secondary": [],
+   "equipment": [],
+   "mode": "reps",
+   "media": "asset:assets/exercises/elevacao-de-pernas-deitado.webp"
+  },
+  {
+   "name": "Dead Bug",
+   "primary": "abdomen",
+   "secondary": [],
+   "equipment": [],
+   "mode": "reps",
+   "media": "asset:assets/exercises/dead-bug.webp"
+  },
+  {
+   "name": "Abdominal Canivete",
+   "primary": "abdomen",
+   "secondary": [],
+   "equipment": [],
+   "mode": "reps",
+   "media": "asset:assets/exercises/abdominal-canivete.webp"
   }
  ]
 }

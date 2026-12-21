@@ -41,7 +41,7 @@ The script uses `flutter` from your `PATH`. If it isn't there, it falls back to 
 
 ## First launch
 
-On the very first launch the app creates its database and loads `assets/seed/exercises.json`. That gives you **52 exercises** across the ten muscle groups and **28 equipment items**, from "Barra Olímpica 20kg" and "Halteres até 30kg" down to "Elásticos". The seed runs only once, through the same importer used for backups.
+On the very first launch the app creates its database and loads `assets/seed/exercises.json`. That gives you **96 exercises**, each with a bundled animation, across the ten muscle groups and **28 equipment items**, from "Barra Olímpica 20kg" and "Halteres até 30kg" down to "Elásticos". The seed runs through the same importer used for backups, on first launch and, additively, when an update ships a larger catalog: your own exercises and edits are never overwritten.
 
 Bottom navigation tabs:
 

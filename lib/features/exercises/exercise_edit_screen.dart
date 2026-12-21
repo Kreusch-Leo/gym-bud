@@ -7,6 +7,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 import '../../core/equipment_checklist.dart';
+import '../../core/exercise_media.dart';
 import '../../core/muscle_group.dart';
 import '../../core/tracking_mode.dart';
 import '../../data/repositories.dart';
@@ -129,8 +130,7 @@ class _ExerciseEditScreenState extends ConsumerState<ExerciseEditScreen> {
       body: ListView(
         padding: const EdgeInsets.only(bottom: 96),
         children: [
-          if (media != null && File(media).existsSync())
-            Image.file(File(media), height: 200, fit: BoxFit.contain),
+          if (media != null) SizedBox(height: 200, child: ExerciseMedia(media)),
           Padding(
             padding: const EdgeInsets.all(16),
             child: Column(

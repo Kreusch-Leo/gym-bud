@@ -6,7 +6,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'data/database.dart';
 import 'data/repositories.dart';
 import 'planner/planner.dart';
+import 'planner/routines.dart';
 import 'services/location_service.dart';
+import 'services/health_connect_service.dart';
 import 'services/notification_service.dart';
 
 final dbProvider = Provider<AppDatabase>((ref) {
@@ -31,6 +33,10 @@ final metricsRepoProvider = Provider(
 /// Inicializado em `main()` e injetado por override.
 final notificationsProvider = Provider<NotificationService>(
   (ref) => throw UnimplementedError('override em main()'),
+);
+
+final healthConnectProvider = Provider<HealthConnectService>(
+  (ref) => HealthConnectService(),
 );
 
 final equipmentProvider = StreamProvider(
@@ -135,15 +141,7 @@ final suggestionProvider = FutureProvider<Suggestion?>((ref) async {
       .firstOrNull
       ?.equipmentIds;
   final input = PlannerInput(
-    exercises: [
-      for (final e in exercises)
-        PlannerExercise(
-          id: e.exercise.id,
-          primary: e.exercise.primaryMuscle,
-          secondary: e.exercise.secondaryMuscles,
-          equipment: e.equipmentIds,
-        ),
-    ],
+    exercises: [for (final e in exercises) plannerExercise(e)],
     history: [
       for (final workout in recent)
         for (final entry in workout.entries)
@@ -158,6 +156,34 @@ final suggestionProvider = FutureProvider<Suggestion?>((ref) async {
     now: DateTime.now(),
   );
   return _planInIsolate(input);
+});
+
+PlannerExercise plannerExercise(ExerciseInfo e) => PlannerExercise(
+  id: e.exercise.id,
+  primary: e.exercise.primaryMuscle,
+  secondary: e.exercise.secondaryMuscles,
+  equipment: e.equipmentIds,
+);
+
+/// Equipamentos do local atual (vazio = só peso corporal).
+final availableEquipmentProvider = Provider<Set<int>>((ref) {
+  final gymId = ref.watch(locationProvider).gymId;
+  final gyms = ref.watch(gymsProvider).value ?? const <GymInfo>[];
+  return gyms.where((g) => g.gym.id == gymId).firstOrNull?.equipmentIds ??
+      const {};
+});
+
+/// Rotinas de "Foco por grupo" viáveis no local atual; `null` enquanto o catálogo
+/// carrega.
+final focusRoutinesProvider = Provider.family<List<Routine>?, FocusGroup>((
+  ref,
+  focus,
+) {
+  final exercises = ref.watch(exercisesProvider).value;
+  if (exercises == null) return null;
+  return buildRoutines(focus, [
+    for (final e in exercises) plannerExercise(e),
+  ], ref.watch(availableEquipmentProvider));
 });
 
 /// Função de topo: o closure enviado ao isolate só pode capturar [input] (nunca o `ref`).

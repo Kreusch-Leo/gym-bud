@@ -1,9 +1,9 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:drift/drift.dart';
 
 import '../core/effort.dart';
+import '../core/exercise_media.dart';
 import '../core/muscle_group.dart';
 import '../core/tracking_mode.dart';
 import 'database.dart';
@@ -15,6 +15,7 @@ import 'database.dart';
 ///   "equipment": ["Barra Olímpica 20kg"],
 ///   "exercises": [{"name": "...", "primary": "peito", "secondary": ["triceps"],
 ///                  "equipment": ["Barra Olímpica 20kg"], "media": null, "mode": "reps"}],
+///   (media: caminho de arquivo ou asset empacotado, "asset:assets/exercises/x.webp")
 ///   "gyms": [{"name": "...", "lat": 0, "lng": 0, "radius": 100, "equipment": []}],
 ///   "workouts": [{"startedAt": "ISO-8601", "endedAt": "ISO-8601", "gym": "...", "effort": "right",
 ///                 "exercises": [{"exercise": "...", "sets": [{"weight": 20, "reps": 10, "at": "ISO-8601"},
@@ -70,7 +71,6 @@ Future<ImportResult> importBackup(AppDatabase db, String source) async {
         if (primary == null) {
           throw FormatException('Grupo muscular inválido em "$name"');
         }
-        final media = e['media'] as String?;
         final id = await db
             .into(db.exercises)
             .insert(
@@ -81,9 +81,7 @@ Future<ImportResult> importBackup(AppDatabase db, String source) async {
                   for (final g in _list<String>(e['secondary']))
                     ?MuscleGroup.tryParse(g),
                 ]),
-                mediaPath: Value(
-                  media != null && File(media).existsSync() ? media : null,
-                ),
+                mediaPath: Value(usableMedia(e['media'] as String?)),
                 trackingMode: Value.absentIfNull(
                   TrackingMode.tryParse(e['mode'] as String?),
                 ),
@@ -219,6 +217,25 @@ Future<ImportResult> importBackup(AppDatabase db, String source) async {
   }
   return result;
 }
+
+/// Aplica o catálogo empacotado de forma aditiva, numa transação: exercícios e
+/// equipamentos novos entram via [importBackup]; os existentes (casados por nome)
+/// só ganham a mídia do seed quando não têm nenhuma. Grupos e modo dos existentes
+/// ficam como estão, pois não há como saber se o usuário os editou.
+Future<ImportResult> applySeed(AppDatabase db, String source) =>
+    db.transaction(() async {
+      final result = await importBackup(db, source);
+      final json = jsonDecode(source) as Map<String, dynamic>;
+      for (final e in _list<Map<String, dynamic>>(json['exercises'])) {
+        final media = usableMedia(e['media'] as String?);
+        if (media == null) continue;
+        await (db.update(db.exercises)..where(
+              (t) => t.name.equals(e['name'] as String) & t.mediaPath.isNull(),
+            ))
+            .write(ExercisesCompanion(mediaPath: Value(media)));
+      }
+      return result;
+    });
 
 /// Backup completo (o treino ativo, se houver, fica de fora).
 Future<String> exportBackup(AppDatabase db) async {

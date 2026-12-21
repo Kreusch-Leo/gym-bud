@@ -5,19 +5,25 @@ description: Running a workout in Gym Bud, step by step, with smart rest and cra
 
 ## Before you start: the overview
 
-Opening the suggested workout shows an overview with an estimate such as **≈ 42 min · 5 exercícios**. The button reflects the session's state:
+Opening the day's workout or a routine shows an overview: the name (the routine, or the muscle groups), **≈ 42 min** and **5 exercícios**, then the exercise list with each animation as a thumbnail. The buttons reflect the session's state:
 
 | Button | State |
 | --- | --- |
 | **Iniciar** | No workout in progress |
-| **Continuar · N%** | A workout is in progress. N is the share of planned sets already done |
-| **Reiniciar** | Start the active workout over: same exercises and targets, sets cleared, clock back to zero |
+| **Continuar** · N% concluído | A workout is in progress. N is the share of planned sets already done |
+| **Reiniciar** | Start the active workout over: same exercises and targets, sets cleared, clock back to zero, back to **Prepare-se** |
+
+**Editar** turns on edit mode, before starting or with the workout in progress: drag the handle to reorder, **⇄** swaps an exercise for another of the same main group that fits the current location, and the bin removes it. An exercise that already has sets can't be swapped (remove it instead).
 
 The estimate counts each exercise's target sets × (work + rest). Work is the target time in time mode, or **3 s per rep** in reps mode. Rest uses the smart-rest rule below, or your custom rest if you set one.
 
 ## During the session
 
 The active workout runs **one step at a time**. Each step is either an exercise or a rest.
+
+### Prepare-se
+
+Starting or restarting a workout with exercises opens a **15 s** countdown before the first set: **PREPARE-SE!**, the exercise, its first set and target, and a circular timer. **Começar agora** skips it. It is the same persisted rest as between sets, so it survives the app going to the background and notifies you when it ends; a time-mode exercise starts counting by itself. A free workout (no exercises) starts without it.
 
 ### Exercise step
 

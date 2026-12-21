@@ -69,7 +69,7 @@ The planner first searches with no equipment restriction to find the *ideal* ses
 
 | Strategy | When | What you see |
 | --- | --- | --- |
-| `ideal` | Every exercise in the ideal plan is feasible here | "Estes são os grupos mais atrasados e descansados para hoje." |
+| `ideal` | Every exercise in the ideal plan is feasible here | "Os grupos mais atrasados e descansados da semana." |
 | `substituteExercises` | Keeping the ideal groups with feasible exercises is at least as good as switching groups | "Faltam equipamentos aqui para o plano ideal: os grupos do dia foram mantidos e os exercícios incompatíveis, substituídos." |
 | `switchGroups` | Switching to other groups balances the week better, even after a penalty of **0.05** per changed group | "O ideal para hoje seria …, mas não há equipamento suficiente aqui. Trocar os grupos do dia preserva melhor o equilíbrio." |
 | `none` | Nothing is feasible: everything is fatigued, or no exercise fits this location | "Nenhum exercício viável agora: … Descanse ou escolha outro local." |
@@ -78,9 +78,17 @@ The penalty is small on purpose. For scale, one 3-set exercise for a group with 
 
 The final list is grouped by muscle group, in the order the groups entered the plan.
 
+## Focus by group
+
+Below **TREINO DO DIA**, **Foco por grupo** offers ready routines for one area at a time: **Peito**, **Costas**, **Pernas** (quadriceps, hamstrings, glutes, calves), **Ombros**, **Braços** (biceps, triceps) and **Abdômen**. Each area has three levels: **Iniciante** (4 exercises), **Intermediário** (6) and **Avançado** (8).
+
+Routines use the same feasibility rule as the planner, so they only list exercises the current location supports. They are deterministic: compound lifts (with secondary groups) come first, multi-group areas alternate their groups, and repeated combinations of secondary groups and equipment are avoided. Each level extends the one before it. If the location has too few exercises, the card shows how many fit ("só 2 de 4 viáveis aqui") and the larger levels are hidden.
+
+The builder is `lib/planner/routines.dart`, covered by `test/routines_test.dart`.
+
 ## Volume balance on screen
 
-Under the suggestion, **Equilíbrio de volume** shows one bar per group, filled to `1 − deficit`, so a full bar means the group is on target for the week. Groups whose fatigue has reached the limit are flagged as still recovering.
+Below the routines, **Equilíbrio de volume** shows one bar per group, filled to `1 − deficit`, so a full bar means the group is on target for the week. Groups whose fatigue has reached the limit are flagged as still recovering.
 
 ## Making the suggestions better
 

@@ -1,12 +1,12 @@
 ---
 title: Data schemas
-description: The SQLite tables behind Gym Bud (Drift, schema v3) and the JSON format used for the seed catalog, backups and imports.
+description: The SQLite tables behind Gym Bud (Drift, schema v4) and the JSON format used for the seed catalog, backups and imports.
 ---
 
 Gym Bud stores data in two places only:
 
 - a **SQLite database** on the device, managed by Drift (`lib/data/database.dart`);
-- **JSON files** that you export or import yourself (`lib/data/backup.dart`). The same format also ships the seed catalog in `assets/seed/exercises.json`.
+- **JSON files** that you export or import yourself (`lib/data/backup.dart`). The same format also ships the seed catalog in `assets/seed/exercises.json`: 96 exercises, each with a bundled animation in `assets/exercises/` (slug: lowercase name, accents removed, every other non-alphanumeric run turned into `-`).
 
 ## Enumerations
 
@@ -18,7 +18,7 @@ Enums are stored by their Dart `name`, both in the database and in JSON. The nam
 | `TrackingMode` | `reps`, `time` | Repetições, Tempo |
 | `Effort` | `hard`, `right`, `easy` | Muito difícil, Na medida, Muito fácil |
 
-## Database (schema v3)
+## Database (schema v4)
 
 Foreign keys are enforced (`PRAGMA foreign_keys = ON`). Deletes cascade unless noted.
 
@@ -39,7 +39,7 @@ Foreign keys are enforced (`PRAGMA foreign_keys = ON`). Deletes cascade unless n
 | `name` | text | Unique |
 | `primaryMuscle` | `MuscleGroup` | Counts 1 per set |
 | `secondaryMuscles` | text (JSON list of `MuscleGroup`) | Each counts 0.5 per set. Default `[]` |
-| `mediaPath` | text? | Local GIF or image file |
+| `mediaPath` | text? | Local GIF or image file, or a bundled asset written `asset:assets/exercises/<slug>.webp` |
 | `trackingMode` | `TrackingMode` | Default `reps` |
 
 **`ExerciseEquipments`** (`exerciseId`, `equipmentId`; composite key). This is everything an exercise needs. All of it must be present for the exercise to be feasible.
@@ -112,7 +112,7 @@ One format serves the seed, backups and imports. Every top-level key is optional
       "primary": "peito",
       "secondary": ["triceps", "ombros"],
       "equipment": ["Barra Olímpica 20kg", "Anilhas até 100kg", "Banco Reto"],
-      "media": null,
+      "media": "asset:assets/exercises/supino-reto-com-barra.webp",
       "mode": "reps"
     }
   ],
@@ -164,7 +164,7 @@ References between objects use **names**, never database ids, so a file can move
 - **Additive only.** Nothing is updated or deleted. Equipment, exercises and gyms that already exist (same name) are skipped. A workout is skipped if one with the same `startedAt` exists, and a metric if one with the same `date` exists. Re-importing the same file is a no-op.
 - **All or nothing.** The import runs in one transaction. Any error rolls back the whole file.
 - Unknown equipment names are created on the fly.
-- `media` is kept only if that file exists on the device.
+- `media` is kept if it is a bundled asset (`asset:` prefix) or a file that exists on the device; otherwise it is dropped. Export writes it back unchanged.
 - A workout without `endedAt` is closed at `startedAt`, and a set without `at` takes the workout's `startedAt`.
 
 The import fails with a message for:

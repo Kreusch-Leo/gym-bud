@@ -26,3 +26,7 @@ enum MuscleGroup {
     return null;
   }
 }
+
+/// `Costas · Bíceps`: os grupos, sem repetir, na ordem em que aparecem.
+String groupsLabel(Iterable<MuscleGroup> groups) =>
+    {for (final g in groups) g.label}.join(' · ');

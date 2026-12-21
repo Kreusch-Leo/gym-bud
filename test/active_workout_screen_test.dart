@@ -63,6 +63,13 @@ void main() {
       ),
     );
     await settle();
+    // Treino recém-iniciado: "Prepare-se" antes da primeira série.
+    expect(find.text('PREPARE-SE!'), findsOneWidget);
+    expect(find.text('Série 1 de 1 · ×16'), findsOneWidget);
+    expect(find.text('DESCANSO'), findsNothing);
+    await tester.tap(find.byTooltip('Começar agora'));
+    await settle();
+    expect(find.text('PREPARE-SE!'), findsNothing);
     expect(find.text('×16'), findsOneWidget);
     expect(find.text('Série 1 de 1'), findsOneWidget);
 
