@@ -366,7 +366,8 @@ class Exercise extends DataClass implements Insertable<Exercise> {
   final MuscleGroup primaryMuscle;
   final List<MuscleGroup> secondaryMuscles;
 
-  /// Caminho de um GIF/imagem copiado para a pasta do app.
+  /// Caminho de um GIF/imagem copiado para a pasta do app, ou asset empacotado
+  /// com o prefixo `asset:` (ver `core/exercise_media.dart`).
   final String? mediaPath;
 
   /// Modo padrão do exercício; cada treino pode trocar o seu (ver [WorkoutExercises.mode]).
