@@ -166,7 +166,7 @@ class AppDatabase extends _$AppDatabase {
   final Future<String> Function()? loadSeed;
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -200,8 +200,9 @@ class AppDatabase extends _$AppDatabase {
         // Quem vem da v1 já ganhou a coluna ao recriar a tabela acima.
         await m.addColumn(workouts, workouts.effort);
       }
-      if (from < 4) {
-        // Catálogo novo (96 exercícios com animação): só acrescenta.
+      if (from < 5) {
+        // Catálogo novo (v4: 96 exercícios com animação; v5: mais 72): só
+        // acrescenta. Uma aplicação cobre quem vem de qualquer versão anterior.
         final seed = await loadSeed?.call();
         if (seed != null) await applySeed(this, seed);
       }

@@ -1,12 +1,12 @@
 ---
 title: Data schemas
-description: The SQLite tables behind Gym Bud (Drift, schema v4) and the JSON format used for the seed catalog, backups and imports.
+description: The SQLite tables behind Gym Bud (Drift, schema v5) and the JSON format used for the seed catalog, backups and imports.
 ---
 
 Gym Bud stores data in two places only:
 
 - a **SQLite database** on the device, managed by Drift (`lib/data/database.dart`);
-- **JSON files** that you export or import yourself (`lib/data/backup.dart`). The same format also ships the seed catalog in `assets/seed/exercises.json`: 96 exercises, each with a bundled animation in `assets/exercises/` (slug: lowercase name, accents removed, every other non-alphanumeric run turned into `-`).
+- **JSON files** that you export or import yourself (`lib/data/backup.dart`). The same format also ships the seed catalog in `assets/seed/exercises.json`: 168 exercises, each with a bundled animation in `assets/exercises/` (slug: lowercase name, accents removed, every other non-alphanumeric run turned into `-`).
 
 ## Enumerations
 
@@ -18,7 +18,7 @@ Enums are stored by their Dart `name`, both in the database and in JSON. The nam
 | `TrackingMode` | `reps`, `time` | Repetições, Tempo |
 | `Effort` | `hard`, `right`, `easy` | Muito difícil, Na medida, Muito fácil |
 
-## Database (schema v4)
+## Database (schema v5)
 
 Foreign keys are enforced (`PRAGMA foreign_keys = ON`). Deletes cascade unless noted.
 

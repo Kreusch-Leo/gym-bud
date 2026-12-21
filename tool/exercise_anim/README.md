@@ -13,6 +13,7 @@ tool/exercise_anim/.venv/bin/pip install Pillow
 tool/exercise_anim/.venv/bin/python tool/exercise_anim/render.py            # todos
 tool/exercise_anim/.venv/bin/python tool/exercise_anim/render.py --only "Barra Fixa"
 tool/exercise_anim/.venv/bin/python tool/exercise_anim/render.py --group costas   # lote por grupo (pesquisa.json)
+tool/exercise_anim/.venv/bin/python tool/exercise_anim/render.py --new --group costas   # só os "novo": true
 ```
 
 Avisos `não alcança o alvo` indicam membro esticado: ajuste a pose.
@@ -63,8 +64,14 @@ O loop vai do primeiro ao último keyframe e volta, com ease-in-out e pausa nos 
 por inteiro em cada keyframe (alvo × ângulos entre keyframes é convertido em ângulos, sem salto).
 Movimento alternado (rosca alternada, dead bug): 3 keyframes — lado próximo, neutro, lado afastado.
 
+**Ciclo contínuo** (cardio: pedalar, correr, remo): `"cycle": true` percorre os keyframes em
+velocidade constante, sem pausa nem volta; repita o primeiro keyframe no fim para fechar o loop.
+Alongamento/mobilidade: 2 keyframes (entrada → posição) com `"duration"` ~4 e `"hold"` ~0.3.
+
 **Isométrico** (Prancha, Cadeira na Parede): um único keyframe → respiração leve (`"breath"`, graus,
 padrão 0.9) e pulso no destaque do músculo.
+
+`"far_arm_front": true` desenha o braço afastado por cima de tudo (mão que puxa o braço cruzado).
 
 Ordem de desenho: fundo → props `far` → membros afastados → tronco → membros próximos → props
 `near` → cabeça (nunca coberta). A barra desenha a anilha afastada atrás do corpo e a próxima (aro)
@@ -84,6 +91,10 @@ pegada, elástico, rolo). `"pair": true` duplica o prop no lado afastado (um hal
 | `pullup_bar` (seção da barra + trave em L) | `at`, `mount` (`[dx, dy]`: braço horizontal, depois vertical) |
 | `parallel_bars` | `at` |
 | `band` (elástico) | `at`, `to` |
+| `ball` (bola medicinal, roda) | `at`, `r` |
+| `loop` (mini band nas coxas, perfil) | `at`, `r`; de frente use `band` de `knee` a `knee_far` |
+| `rope` (corda de pular, em arco) | `at` (ponta, anime com o ciclo), `from`/`to` (padrão `hand`/`hand_far`), `bulge` |
+| `point` (âncora invisível: ponta da corda, fixação animada) | `at` |
 | `platform` (leg press) | `at`, `angle`, `len`, `rails` (`[[ângulo, comprimento]]`) |
 
 Para mão/pé acompanharem um equipamento, anime o prop (`"props": {"bar": [x, y]}`) e use

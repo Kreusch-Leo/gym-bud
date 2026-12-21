@@ -25,8 +25,8 @@ void main() {
     addTearDown(db.close);
     final exercises = await CatalogRepository(db).watchExercises().first;
     final equipment = await CatalogRepository(db).watchEquipment().first;
-    expect(exercises, hasLength(96));
-    expect(equipment, hasLength(28));
+    expect(exercises, hasLength(168));
+    expect(equipment, hasLength(48));
     expect(
       exercises.map((e) => e.exercise.mediaPath),
       everyElement(startsWith(assetMediaPrefix)),
@@ -288,8 +288,8 @@ void main() {
     final target = open(seed: false);
     addTearDown(target.close);
     final result = await importBackup(target, json);
-    expect(result.exercises, 96);
-    expect(result.equipment, 28);
+    expect(result.exercises, 168);
+    expect(result.equipment, 48);
     expect(result.gyms, 1);
     expect(result.workouts, 1);
     expect(result.metrics, 1);
@@ -482,8 +482,8 @@ void main() {
       ) as Map<String, dynamic>;
       final exercises = (seed['exercises'] as List)
           .cast<Map<String, dynamic>>();
-      expect(exercises, hasLength(96));
-      expect(exercises.map((e) => e['name']).toSet(), hasLength(96));
+      expect(exercises, hasLength(168));
+      expect(exercises.map((e) => e['name']).toSet(), hasLength(168));
       for (final e in exercises) {
         final media = e['media'] as String;
         expect(media, startsWith('${assetMediaPrefix}assets/exercises/'));
@@ -583,7 +583,7 @@ void main() {
         for (final e in await CatalogRepository(db).watchExercises().first)
           e.exercise.name: e.exercise,
       };
-      expect(byName, hasLength(97), reason: '96 do catálogo + 1 do usuário');
+      expect(byName, hasLength(169), reason: '168 do catálogo + 1 do usuário');
       expect(
         byName['Supino Reto com Barra']!.mediaPath,
         'asset:assets/exercises/supino-reto-com-barra.webp',
@@ -602,4 +602,82 @@ void main() {
       expect(history.entries.single.sets.single.weightKg, 50);
     },
   );
+
+  test('migração da v4 acrescenta os 72 exercícios novos sem perder dados do usuário', () async {
+    final dir = await Directory.systemTemp.createTemp('gym_bud_v4');
+    addTearDown(() => dir.delete(recursive: true));
+    final file = File('${dir.path}/db.sqlite');
+    final seed = jsonDecode(
+      File('assets/seed/exercises.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    // Catálogo da v4: os 96 primeiros exercícios e 28 equipamentos do seed.
+    final seedV4 = jsonEncode({
+      'equipment': (seed['equipment'] as List).take(28).toList(),
+      'exercises': (seed['exercises'] as List).take(96).toList(),
+    });
+
+    final v4 = AppDatabase(
+      executor: NativeDatabase(file),
+      loadSeed: () async => seedV4,
+    );
+    final catalog = CatalogRepository(v4);
+    final before = await catalog.watchExercises().first;
+    expect(before, hasLength(96));
+    expect(before.map((e) => e.exercise.name), isNot(contains('Hack Squat')));
+    final squat = before.firstWhere(
+      (e) => e.exercise.name == 'Agachamento Livre',
+    );
+    await catalog.saveExercise(
+      id: squat.exercise.id,
+      name: 'Agachamento Livre',
+      primary: MuscleGroup.gluteos,
+      secondary: const [],
+      equipmentIds: const {},
+      mediaPath: '/fotos/meu-agachamento.gif',
+      trackingMode: TrackingMode.time,
+    );
+    await catalog.saveExercise(
+      name: 'Exercício do Usuário',
+      primary: MuscleGroup.biceps,
+      secondary: const [],
+      equipmentIds: const {},
+      mediaPath: null,
+      trackingMode: TrackingMode.reps,
+    );
+    final workouts = WorkoutRepository(v4);
+    final workout = await workouts.start(exerciseIds: [squat.exercise.id]);
+    await workouts.setRestEndsAt(workout, null); // pula o "Prepare-se"
+    final link = (await workouts.watchActive().first)!.entries.first.link.id;
+    await workouts.setTargets(link, weightKg: 80, reps: 5);
+    await workouts.completeSet(link);
+    await workouts.finish(workout);
+    // Banco v4: o esquema não mudou na v5, só o catálogo.
+    await v4.customStatement('PRAGMA user_version = 4');
+    await v4.close();
+
+    final db = AppDatabase(
+      executor: NativeDatabase(file),
+      loadSeed: () => File('assets/seed/exercises.json').readAsString(),
+    );
+    addTearDown(db.close);
+    final after = await CatalogRepository(db).watchExercises().first;
+    final byName = {for (final e in after) e.exercise.name: e.exercise};
+    expect(byName, hasLength(169), reason: '168 do catálogo + 1 do usuário');
+    expect(await CatalogRepository(db).watchEquipment().first, hasLength(48));
+    expect(
+      byName['Hack Squat']!.mediaPath,
+      'asset:assets/exercises/hack-squat.webp',
+    );
+    expect(byName['Elíptico']!.trackingMode, TrackingMode.time);
+    final mine = byName['Agachamento Livre']!;
+    expect(
+      (mine.mediaPath, mine.primaryMuscle, mine.trackingMode),
+      ('/fotos/meu-agachamento.gif', MuscleGroup.gluteos, TrackingMode.time),
+      reason: 'o que o usuário editou fica',
+    );
+    expect(byName['Exercício do Usuário']!.mediaPath, isNull);
+    final history = (await WorkoutRepository(db).watchHistory().first).single;
+    expect(history.entries.single.exercise.name, 'Agachamento Livre');
+    expect(history.entries.single.sets.single.weightKg, 80);
+  });
 }

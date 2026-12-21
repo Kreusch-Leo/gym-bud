@@ -6604,5 +6604,8209 @@
         }
       }
     ]
+  },
+  "Crucifixo no Voador Articulado": {
+    "duration": 2.0,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "seat",
+        "type": "pad",
+        "points": [
+          [
+            -0.2,
+            0.47
+          ],
+          [
+            0.22,
+            0.47
+          ]
+        ],
+        "legs": [
+          0.0
+        ]
+      },
+      {
+        "id": "back",
+        "type": "pad",
+        "points": [
+          [
+            -0.14,
+            0.52
+          ],
+          [
+            -0.14,
+            1.2
+          ]
+        ],
+        "legs": [
+          -0.14
+        ]
+      },
+      {
+        "id": "handle",
+        "type": "grip",
+        "at": "hand",
+        "r": 0.035
+      },
+      {
+        "id": "frame",
+        "type": "rod",
+        "points": [
+          [
+            -0.14,
+            1.2
+          ],
+          [
+            -0.14,
+            1.78
+          ],
+          [
+            0.06,
+            1.78
+          ]
+        ],
+        "thickness": 0.04
+      },
+      {
+        "id": "lever",
+        "type": "rod",
+        "points": [
+          [
+            0.06,
+            1.78
+          ],
+          "hand"
+        ],
+        "thickness": 0.035
+      }
+    ],
+    "base": {
+      "hip": [
+        0.0,
+        0.565
+      ],
+      "torso": 180,
+      "leg": {
+        "target": [
+          0.48,
+          0.08
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "arm": {
+          "angles": [
+            88,
+            25
+          ],
+          "scale": [
+            0.2,
+            0.25
+          ]
+        }
+      },
+      {
+        "arm": {
+          "angles": [
+            86,
+            22
+          ],
+          "scale": [
+            1,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Crucifixo Inverso no Voador Articulado": {
+    "duration": 2.0,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "seat",
+        "type": "pad",
+        "points": [
+          [
+            -0.22,
+            0.48
+          ],
+          [
+            0.18,
+            0.48
+          ]
+        ],
+        "legs": [
+          -0.02
+        ]
+      },
+      {
+        "id": "chest",
+        "type": "pad",
+        "points": [
+          [
+            0.2,
+            0.82
+          ],
+          [
+            0.2,
+            1.12
+          ]
+        ],
+        "thickness": 0.07
+      },
+      {
+        "id": "col",
+        "type": "rod",
+        "points": [
+          [
+            0.27,
+            0.82
+          ],
+          [
+            0.27,
+            0.0
+          ]
+        ],
+        "thickness": 0.04
+      },
+      {
+        "id": "handle",
+        "type": "grip",
+        "at": "hand",
+        "r": 0.035
+      },
+      {
+        "id": "frame",
+        "type": "rod",
+        "points": [
+          [
+            0.27,
+            0.82
+          ],
+          [
+            0.27,
+            1.8
+          ],
+          [
+            0.5,
+            1.8
+          ]
+        ],
+        "thickness": 0.04
+      },
+      {
+        "id": "lever",
+        "type": "rod",
+        "points": [
+          [
+            0.5,
+            1.8
+          ],
+          "hand"
+        ],
+        "thickness": 0.035
+      }
+    ],
+    "base": {
+      "hip": [
+        0.0,
+        0.58
+      ],
+      "torso": 176,
+      "leg": {
+        "target": [
+          0.42,
+          0.08
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "arm": {
+          "angles": [
+            88,
+            4
+          ],
+          "scale": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "arm": {
+          "angles": [
+            98,
+            6
+          ],
+          "scale": [
+            0.2,
+            0.2
+          ]
+        }
+      }
+    ]
+  },
+  "Remada Articulada": {
+    "duration": 2.0,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "seat",
+        "type": "pad",
+        "points": [
+          [
+            -0.22,
+            0.48
+          ],
+          [
+            0.18,
+            0.48
+          ]
+        ],
+        "legs": [
+          -0.02
+        ]
+      },
+      {
+        "id": "chest",
+        "type": "pad",
+        "points": [
+          [
+            0.2,
+            0.82
+          ],
+          [
+            0.2,
+            1.12
+          ]
+        ],
+        "legs": [],
+        "thickness": 0.07
+      },
+      {
+        "id": "col",
+        "type": "rod",
+        "points": [
+          [
+            0.27,
+            0.82
+          ],
+          [
+            0.27,
+            0.0
+          ]
+        ],
+        "thickness": 0.04
+      },
+      {
+        "id": "frame",
+        "type": "rod",
+        "points": [
+          [
+            0.75,
+            0.0
+          ],
+          [
+            0.75,
+            1.85
+          ],
+          [
+            0.4,
+            1.85
+          ],
+          [
+            0.4,
+            1.75
+          ]
+        ],
+        "thickness": 0.04
+      },
+      {
+        "id": "lever",
+        "type": "rod",
+        "points": [
+          [
+            0.4,
+            1.75
+          ],
+          "handle"
+        ],
+        "thickness": 0.04
+      },
+      {
+        "id": "handle",
+        "type": "grip",
+        "at": [
+          0.63,
+          0.98
+        ],
+        "r": 0.035
+      },
+      {
+        "id": "plate",
+        "type": "barbell",
+        "at": "handle",
+        "offset": [
+          0.0,
+          0.42
+        ],
+        "r": 0.12
+      }
+    ],
+    "base": {
+      "hip": [
+        0.0,
+        0.58
+      ],
+      "torso": 174,
+      "leg": {
+        "target": [
+          0.42,
+          0.08
+        ]
+      },
+      "arm": {
+        "target": "handle"
+      }
+    },
+    "keyframes": [
+      {
+        "props": {
+          "handle": [
+            0.63,
+            0.98
+          ]
+        }
+      },
+      {
+        "t": 0.5,
+        "props": {
+          "handle": [
+            0.4,
+            0.946
+          ]
+        }
+      },
+      {
+        "props": {
+          "handle": [
+            0.17,
+            0.98
+          ]
+        }
+      }
+    ]
+  },
+  "Pulldown Articulado": {
+    "duration": 2.2,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "seat",
+        "type": "pad",
+        "points": [
+          [
+            -0.22,
+            0.46
+          ],
+          [
+            0.16,
+            0.46
+          ]
+        ],
+        "legs": [
+          -0.03
+        ]
+      },
+      {
+        "id": "knee_pad",
+        "type": "pad",
+        "points": [
+          [
+            0.3,
+            0.68
+          ],
+          [
+            0.44,
+            0.68
+          ]
+        ],
+        "thickness": 0.07
+      },
+      {
+        "id": "col",
+        "type": "rod",
+        "points": [
+          [
+            0.7,
+            0.0
+          ],
+          [
+            0.7,
+            1.34
+          ]
+        ],
+        "thickness": 0.05
+      },
+      {
+        "id": "lever",
+        "type": "rod",
+        "points": [
+          [
+            0.7,
+            1.34
+          ],
+          "handle"
+        ],
+        "thickness": 0.04
+      },
+      {
+        "id": "handle",
+        "type": "grip",
+        "at": [
+          0.04,
+          1.66
+        ],
+        "r": 0.035
+      }
+    ],
+    "base": {
+      "hip": [
+        0.0,
+        0.565
+      ],
+      "leg": {
+        "target": [
+          0.5,
+          0.08
+        ]
+      },
+      "arm": {
+        "target": "handle"
+      }
+    },
+    "keyframes": [
+      {
+        "torso": 190,
+        "head": 5,
+        "props": {
+          "handle": [
+            0.04,
+            1.66
+          ]
+        }
+      },
+      {
+        "torso": 193,
+        "head": 5,
+        "t": 0.333,
+        "props": {
+          "handle": [
+            -0.019,
+            1.485
+          ]
+        }
+      },
+      {
+        "torso": 196,
+        "head": 5,
+        "t": 0.667,
+        "props": {
+          "handle": [
+            -0.032,
+            1.301
+          ]
+        }
+      },
+      {
+        "torso": 199,
+        "head": 5,
+        "props": {
+          "handle": [
+            0.0,
+            1.12
+          ]
+        }
+      }
+    ]
+  },
+  "Hack Squat": {
+    "duration": 2.2,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "rail",
+        "type": "rod",
+        "points": [
+          [
+            0.165,
+            -0.044
+          ],
+          [
+            -0.81,
+            1.348
+          ]
+        ],
+        "thickness": 0.045
+      },
+      {
+        "id": "back",
+        "type": "pad",
+        "points": [
+          [
+            -0.261,
+            0.756
+          ],
+          [
+            -0.617,
+            1.264
+          ]
+        ],
+        "thickness": 0.08
+      },
+      {
+        "id": "spad",
+        "type": "roller",
+        "at": "shoulder",
+        "offset": [
+          -0.02,
+          0.07
+        ],
+        "r": 0.055
+      },
+      {
+        "id": "plate",
+        "type": "platform",
+        "at": [
+          0.43,
+          0.13
+        ],
+        "angle": 75,
+        "len": 0.42
+      },
+      {
+        "id": "base",
+        "type": "rod",
+        "points": [
+          [
+            0.2,
+            0.0
+          ],
+          [
+            0.43,
+            0.13
+          ]
+        ],
+        "thickness": 0.04
+      }
+    ],
+    "base": {
+      "torso": 215,
+      "head": 5,
+      "leg": {
+        "target": [
+          0.36,
+          0.17
+        ],
+        "foot": 75
+      },
+      "arm": {
+        "target": "shoulder",
+        "offset": [
+          0.1,
+          0.12
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "hip": [
+          -0.2,
+          0.86
+        ],
+        "props": {
+          "back": {
+            "points": [
+              [
+                -0.261,
+                0.756
+              ],
+              [
+                -0.617,
+                1.264
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "hip": [
+          0.052,
+          0.5
+        ],
+        "props": {
+          "back": {
+            "points": [
+              [
+                -0.009,
+                0.396
+              ],
+              [
+                -0.365,
+                0.903
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "Agachamento Hack Reverso": {
+    "duration": 2.2,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "chest",
+        "type": "pad",
+        "points": [
+          [
+            0.071,
+            0.942
+          ],
+          [
+            0.336,
+            1.366
+          ]
+        ],
+        "thickness": 0.08
+      },
+      {
+        "id": "frame",
+        "type": "rod",
+        "points": [
+          "spad",
+          [
+            0.8,
+            1.6
+          ],
+          [
+            0.8,
+            0.0
+          ]
+        ],
+        "thickness": 0.045
+      },
+      {
+        "id": "spad",
+        "type": "roller",
+        "at": "shoulder",
+        "offset": [
+          -0.03,
+          0.07
+        ],
+        "r": 0.055
+      },
+      {
+        "id": "base",
+        "type": "pad",
+        "points": [
+          [
+            -0.1,
+            0.07
+          ],
+          [
+            0.35,
+            0.07
+          ]
+        ],
+        "thickness": 0.06
+      }
+    ],
+    "base": {
+      "torso": 148,
+      "head": 15,
+      "leg": {
+        "target": [
+          0.06,
+          0.13
+        ]
+      },
+      "arm": {
+        "target": "shoulder",
+        "offset": [
+          0.12,
+          0.1
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "hip": [
+          -0.12,
+          0.92
+        ],
+        "props": {
+          "chest": {
+            "points": [
+              [
+                0.071,
+                0.942
+              ],
+              [
+                0.336,
+                1.366
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "hip": [
+          -0.311,
+          0.615
+        ],
+        "head": 20,
+        "props": {
+          "chest": {
+            "points": [
+              [
+                -0.12,
+                0.637
+              ],
+              [
+                0.145,
+                1.061
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "Coice na Máquina de Glúteo": {
+    "duration": 2.0,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "chest",
+        "type": "pad",
+        "points": [
+          [
+            0.215,
+            0.929
+          ],
+          [
+            0.533,
+            1.098
+          ]
+        ],
+        "legs": [
+          0.3
+        ],
+        "thickness": 0.08
+      },
+      {
+        "id": "col",
+        "type": "rod",
+        "points": [
+          [
+            0.62,
+            0.0
+          ],
+          [
+            0.62,
+            1.05
+          ],
+          [
+            0.55,
+            1.05
+          ]
+        ],
+        "thickness": 0.04
+      },
+      {
+        "id": "lever",
+        "type": "rod",
+        "points": [
+          [
+            0.05,
+            0.62
+          ],
+          "foot_pad"
+        ],
+        "thickness": 0.035
+      },
+      {
+        "id": "foot_pad",
+        "type": "roller",
+        "at": "toe",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "r": 0.045
+      }
+    ],
+    "base": {
+      "hip": [
+        0.0,
+        0.95
+      ],
+      "torso": 118,
+      "head": 15,
+      "leg_far": {
+        "target": [
+          0.08,
+          0.08
+        ]
+      },
+      "arm": {
+        "target": [
+          0.56,
+          1.02
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "leg": {
+          "angles": [
+            112,
+            112
+          ]
+        }
+      },
+      {
+        "leg": {
+          "angles": [
+            -12,
+            15
+          ]
+        }
+      }
+    ]
+  },
+  "Cadeira Adutora": {
+    "duration": 2.0,
+    "view": "front",
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "back",
+        "type": "rod",
+        "points": [
+          [
+            0,
+            0.64
+          ],
+          [
+            0,
+            1.18
+          ]
+        ],
+        "thickness": 0.34
+      },
+      {
+        "id": "seat",
+        "type": "pad",
+        "points": [
+          [
+            -0.3,
+            0.52
+          ],
+          [
+            0.3,
+            0.52
+          ]
+        ],
+        "legs": [
+          0.0
+        ]
+      },
+      {
+        "id": "kpad",
+        "type": "roller",
+        "at": "knee",
+        "offset": [
+          -0.07,
+          0.0
+        ],
+        "r": 0.05,
+        "pair": true
+      }
+    ],
+    "base": {
+      "hip": [
+        0,
+        0.62
+      ],
+      "torso": 180,
+      "arm": {
+        "angles": [
+          22,
+          25
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "leg": {
+          "angles": [
+            72,
+            72
+          ],
+          "scale": [
+            0.6,
+            1
+          ]
+        }
+      },
+      {
+        "leg": {
+          "angles": [
+            8,
+            8
+          ],
+          "scale": [
+            0.6,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Elevação Pélvica na Máquina": {
+    "duration": 2.2,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "bench",
+        "type": "pad",
+        "points": [
+          [
+            -0.85,
+            0.4
+          ],
+          [
+            -0.27,
+            0.4
+          ]
+        ],
+        "legs": [
+          -0.75,
+          -0.37
+        ]
+      },
+      {
+        "id": "col",
+        "type": "rod",
+        "points": [
+          [
+            0.95,
+            0.0
+          ],
+          [
+            0.95,
+            0.72
+          ]
+        ],
+        "thickness": 0.05
+      },
+      {
+        "id": "lever",
+        "type": "rod",
+        "points": [
+          "belt",
+          [
+            0.95,
+            0.72
+          ]
+        ],
+        "thickness": 0.035
+      },
+      {
+        "id": "belt",
+        "type": "roller",
+        "at": "hip",
+        "offset": [
+          0.13,
+          0.04
+        ],
+        "r": 0.065
+      }
+    ],
+    "base": {
+      "shoulder": [
+        -0.3,
+        0.49
+      ],
+      "leg": {
+        "target": [
+          0.63,
+          0.08
+        ]
+      },
+      "arm": {
+        "target": "belt",
+        "offset": [
+          -0.04,
+          -0.02
+        ]
+      },
+      "head": -10
+    },
+    "keyframes": [
+      {
+        "hip": [
+          0.114,
+          0.2
+        ]
+      },
+      {
+        "hip": [
+          0.2,
+          0.5
+        ]
+      }
+    ]
+  },
+  "Panturrilha Sentado na Máquina": {
+    "duration": 1.8,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "seat",
+        "type": "pad",
+        "points": [
+          [
+            -0.3,
+            0.45
+          ],
+          [
+            0.2,
+            0.45
+          ]
+        ],
+        "legs": [
+          -0.2,
+          0.1
+        ]
+      },
+      {
+        "id": "block",
+        "type": "pad",
+        "points": [
+          [
+            0.5,
+            0.06
+          ],
+          [
+            0.72,
+            0.06
+          ]
+        ],
+        "thickness": 0.08
+      },
+      {
+        "id": "lever",
+        "type": "rod",
+        "points": [
+          "kpad",
+          [
+            -0.3,
+            0.72
+          ]
+        ],
+        "thickness": 0.035
+      },
+      {
+        "id": "col",
+        "type": "rod",
+        "points": [
+          [
+            -0.3,
+            0.0
+          ],
+          [
+            -0.3,
+            0.72
+          ]
+        ],
+        "thickness": 0.04
+      },
+      {
+        "id": "kpad",
+        "type": "roller",
+        "at": "knee",
+        "offset": [
+          0.0,
+          0.07
+        ],
+        "r": 0.055
+      }
+    ],
+    "base": {
+      "hip": [
+        0.0,
+        0.555
+      ],
+      "torso": 178,
+      "arm": {
+        "target": "kpad",
+        "offset": [
+          -0.02,
+          0.0
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "leg": {
+          "target": [
+            0.455,
+            0.125
+          ],
+          "foot": 85
+        }
+      },
+      {
+        "leg": {
+          "target": [
+            0.525,
+            0.25
+          ],
+          "foot": 35
+        }
+      }
+    ]
+  },
+  "Rosca Scott com Barra W": {
+    "duration": 2.0,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "seat",
+        "type": "pad",
+        "points": [
+          [
+            -0.2,
+            0.47
+          ],
+          [
+            0.2,
+            0.47
+          ]
+        ],
+        "legs": [
+          0.0
+        ]
+      },
+      {
+        "id": "scott",
+        "type": "pad",
+        "points": [
+          [
+            0.135,
+            0.946
+          ],
+          [
+            0.357,
+            0.759
+          ]
+        ],
+        "legs": [
+          0.3
+        ],
+        "thickness": 0.07
+      },
+      {
+        "id": "bar",
+        "type": "barbell",
+        "r": 0.15,
+        "at": "hand"
+      }
+    ],
+    "base": {
+      "hip": [
+        0.0,
+        0.565
+      ],
+      "torso": 165,
+      "head": 5,
+      "leg": {
+        "target": [
+          0.45,
+          0.08
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "arm": {
+          "angles": [
+            65,
+            18
+          ]
+        }
+      },
+      {
+        "arm": {
+          "angles": [
+            65,
+            128
+          ]
+        }
+      }
+    ]
+  },
+  "Rosca Scott Unilateral com Halter": {
+    "duration": 2.0,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "seat",
+        "type": "pad",
+        "points": [
+          [
+            -0.2,
+            0.47
+          ],
+          [
+            0.2,
+            0.47
+          ]
+        ],
+        "legs": [
+          0.0
+        ]
+      },
+      {
+        "id": "scott",
+        "type": "pad",
+        "points": [
+          [
+            0.135,
+            0.946
+          ],
+          [
+            0.357,
+            0.759
+          ]
+        ],
+        "legs": [
+          0.3
+        ],
+        "thickness": 0.07
+      },
+      {
+        "id": "db",
+        "type": "dumbbell",
+        "at": "hand"
+      }
+    ],
+    "base": {
+      "hip": [
+        0.0,
+        0.565
+      ],
+      "torso": 165,
+      "head": 5,
+      "leg": {
+        "target": [
+          0.45,
+          0.08
+        ]
+      },
+      "arm_far": {
+        "angles": [
+          62,
+          70
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "arm": {
+          "angles": [
+            65,
+            18
+          ]
+        }
+      },
+      {
+        "arm": {
+          "angles": [
+            65,
+            128
+          ]
+        }
+      }
+    ]
+  },
+  "Hiperextensão Lombar no Banco Romano": {
+    "duration": 2.2,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "hpad",
+        "type": "pad",
+        "points": [
+          [
+            0.017,
+            0.575
+          ],
+          [
+            0.229,
+            0.787
+          ]
+        ],
+        "thickness": 0.08
+      },
+      {
+        "id": "frame",
+        "type": "rod",
+        "points": [
+          [
+            0.102,
+            0.66
+          ],
+          [
+            0.05,
+            0.0
+          ]
+        ],
+        "thickness": 0.04
+      },
+      {
+        "id": "frame2",
+        "type": "rod",
+        "points": [
+          [
+            -0.65,
+            0.0
+          ],
+          [
+            -0.3,
+            0.12
+          ],
+          [
+            0.05,
+            0.0
+          ]
+        ],
+        "thickness": 0.04
+      },
+      {
+        "id": "plate",
+        "type": "platform",
+        "at": [
+          -0.401,
+          0.201
+        ],
+        "angle": 45,
+        "len": 0.25
+      },
+      {
+        "id": "ankle_pad",
+        "type": "roller",
+        "at": [
+          -0.499,
+          0.299
+        ],
+        "r": 0.045
+      }
+    ],
+    "base": {
+      "hip": [
+        0.172,
+        0.872
+      ],
+      "leg": {
+        "target": [
+          -0.45,
+          0.25
+        ],
+        "foot": 45
+      },
+      "arm": {
+        "target": "shoulder",
+        "offset": [
+          0.13,
+          -0.12
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "torso": 22,
+        "head": 10
+      },
+      {
+        "torso": 138,
+        "head": 5
+      }
+    ]
+  },
+  "Supino Inclinado no Smith": {
+    "duration": 2.2,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "bench",
+        "type": "pad",
+        "points": [
+          [
+            0.4,
+            0.455
+          ],
+          [
+            0.095,
+            0.455
+          ],
+          [
+            -0.555,
+            0.83
+          ]
+        ],
+        "legs": [
+          0.25,
+          -0.3
+        ]
+      },
+      {
+        "id": "bar",
+        "type": "barbell",
+        "at": [
+          -0.25,
+          1.41
+        ]
+      },
+      {
+        "id": "rail",
+        "type": "rod",
+        "points": [
+          [
+            -0.23,
+            0.0
+          ],
+          [
+            -0.23,
+            1.95
+          ]
+        ],
+        "thickness": 0.03
+      }
+    ],
+    "base": {
+      "hip": [
+        0.15,
+        0.55
+      ],
+      "torso": 240,
+      "head": 10,
+      "leg": {
+        "target": [
+          0.75,
+          0.08
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "props": {
+          "bar": [
+            -0.23,
+            1.4
+          ]
+        },
+        "arm": {
+          "target": "bar",
+          "scale": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "t": 0.5,
+        "props": {
+          "bar": [
+            -0.23,
+            1.18
+          ]
+        },
+        "arm": {
+          "target": "bar",
+          "scale": [
+            0.5,
+            1
+          ]
+        }
+      },
+      {
+        "props": {
+          "bar": [
+            -0.23,
+            0.97
+          ]
+        },
+        "arm": {
+          "target": "bar",
+          "scale": [
+            0.49,
+            0.94
+          ]
+        }
+      }
+    ]
+  },
+  "Caminhada Lateral com Mini Band": {
+    "duration": 1.8,
+    "view": "front",
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "band",
+        "type": "band",
+        "at": "knee",
+        "to": "knee_far"
+      }
+    ],
+    "base": {
+      "torso": 180,
+      "arm": {
+        "angles": [
+          14,
+          40
+        ]
+      },
+      "leg_far": {
+        "target": [
+          -0.14,
+          0.08
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "hip": [
+          0.0,
+          0.9
+        ],
+        "leg": {
+          "target": [
+            0.14,
+            0.08
+          ]
+        }
+      },
+      {
+        "hip": [
+          0.05,
+          0.89
+        ],
+        "leg": {
+          "target": [
+            0.5,
+            0.08
+          ]
+        }
+      }
+    ]
+  },
+  "Elevação Pélvica com Mini Band": {
+    "duration": 2.0,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "mband",
+        "type": "loop",
+        "at": "knee",
+        "frame": "thigh",
+        "offset": [
+          0.0,
+          -0.07
+        ],
+        "r": 0.055
+      }
+    ],
+    "base": {
+      "shoulder": [
+        -0.45,
+        0.075
+      ],
+      "leg": {
+        "target": [
+          0.45,
+          0.08
+        ]
+      },
+      "arm": {
+        "target": [
+          0.15,
+          0.035
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "hip": [
+          0.05,
+          0.075
+        ]
+      },
+      {
+        "hip": [
+          0.0,
+          0.36
+        ]
+      }
+    ]
+  },
+  "Agachamento com Mini Band": {
+    "duration": 2.0,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "mband",
+        "type": "loop",
+        "at": "knee",
+        "frame": "thigh",
+        "offset": [
+          0.0,
+          -0.07
+        ],
+        "r": 0.055
+      }
+    ],
+    "base": {
+      "leg": {
+        "target": [
+          0.0,
+          0.08
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "hip": [
+          -0.02,
+          0.965
+        ],
+        "torso": 178,
+        "head": 0,
+        "arm": {
+          "angles": [
+            90,
+            0
+          ]
+        }
+      },
+      {
+        "hip": [
+          -0.28,
+          0.5
+        ],
+        "torso": 148,
+        "head": 25,
+        "arm": {
+          "angles": [
+            120,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "Remada Invertida no TRX": {
+    "duration": 2.0,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "hp",
+        "type": "point",
+        "at": [
+          -0.1,
+          1.572
+        ]
+      },
+      {
+        "id": "mount",
+        "type": "rod",
+        "points": [
+          [
+            0.53,
+            2.5
+          ],
+          [
+            0.97,
+            2.5
+          ]
+        ],
+        "thickness": 0.05
+      },
+      {
+        "id": "strap",
+        "type": "rod",
+        "points": [
+          [
+            0.75,
+            2.45
+          ],
+          "hp"
+        ],
+        "thickness": 0.016,
+        "layer": "near"
+      },
+      {
+        "id": "handle",
+        "type": "grip",
+        "at": "hp",
+        "r": 0.032
+      }
+    ],
+    "base": {
+      "head": 0,
+      "leg": {
+        "target": [
+          0.42,
+          0.1
+        ],
+        "foot": 140
+      },
+      "arm": {
+        "target": "hp"
+      }
+    },
+    "keyframes": [
+      {
+        "hip": [
+          -0.182,
+          0.769
+        ],
+        "torso": 222,
+        "props": {
+          "hp": [
+            -0.1,
+            1.572
+          ]
+        }
+      },
+      {
+        "hip": [
+          0.118,
+          0.948
+        ],
+        "torso": 199.62,
+        "props": {
+          "hp": [
+            0.138,
+            1.392
+          ]
+        }
+      }
+    ]
+  },
+  "Flexão no TRX": {
+    "duration": 2.0,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "hp",
+        "type": "point",
+        "at": [
+          0.856,
+          0.895
+        ]
+      },
+      {
+        "id": "mount",
+        "type": "rod",
+        "points": [
+          [
+            -0.57,
+            2.5
+          ],
+          [
+            -0.13,
+            2.5
+          ]
+        ],
+        "thickness": 0.05
+      },
+      {
+        "id": "strap",
+        "type": "rod",
+        "points": [
+          [
+            -0.35,
+            2.45
+          ],
+          "hp"
+        ],
+        "thickness": 0.016,
+        "layer": "near"
+      },
+      {
+        "id": "handle",
+        "type": "grip",
+        "at": "hp",
+        "r": 0.032
+      }
+    ],
+    "base": {
+      "head": 8,
+      "leg": {
+        "target": [
+          -0.6,
+          0.155
+        ],
+        "foot": 336
+      },
+      "arm": {
+        "target": "hp"
+      }
+    },
+    "keyframes": [
+      {
+        "hip": [
+          0.002,
+          0.824
+        ],
+        "torso": 138,
+        "props": {
+          "hp": [
+            0.856,
+            0.895
+          ]
+        }
+      },
+      {
+        "hip": [
+          0.163,
+          0.632
+        ],
+        "torso": 122.0,
+        "props": {
+          "hp": [
+            0.58,
+            0.716
+          ]
+        }
+      }
+    ]
+  },
+  "Agachamento no TRX": {
+    "duration": 2.2,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "hp",
+        "type": "point",
+        "at": [
+          0.345,
+          1.344
+        ]
+      },
+      {
+        "id": "mount",
+        "type": "rod",
+        "points": [
+          [
+            0.83,
+            2.5
+          ],
+          [
+            1.27,
+            2.5
+          ]
+        ],
+        "thickness": 0.05
+      },
+      {
+        "id": "strap",
+        "type": "rod",
+        "points": [
+          [
+            1.05,
+            2.45
+          ],
+          "hp"
+        ],
+        "thickness": 0.016,
+        "layer": "near"
+      },
+      {
+        "id": "handle",
+        "type": "grip",
+        "at": "hp",
+        "r": 0.032
+      }
+    ],
+    "base": {
+      "leg": {
+        "target": [
+          0.02,
+          0.08
+        ]
+      },
+      "arm": {
+        "target": "hp"
+      }
+    },
+    "keyframes": [
+      {
+        "hip": [
+          -0.02,
+          0.965
+        ],
+        "torso": 176,
+        "head": 0,
+        "props": {
+          "hp": [
+            0.345,
+            1.344
+          ]
+        }
+      },
+      {
+        "hip": [
+          -0.3,
+          0.5
+        ],
+        "torso": 150,
+        "head": 18,
+        "props": {
+          "hp": [
+            0.28,
+            1.388
+          ]
+        }
+      }
+    ]
+  },
+  "Abertura em Y no TRX": {
+    "duration": 2.0,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "mount",
+        "type": "rod",
+        "points": [
+          [
+            0.53,
+            2.5
+          ],
+          [
+            0.97,
+            2.5
+          ]
+        ],
+        "thickness": 0.05
+      },
+      {
+        "id": "strap",
+        "type": "rod",
+        "points": [
+          [
+            0.75,
+            2.45
+          ],
+          "hand"
+        ],
+        "thickness": 0.016,
+        "layer": "near"
+      },
+      {
+        "id": "handle",
+        "type": "grip",
+        "at": "hand",
+        "r": 0.032
+      }
+    ],
+    "base": {
+      "head": 0,
+      "leg": {
+        "target": [
+          0.42,
+          0.1
+        ],
+        "foot": 140
+      }
+    },
+    "keyframes": [
+      {
+        "hip": [
+          -0.182,
+          0.769
+        ],
+        "torso": 222,
+        "arm": {
+          "angles": [
+            93.952,
+            0
+          ]
+        }
+      },
+      {
+        "hip": [
+          0.022,
+          0.907
+        ],
+        "torso": 206.28,
+        "head": 5,
+        "arm": {
+          "angles": [
+            168,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "Rosca no TRX": {
+    "duration": 2.0,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "mount",
+        "type": "rod",
+        "points": [
+          [
+            0.53,
+            2.5
+          ],
+          [
+            0.97,
+            2.5
+          ]
+        ],
+        "thickness": 0.05
+      },
+      {
+        "id": "strap",
+        "type": "rod",
+        "points": [
+          [
+            0.75,
+            2.45
+          ],
+          "hand"
+        ],
+        "thickness": 0.016,
+        "layer": "near"
+      },
+      {
+        "id": "handle",
+        "type": "grip",
+        "at": "hand",
+        "r": 0.032
+      }
+    ],
+    "base": {
+      "head": 0,
+      "leg": {
+        "target": [
+          0.42,
+          0.1
+        ],
+        "foot": 140
+      }
+    },
+    "keyframes": [
+      {
+        "hip": [
+          -0.182,
+          0.769
+        ],
+        "torso": 222,
+        "arm": {
+          "angles": [
+            93.952,
+            0
+          ]
+        }
+      },
+      {
+        "hip": [
+          0.153,
+          0.96
+        ],
+        "torso": 197.24,
+        "arm": {
+          "angles": [
+            134.428,
+            128
+          ]
+        }
+      }
+    ]
+  },
+  "Tríceps no TRX": {
+    "duration": 2.0,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "mount",
+        "type": "rod",
+        "points": [
+          [
+            -0.77,
+            2.5
+          ],
+          [
+            -0.33,
+            2.5
+          ]
+        ],
+        "thickness": 0.05
+      },
+      {
+        "id": "strap",
+        "type": "rod",
+        "points": [
+          [
+            -0.55,
+            2.45
+          ],
+          "hand"
+        ],
+        "thickness": 0.016,
+        "layer": "near"
+      },
+      {
+        "id": "handle",
+        "type": "grip",
+        "at": "hand",
+        "r": 0.032
+      }
+    ],
+    "base": {
+      "head": 5,
+      "leg": {
+        "target": [
+          -0.25,
+          0.08
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "hip": [
+          0.2,
+          0.859
+        ],
+        "torso": 150,
+        "arm": {
+          "angles": [
+            150,
+            8
+          ]
+        }
+      },
+      {
+        "hip": [
+          0.377,
+          0.725
+        ],
+        "torso": 135.82,
+        "arm": {
+          "angles": [
+            150,
+            125
+          ]
+        }
+      }
+    ]
+  },
+  "Flexão de Joelhos no TRX": {
+    "duration": 2.0,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "ft",
+        "type": "point",
+        "at": [
+          0.6,
+          0.4
+        ]
+      },
+      {
+        "id": "mount",
+        "type": "rod",
+        "points": [
+          [
+            0.46,
+            2.35
+          ],
+          [
+            0.9,
+            2.35
+          ]
+        ],
+        "thickness": 0.05
+      },
+      {
+        "id": "strap",
+        "type": "rod",
+        "points": [
+          [
+            0.68,
+            2.3
+          ],
+          "ft"
+        ],
+        "thickness": 0.016,
+        "layer": "near"
+      },
+      {
+        "id": "cradle",
+        "type": "grip",
+        "at": "ft",
+        "r": 0.03
+      }
+    ],
+    "base": {
+      "shoulder": [
+        -0.72,
+        0.075
+      ],
+      "head": -5,
+      "arm": {
+        "target": [
+          -0.3,
+          0.035
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "hip": [
+          -0.25,
+          0.26
+        ],
+        "props": {
+          "ft": [
+            0.6,
+            0.4
+          ]
+        },
+        "leg": {
+          "target": "ft",
+          "foot": 165
+        }
+      },
+      {
+        "hip": [
+          -0.24,
+          0.34
+        ],
+        "props": {
+          "ft": [
+            0.16,
+            0.42
+          ]
+        },
+        "leg": {
+          "target": "ft",
+          "foot": 150
+        }
+      }
+    ]
+  },
+  "Abdominal Pike no TRX": {
+    "duration": 2.0,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "ft",
+        "type": "point",
+        "at": [
+          -0.781,
+          0.446
+        ]
+      },
+      {
+        "id": "mount",
+        "type": "rod",
+        "points": [
+          [
+            -0.77,
+            2.4
+          ],
+          [
+            -0.33,
+            2.4
+          ]
+        ],
+        "thickness": 0.05
+      },
+      {
+        "id": "strap",
+        "type": "rod",
+        "points": [
+          [
+            -0.55,
+            2.35
+          ],
+          "ft"
+        ],
+        "thickness": 0.016,
+        "layer": "near"
+      },
+      {
+        "id": "cradle",
+        "type": "grip",
+        "at": "ft",
+        "r": 0.03
+      }
+    ],
+    "base": {
+      "head": 5,
+      "arm": {
+        "target": [
+          0.6,
+          0.035
+        ]
+      },
+      "leg": {
+        "target": "ft",
+        "foot": 305
+      }
+    },
+    "keyframes": [
+      {
+        "hip": [
+          0.105,
+          0.574
+        ],
+        "shoulder": [
+          0.6,
+          0.645
+        ],
+        "props": {
+          "ft": [
+            -0.781,
+            0.446
+          ]
+        }
+      },
+      {
+        "hip": [
+          0.2,
+          1.06
+        ],
+        "shoulder": [
+          0.52,
+          0.63
+        ],
+        "head": 25,
+        "props": {
+          "ft": [
+            -0.42,
+            0.5
+          ]
+        }
+      }
+    ]
+  },
+  "Arremesso de Bola Medicinal no Chão (Slam)": {
+    "duration": 1.8,
+    "hold": 0.08,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "ball",
+        "type": "ball",
+        "at": [
+          0.03,
+          2.1
+        ],
+        "r": 0.12
+      }
+    ],
+    "base": {
+      "leg": {
+        "target": [
+          0.05,
+          0.08
+        ]
+      },
+      "arm": {
+        "target": "ball"
+      }
+    },
+    "keyframes": [
+      {
+        "hip": [
+          0.0,
+          0.975
+        ],
+        "torso": 183,
+        "head": 8,
+        "props": {
+          "ball": [
+            0.03,
+            2.08
+          ]
+        },
+        "leg": {
+          "target": [
+            0.05,
+            0.155
+          ],
+          "foot": 30
+        }
+      },
+      {
+        "t": 0.45,
+        "hip": [
+          -0.08,
+          0.85
+        ],
+        "torso": 160,
+        "head": 10,
+        "props": {
+          "ball": [
+            0.55,
+            1.25
+          ]
+        }
+      },
+      {
+        "hip": [
+          -0.25,
+          0.45
+        ],
+        "torso": 120,
+        "head": 30,
+        "props": {
+          "ball": [
+            0.36,
+            0.13
+          ]
+        }
+      }
+    ]
+  },
+  "Giro Russo com Bola Medicinal": {
+    "duration": 2.4,
+    "view": "front",
+    "zoom": 1.7,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "ball",
+        "type": "ball",
+        "at": [
+          0.0,
+          0.42
+        ],
+        "r": 0.1
+      }
+    ],
+    "base": {
+      "hip": [
+        0.0,
+        0.11
+      ],
+      "torso_scale": 0.72,
+      "head": 0,
+      "leg": {
+        "angles": [
+          158,
+          140
+        ],
+        "scale": [
+          0.55,
+          0.4
+        ],
+        "foot": 120
+      },
+      "leg_far": {
+        "angles": [
+          158,
+          140
+        ],
+        "scale": [
+          0.55,
+          0.4
+        ],
+        "foot": 240
+      },
+      "arm": {
+        "target": "ball"
+      },
+      "arm_far": {
+        "target": "ball"
+      }
+    },
+    "keyframes": [
+      {
+        "torso": 168,
+        "props": {
+          "ball": [
+            0.34,
+            0.16
+          ]
+        }
+      },
+      {
+        "torso": 180,
+        "props": {
+          "ball": [
+            0.0,
+            0.4
+          ]
+        }
+      },
+      {
+        "torso": 192,
+        "props": {
+          "ball": [
+            -0.34,
+            0.16
+          ]
+        }
+      }
+    ]
+  },
+  "Wall Ball com Bola Medicinal": {
+    "duration": 2.2,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "wall",
+        "type": "rod",
+        "points": [
+          [
+            0.7,
+            0.0
+          ],
+          [
+            0.7,
+            2.8
+          ]
+        ],
+        "thickness": 0.05
+      },
+      {
+        "id": "target",
+        "type": "rod",
+        "points": [
+          [
+            0.66,
+            2.55
+          ],
+          [
+            0.66,
+            2.75
+          ]
+        ],
+        "thickness": 0.05
+      },
+      {
+        "id": "ball",
+        "type": "ball",
+        "at": [
+          0.18,
+          0.8
+        ],
+        "r": 0.12
+      }
+    ],
+    "base": {
+      "leg": {
+        "target": [
+          0.05,
+          0.08
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "hip": [
+          -0.28,
+          0.5
+        ],
+        "torso": 150,
+        "head": 15,
+        "props": {
+          "ball": [
+            0.2,
+            0.82
+          ]
+        },
+        "arm": {
+          "target": "ball"
+        }
+      },
+      {
+        "t": 0.55,
+        "hip": [
+          0.0,
+          0.975
+        ],
+        "torso": 180,
+        "head": 5,
+        "props": {
+          "ball": [
+            0.105,
+            2.074
+          ]
+        },
+        "arm": {
+          "angles": [
+            165,
+            10
+          ]
+        }
+      },
+      {
+        "hip": [
+          0.0,
+          1.03
+        ],
+        "torso": 180,
+        "head": 10,
+        "props": {
+          "ball": [
+            0.42,
+            2.62
+          ]
+        },
+        "arm": {
+          "angles": [
+            172,
+            4
+          ]
+        },
+        "leg": {
+          "target": [
+            0.05,
+            0.155
+          ],
+          "foot": 30
+        }
+      }
+    ]
+  },
+  "Salto no Step": {
+    "duration": 2.0,
+    "hold": 0.12,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "step",
+        "type": "pad",
+        "points": [
+          [
+            0.42,
+            0.26
+          ],
+          [
+            0.92,
+            0.26
+          ]
+        ],
+        "legs": [
+          0.47,
+          0.87
+        ]
+      }
+    ],
+    "base": {},
+    "keyframes": [
+      {
+        "hip": [
+          -0.12,
+          0.8
+        ],
+        "torso": 158,
+        "head": 15,
+        "leg": {
+          "target": [
+            0.05,
+            0.08
+          ]
+        },
+        "arm": {
+          "angles": [
+            -35,
+            20
+          ]
+        }
+      },
+      {
+        "t": 0.5,
+        "hip": [
+          0.32,
+          1.25
+        ],
+        "torso": 172,
+        "head": 5,
+        "leg": {
+          "angles": [
+            55,
+            95
+          ]
+        },
+        "arm": {
+          "angles": [
+            110,
+            20
+          ]
+        }
+      },
+      {
+        "hip": [
+          0.52,
+          1.1
+        ],
+        "torso": 160,
+        "head": 10,
+        "leg": {
+          "target": [
+            0.66,
+            0.38
+          ]
+        },
+        "arm": {
+          "angles": [
+            55,
+            25
+          ]
+        }
+      }
+    ]
+  },
+  "Roda Abdominal": {
+    "duration": 2.4,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "wheel",
+        "type": "ball",
+        "at": [
+          0.474,
+          0.09
+        ],
+        "r": 0.09
+      }
+    ],
+    "base": {
+      "leg": {
+        "target": [
+          -0.45,
+          0.065
+        ],
+        "foot": 255
+      },
+      "arm": {
+        "target": "wheel"
+      }
+    },
+    "keyframes": [
+      {
+        "hip": [
+          0.0,
+          0.51
+        ],
+        "torso": 112,
+        "head": 0,
+        "props": {
+          "wheel": [
+            0.474,
+            0.09
+          ]
+        }
+      },
+      {
+        "hip": [
+          0.442,
+          0.146
+        ],
+        "torso": 101,
+        "head": 10,
+        "props": {
+          "wheel": [
+            1.515,
+            0.09
+          ]
+        }
+      }
+    ]
+  },
+  "Turkish Get-Up com Kettlebell": {
+    "duration": 4.0,
+    "hold": 0.06,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "kb",
+        "type": "kettlebell",
+        "at": "hand",
+        "offset": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "base": {},
+    "keyframes": [
+      {
+        "hip": [
+          0.0,
+          0.08
+        ],
+        "torso": 270,
+        "head": 0,
+        "arm": {
+          "angles": [
+            90.0,
+            0
+          ]
+        },
+        "leg": {
+          "target": [
+            0.5,
+            0.08
+          ]
+        },
+        "leg_far": {
+          "target": [
+            0.86,
+            0.07
+          ],
+          "foot": 160
+        },
+        "arm_far": {
+          "angles": [
+            30,
+            0
+          ]
+        }
+      },
+      {
+        "hip": [
+          0.0,
+          0.08
+        ],
+        "torso": 232,
+        "head": -5,
+        "arm": {
+          "angles": [
+            128.0,
+            0
+          ]
+        },
+        "leg": {
+          "target": [
+            0.5,
+            0.08
+          ]
+        },
+        "leg_far": {
+          "target": [
+            0.86,
+            0.07
+          ],
+          "foot": 160
+        },
+        "arm_far": {
+          "target": [
+            -0.32,
+            0.045
+          ]
+        }
+      },
+      {
+        "hip": [
+          0.05,
+          0.38
+        ],
+        "torso": 238,
+        "head": -5,
+        "arm": {
+          "angles": [
+            122.0,
+            0
+          ]
+        },
+        "leg": {
+          "target": [
+            0.42,
+            0.08
+          ]
+        },
+        "leg_far": {
+          "target": [
+            0.75,
+            0.08
+          ],
+          "foot": 160
+        },
+        "arm_far": {
+          "target": [
+            -0.45,
+            0.035
+          ]
+        }
+      },
+      {
+        "hip": [
+          -0.05,
+          0.52
+        ],
+        "torso": 182,
+        "head": 0,
+        "arm": {
+          "angles": [
+            178.0,
+            0
+          ]
+        },
+        "leg": {
+          "target": [
+            0.4,
+            0.08
+          ]
+        },
+        "leg_far": {
+          "target": [
+            -0.5,
+            0.065
+          ],
+          "foot": 255
+        },
+        "arm_far": {
+          "angles": [
+            10,
+            10
+          ]
+        }
+      },
+      {
+        "hip": [
+          0.0,
+          0.965
+        ],
+        "torso": 180,
+        "head": 0,
+        "arm": {
+          "angles": [
+            -180.0,
+            0
+          ]
+        },
+        "leg": {
+          "target": [
+            0.05,
+            0.08
+          ]
+        },
+        "leg_far": {
+          "target": [
+            0.0,
+            0.08
+          ]
+        },
+        "arm_far": {
+          "angles": [
+            8,
+            8
+          ]
+        }
+      }
+    ]
+  },
+  "Prancha com Toque no Ombro": {
+    "duration": 2.4,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      }
+    ],
+    "base": {
+      "line_from": [
+        -0.727,
+        0.155
+      ],
+      "shoulder": [
+        0.594,
+        0.645
+      ],
+      "leg": {
+        "target": [
+          -0.727,
+          0.155
+        ],
+        "foot": 336
+      },
+      "arm": {
+        "target": [
+          0.6,
+          0.035
+        ]
+      },
+      "head": 5
+    },
+    "keyframes": [
+      {
+        "arm": {
+          "target": "shoulder",
+          "offset": [
+            0.12,
+            -0.03
+          ]
+        }
+      },
+      {
+        "arm": {
+          "target": [
+            0.6,
+            0.035
+          ]
+        },
+        "arm_far": {
+          "target": [
+            0.6,
+            0.035
+          ]
+        }
+      },
+      {
+        "arm": {
+          "target": [
+            0.6,
+            0.035
+          ]
+        },
+        "arm_far": {
+          "target": "shoulder",
+          "offset": [
+            0.12,
+            -0.03
+          ]
+        }
+      }
+    ]
+  },
+  "Caminhada Inclinada na Esteira": {
+    "duration": 1.4,
+    "cycle": true,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "belt",
+        "type": "platform",
+        "at": [
+          0.0,
+          0.17
+        ],
+        "angle": 96,
+        "len": 1.5
+      },
+      {
+        "id": "leg_b",
+        "type": "rod",
+        "points": [
+          [
+            -0.7,
+            0.0
+          ],
+          [
+            -0.7,
+            0.1
+          ]
+        ],
+        "thickness": 0.04
+      },
+      {
+        "id": "leg_f",
+        "type": "rod",
+        "points": [
+          [
+            0.72,
+            0.0
+          ],
+          [
+            0.72,
+            0.24
+          ]
+        ],
+        "thickness": 0.04
+      },
+      {
+        "id": "console",
+        "type": "rod",
+        "points": [
+          [
+            0.72,
+            0.24
+          ],
+          [
+            0.9,
+            1.25
+          ],
+          [
+            0.62,
+            1.22
+          ]
+        ],
+        "thickness": 0.04
+      }
+    ],
+    "base": {
+      "torso": 174,
+      "head": 2
+    },
+    "keyframes": [
+      {
+        "t": 0.0,
+        "hip": [
+          0.0,
+          1.171
+        ],
+        "leg": {
+          "angles": [
+            24,
+            4
+          ]
+        },
+        "leg_far": {
+          "angles": [
+            -18,
+            22
+          ]
+        },
+        "arm": {
+          "angles": [
+            -22,
+            25
+          ]
+        },
+        "arm_far": {
+          "angles": [
+            22,
+            25
+          ]
+        }
+      },
+      {
+        "t": 0.25,
+        "hip": [
+          0.0,
+          1.158
+        ],
+        "leg": {
+          "angles": [
+            4,
+            10
+          ]
+        },
+        "leg_far": {
+          "angles": [
+            22,
+            58
+          ]
+        },
+        "arm": {
+          "angles": [
+            0,
+            25
+          ]
+        },
+        "arm_far": {
+          "angles": [
+            0,
+            25
+          ]
+        }
+      },
+      {
+        "t": 0.5,
+        "hip": [
+          0.0,
+          1.171
+        ],
+        "leg": {
+          "angles": [
+            -18,
+            22
+          ]
+        },
+        "leg_far": {
+          "angles": [
+            24,
+            4
+          ]
+        },
+        "arm": {
+          "angles": [
+            22,
+            25
+          ]
+        },
+        "arm_far": {
+          "angles": [
+            -22,
+            25
+          ]
+        }
+      },
+      {
+        "t": 0.75,
+        "hip": [
+          0.0,
+          1.158
+        ],
+        "leg": {
+          "angles": [
+            22,
+            58
+          ]
+        },
+        "leg_far": {
+          "angles": [
+            4,
+            10
+          ]
+        },
+        "arm": {
+          "angles": [
+            0,
+            25
+          ]
+        },
+        "arm_far": {
+          "angles": [
+            0,
+            25
+          ]
+        }
+      },
+      {
+        "t": 1.0,
+        "hip": [
+          0.0,
+          1.171
+        ],
+        "leg": {
+          "angles": [
+            24,
+            4
+          ]
+        },
+        "leg_far": {
+          "angles": [
+            -18,
+            22
+          ]
+        },
+        "arm": {
+          "angles": [
+            -22,
+            25
+          ]
+        },
+        "arm_far": {
+          "angles": [
+            22,
+            25
+          ]
+        }
+      }
+    ]
+  },
+  "Corrida na Esteira": {
+    "duration": 0.9,
+    "cycle": true,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "belt",
+        "type": "platform",
+        "at": [
+          0.0,
+          0.13
+        ],
+        "angle": 90,
+        "len": 1.5
+      },
+      {
+        "id": "frame",
+        "type": "rod",
+        "points": [
+          [
+            -0.72,
+            0.0
+          ],
+          [
+            -0.75,
+            0.13
+          ],
+          [
+            0.75,
+            0.13
+          ],
+          [
+            0.75,
+            0.0
+          ]
+        ],
+        "thickness": 0.04
+      },
+      {
+        "id": "console",
+        "type": "rod",
+        "points": [
+          [
+            0.72,
+            0.13
+          ],
+          [
+            0.9,
+            1.25
+          ],
+          [
+            0.62,
+            1.22
+          ]
+        ],
+        "thickness": 0.04
+      }
+    ],
+    "base": {
+      "torso": 170,
+      "head": 8
+    },
+    "keyframes": [
+      {
+        "t": 0.0,
+        "hip": [
+          0.0,
+          1.135
+        ],
+        "leg": {
+          "angles": [
+            18,
+            12
+          ]
+        },
+        "leg_far": {
+          "angles": [
+            -8,
+            105
+          ]
+        },
+        "arm": {
+          "angles": [
+            -35,
+            95
+          ]
+        },
+        "arm_far": {
+          "angles": [
+            35,
+            95
+          ]
+        }
+      },
+      {
+        "t": 0.25,
+        "hip": [
+          0.0,
+          0.969
+        ],
+        "leg": {
+          "angles": [
+            -26,
+            18
+          ]
+        },
+        "leg_far": {
+          "angles": [
+            52,
+            82
+          ]
+        },
+        "arm": {
+          "angles": [
+            35,
+            95
+          ]
+        },
+        "arm_far": {
+          "angles": [
+            -35,
+            95
+          ]
+        }
+      },
+      {
+        "t": 0.5,
+        "hip": [
+          0.0,
+          1.135
+        ],
+        "leg": {
+          "angles": [
+            -8,
+            105
+          ]
+        },
+        "leg_far": {
+          "angles": [
+            18,
+            12
+          ]
+        },
+        "arm": {
+          "angles": [
+            35,
+            95
+          ]
+        },
+        "arm_far": {
+          "angles": [
+            -35,
+            95
+          ]
+        }
+      },
+      {
+        "t": 0.75,
+        "hip": [
+          0.0,
+          0.969
+        ],
+        "leg": {
+          "angles": [
+            52,
+            82
+          ]
+        },
+        "leg_far": {
+          "angles": [
+            -26,
+            18
+          ]
+        },
+        "arm": {
+          "angles": [
+            -35,
+            95
+          ]
+        },
+        "arm_far": {
+          "angles": [
+            35,
+            95
+          ]
+        }
+      },
+      {
+        "t": 1.0,
+        "hip": [
+          0.0,
+          1.135
+        ],
+        "leg": {
+          "angles": [
+            18,
+            12
+          ]
+        },
+        "leg_far": {
+          "angles": [
+            -8,
+            105
+          ]
+        },
+        "arm": {
+          "angles": [
+            -35,
+            95
+          ]
+        },
+        "arm_far": {
+          "angles": [
+            35,
+            95
+          ]
+        }
+      }
+    ]
+  },
+  "Bicicleta Ergométrica": {
+    "duration": 1.2,
+    "cycle": true,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "base",
+        "type": "rod",
+        "points": [
+          [
+            -0.45,
+            0.03
+          ],
+          [
+            0.75,
+            0.03
+          ]
+        ],
+        "thickness": 0.05
+      },
+      {
+        "id": "post",
+        "type": "rod",
+        "points": [
+          [
+            -0.12,
+            0.92
+          ],
+          [
+            0.05,
+            0.03
+          ]
+        ],
+        "thickness": 0.05
+      },
+      {
+        "id": "stem",
+        "type": "rod",
+        "points": [
+          [
+            0.4,
+            0.03
+          ],
+          [
+            0.56,
+            1.08
+          ]
+        ],
+        "thickness": 0.05
+      },
+      {
+        "id": "fly",
+        "type": "roller",
+        "at": [
+          0.5,
+          0.35
+        ],
+        "r": 0.2,
+        "layer": "back"
+      },
+      {
+        "id": "saddle",
+        "type": "pad",
+        "points": [
+          [
+            -0.3,
+            0.92
+          ],
+          [
+            -0.06,
+            0.92
+          ]
+        ],
+        "thickness": 0.055
+      },
+      {
+        "id": "bar",
+        "type": "grip",
+        "at": [
+          0.5,
+          1.1
+        ],
+        "r": 0.035
+      },
+      {
+        "id": "pd",
+        "type": "point",
+        "at": [
+          0.25,
+          0.3
+        ]
+      },
+      {
+        "id": "pd2",
+        "type": "point",
+        "at": [
+          0.25,
+          0.3
+        ]
+      },
+      {
+        "id": "crank2",
+        "type": "rod",
+        "points": [
+          [
+            0.25,
+            0.3
+          ],
+          "pd2"
+        ],
+        "thickness": 0.03,
+        "layer": "far"
+      },
+      {
+        "id": "crank",
+        "type": "rod",
+        "points": [
+          [
+            0.25,
+            0.3
+          ],
+          "pd"
+        ],
+        "thickness": 0.03,
+        "layer": "near"
+      }
+    ],
+    "base": {
+      "hip": [
+        -0.2,
+        0.98
+      ],
+      "torso": 150,
+      "head": 15,
+      "arm": {
+        "target": "bar"
+      }
+    },
+    "keyframes": [
+      {
+        "t": 0.0,
+        "props": {
+          "pd": [
+            0.25,
+            0.13
+          ],
+          "pd2": [
+            0.25,
+            0.47
+          ]
+        },
+        "leg": {
+          "target": "pd",
+          "offset": [
+            -0.11,
+            0.05
+          ],
+          "foot": 82
+        },
+        "leg_far": {
+          "target": "pd2",
+          "offset": [
+            -0.11,
+            0.05
+          ],
+          "foot": 82
+        }
+      },
+      {
+        "t": 0.083,
+        "props": {
+          "pd": [
+            0.335,
+            0.153
+          ],
+          "pd2": [
+            0.165,
+            0.447
+          ]
+        },
+        "leg": {
+          "target": "pd",
+          "offset": [
+            -0.11,
+            0.05
+          ],
+          "foot": 82
+        },
+        "leg_far": {
+          "target": "pd2",
+          "offset": [
+            -0.11,
+            0.05
+          ],
+          "foot": 82
+        }
+      },
+      {
+        "t": 0.167,
+        "props": {
+          "pd": [
+            0.397,
+            0.215
+          ],
+          "pd2": [
+            0.103,
+            0.385
+          ]
+        },
+        "leg": {
+          "target": "pd",
+          "offset": [
+            -0.11,
+            0.05
+          ],
+          "foot": 82
+        },
+        "leg_far": {
+          "target": "pd2",
+          "offset": [
+            -0.11,
+            0.05
+          ],
+          "foot": 82
+        }
+      },
+      {
+        "t": 0.25,
+        "props": {
+          "pd": [
+            0.42,
+            0.3
+          ],
+          "pd2": [
+            0.08,
+            0.3
+          ]
+        },
+        "leg": {
+          "target": "pd",
+          "offset": [
+            -0.11,
+            0.05
+          ],
+          "foot": 82
+        },
+        "leg_far": {
+          "target": "pd2",
+          "offset": [
+            -0.11,
+            0.05
+          ],
+          "foot": 82
+        }
+      },
+      {
+        "t": 0.333,
+        "props": {
+          "pd": [
+            0.397,
+            0.385
+          ],
+          "pd2": [
+            0.103,
+            0.215
+          ]
+        },
+        "leg": {
+          "target": "pd",
+          "offset": [
+            -0.11,
+            0.05
+          ],
+          "foot": 82
+        },
+        "leg_far": {
+          "target": "pd2",
+          "offset": [
+            -0.11,
+            0.05
+          ],
+          "foot": 82
+        }
+      },
+      {
+        "t": 0.417,
+        "props": {
+          "pd": [
+            0.335,
+            0.447
+          ],
+          "pd2": [
+            0.165,
+            0.153
+          ]
+        },
+        "leg": {
+          "target": "pd",
+          "offset": [
+            -0.11,
+            0.05
+          ],
+          "foot": 82
+        },
+        "leg_far": {
+          "target": "pd2",
+          "offset": [
+            -0.11,
+            0.05
+          ],
+          "foot": 82
+        }
+      },
+      {
+        "t": 0.5,
+        "props": {
+          "pd": [
+            0.25,
+            0.47
+          ],
+          "pd2": [
+            0.25,
+            0.13
+          ]
+        },
+        "leg": {
+          "target": "pd",
+          "offset": [
+            -0.11,
+            0.05
+          ],
+          "foot": 82
+        },
+        "leg_far": {
+          "target": "pd2",
+          "offset": [
+            -0.11,
+            0.05
+          ],
+          "foot": 82
+        }
+      },
+      {
+        "t": 0.583,
+        "props": {
+          "pd": [
+            0.165,
+            0.447
+          ],
+          "pd2": [
+            0.335,
+            0.153
+          ]
+        },
+        "leg": {
+          "target": "pd",
+          "offset": [
+            -0.11,
+            0.05
+          ],
+          "foot": 82
+        },
+        "leg_far": {
+          "target": "pd2",
+          "offset": [
+            -0.11,
+            0.05
+          ],
+          "foot": 82
+        }
+      },
+      {
+        "t": 0.667,
+        "props": {
+          "pd": [
+            0.103,
+            0.385
+          ],
+          "pd2": [
+            0.397,
+            0.215
+          ]
+        },
+        "leg": {
+          "target": "pd",
+          "offset": [
+            -0.11,
+            0.05
+          ],
+          "foot": 82
+        },
+        "leg_far": {
+          "target": "pd2",
+          "offset": [
+            -0.11,
+            0.05
+          ],
+          "foot": 82
+        }
+      },
+      {
+        "t": 0.75,
+        "props": {
+          "pd": [
+            0.08,
+            0.3
+          ],
+          "pd2": [
+            0.42,
+            0.3
+          ]
+        },
+        "leg": {
+          "target": "pd",
+          "offset": [
+            -0.11,
+            0.05
+          ],
+          "foot": 82
+        },
+        "leg_far": {
+          "target": "pd2",
+          "offset": [
+            -0.11,
+            0.05
+          ],
+          "foot": 82
+        }
+      },
+      {
+        "t": 0.833,
+        "props": {
+          "pd": [
+            0.103,
+            0.215
+          ],
+          "pd2": [
+            0.397,
+            0.385
+          ]
+        },
+        "leg": {
+          "target": "pd",
+          "offset": [
+            -0.11,
+            0.05
+          ],
+          "foot": 82
+        },
+        "leg_far": {
+          "target": "pd2",
+          "offset": [
+            -0.11,
+            0.05
+          ],
+          "foot": 82
+        }
+      },
+      {
+        "t": 0.917,
+        "props": {
+          "pd": [
+            0.165,
+            0.153
+          ],
+          "pd2": [
+            0.335,
+            0.447
+          ]
+        },
+        "leg": {
+          "target": "pd",
+          "offset": [
+            -0.11,
+            0.05
+          ],
+          "foot": 82
+        },
+        "leg_far": {
+          "target": "pd2",
+          "offset": [
+            -0.11,
+            0.05
+          ],
+          "foot": 82
+        }
+      },
+      {
+        "t": 1.0,
+        "props": {
+          "pd": [
+            0.25,
+            0.13
+          ],
+          "pd2": [
+            0.25,
+            0.47
+          ]
+        },
+        "leg": {
+          "target": "pd",
+          "offset": [
+            -0.11,
+            0.05
+          ],
+          "foot": 82
+        },
+        "leg_far": {
+          "target": "pd2",
+          "offset": [
+            -0.11,
+            0.05
+          ],
+          "foot": 82
+        }
+      }
+    ]
+  },
+  "Remo Ergométrico": {
+    "duration": 2.4,
+    "hold": 0.06,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "rail",
+        "type": "rod",
+        "points": [
+          [
+            -0.85,
+            0.24
+          ],
+          [
+            1.05,
+            0.24
+          ]
+        ],
+        "thickness": 0.04
+      },
+      {
+        "id": "legs",
+        "type": "rod",
+        "points": [
+          [
+            -0.85,
+            0.0
+          ],
+          [
+            -0.85,
+            0.24
+          ]
+        ],
+        "thickness": 0.04
+      },
+      {
+        "id": "legs2",
+        "type": "rod",
+        "points": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.55
+          ]
+        ],
+        "thickness": 0.06
+      },
+      {
+        "id": "fly",
+        "type": "ball",
+        "at": [
+          1.05,
+          0.55
+        ],
+        "r": 0.17,
+        "layer": "back"
+      },
+      {
+        "id": "seat",
+        "type": "pad",
+        "points": [
+          [
+            -0.14,
+            0.33
+          ],
+          [
+            0.12,
+            0.33
+          ]
+        ],
+        "thickness": 0.06
+      },
+      {
+        "id": "plate",
+        "type": "platform",
+        "at": [
+          0.659,
+          0.286
+        ],
+        "angle": 140,
+        "len": 0.3
+      },
+      {
+        "id": "handle",
+        "type": "grip",
+        "at": [
+          0.88,
+          0.62
+        ],
+        "r": 0.035
+      },
+      {
+        "id": "chain",
+        "type": "pulley",
+        "at": [
+          0.95,
+          0.6
+        ],
+        "to": "handle",
+        "mount": [
+          0.05,
+          -0.05
+        ]
+      }
+    ],
+    "base": {
+      "leg": {
+        "target": [
+          0.62,
+          0.24
+        ],
+        "foot": 140
+      },
+      "arm": {
+        "target": "handle"
+      }
+    },
+    "keyframes": [
+      {
+        "hip": [
+          0.02,
+          0.4
+        ],
+        "torso": 142,
+        "head": 12,
+        "props": {
+          "handle": [
+            0.88,
+            0.62
+          ],
+          "seat": {
+            "points": [
+              [
+                -0.12,
+                0.33
+              ],
+              [
+                0.14,
+                0.33
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "t": 0.5,
+        "hip": [
+          -0.25,
+          0.4
+        ],
+        "torso": 165,
+        "head": 5,
+        "props": {
+          "handle": [
+            0.45,
+            0.7
+          ],
+          "seat": {
+            "points": [
+              [
+                -0.39,
+                0.33
+              ],
+              [
+                -0.13,
+                0.33
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "hip": [
+          -0.26,
+          0.4
+        ],
+        "torso": 202,
+        "head": -2,
+        "props": {
+          "handle": [
+            -0.12,
+            0.74
+          ],
+          "seat": {
+            "points": [
+              [
+                -0.4,
+                0.33
+              ],
+              [
+                -0.14,
+                0.33
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "Elíptico": {
+    "duration": 1.6,
+    "cycle": true,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "base",
+        "type": "rod",
+        "points": [
+          [
+            -0.6,
+            0.04
+          ],
+          [
+            0.75,
+            0.04
+          ],
+          [
+            0.75,
+            0.0
+          ]
+        ],
+        "thickness": 0.05
+      },
+      {
+        "id": "upright",
+        "type": "rod",
+        "points": [
+          [
+            0.75,
+            0.04
+          ],
+          [
+            0.68,
+            1.35
+          ]
+        ],
+        "thickness": 0.05
+      },
+      {
+        "id": "pd",
+        "type": "platform",
+        "at": [
+          0.25,
+          0.3
+        ],
+        "angle": 90,
+        "len": 0.32
+      },
+      {
+        "id": "pd2",
+        "type": "platform",
+        "at": [
+          -0.25,
+          0.3
+        ],
+        "angle": 90,
+        "len": 0.32,
+        "layer": "far"
+      },
+      {
+        "id": "hn",
+        "type": "point",
+        "at": [
+          0.3,
+          1.3
+        ]
+      },
+      {
+        "id": "hf",
+        "type": "point",
+        "at": [
+          0.3,
+          1.3
+        ]
+      },
+      {
+        "id": "pole2",
+        "type": "rod",
+        "points": [
+          [
+            0.62,
+            0.38
+          ],
+          "hf"
+        ],
+        "thickness": 0.035,
+        "layer": "far"
+      },
+      {
+        "id": "link2",
+        "type": "rod",
+        "points": [
+          "pd2",
+          [
+            0.62,
+            0.38
+          ]
+        ],
+        "thickness": 0.03,
+        "layer": "far"
+      },
+      {
+        "id": "link",
+        "type": "rod",
+        "points": [
+          "pd",
+          [
+            0.62,
+            0.38
+          ]
+        ],
+        "thickness": 0.03
+      },
+      {
+        "id": "pole",
+        "type": "rod",
+        "points": [
+          [
+            0.62,
+            0.38
+          ],
+          "hn"
+        ],
+        "thickness": 0.035,
+        "layer": "near"
+      }
+    ],
+    "base": {
+      "torso": 175,
+      "head": 3,
+      "leg": {
+        "target": "pd",
+        "offset": [
+          -0.06,
+          0.1
+        ],
+        "foot": 90
+      },
+      "leg_far": {
+        "target": "pd2",
+        "offset": [
+          -0.06,
+          0.1
+        ],
+        "foot": 90
+      },
+      "arm": {
+        "target": "hn"
+      },
+      "arm_far": {
+        "target": "hf"
+      }
+    },
+    "keyframes": [
+      {
+        "t": 0.0,
+        "hip": [
+          -0.05,
+          1.2
+        ],
+        "props": {
+          "pd": [
+            0.25,
+            0.3
+          ],
+          "pd2": [
+            -0.25,
+            0.3
+          ],
+          "hn": [
+            0.406,
+            1.306
+          ],
+          "hf": [
+            0.131,
+            1.194
+          ]
+        }
+      },
+      {
+        "t": 0.083,
+        "hip": [
+          -0.05,
+          1.213
+        ],
+        "props": {
+          "pd": [
+            0.217,
+            0.34
+          ],
+          "pd2": [
+            -0.217,
+            0.26
+          ],
+          "hn": [
+            0.387,
+            1.301
+          ],
+          "hf": [
+            0.148,
+            1.204
+          ]
+        }
+      },
+      {
+        "t": 0.167,
+        "hip": [
+          -0.05,
+          1.213
+        ],
+        "props": {
+          "pd": [
+            0.125,
+            0.369
+          ],
+          "pd2": [
+            -0.125,
+            0.231
+          ],
+          "hn": [
+            0.334,
+            1.286
+          ],
+          "hf": [
+            0.196,
+            1.23
+          ]
+        }
+      },
+      {
+        "t": 0.25,
+        "hip": [
+          -0.05,
+          1.2
+        ],
+        "props": {
+          "pd": [
+            0.0,
+            0.38
+          ],
+          "pd2": [
+            -0.0,
+            0.22
+          ],
+          "hn": [
+            0.264,
+            1.261
+          ],
+          "hf": [
+            0.264,
+            1.261
+          ]
+        }
+      },
+      {
+        "t": 0.333,
+        "hip": [
+          -0.05,
+          1.187
+        ],
+        "props": {
+          "pd": [
+            -0.125,
+            0.369
+          ],
+          "pd2": [
+            0.125,
+            0.231
+          ],
+          "hn": [
+            0.196,
+            1.23
+          ],
+          "hf": [
+            0.334,
+            1.286
+          ]
+        }
+      },
+      {
+        "t": 0.417,
+        "hip": [
+          -0.05,
+          1.187
+        ],
+        "props": {
+          "pd": [
+            -0.217,
+            0.34
+          ],
+          "pd2": [
+            0.217,
+            0.26
+          ],
+          "hn": [
+            0.148,
+            1.204
+          ],
+          "hf": [
+            0.387,
+            1.301
+          ]
+        }
+      },
+      {
+        "t": 0.5,
+        "hip": [
+          -0.05,
+          1.2
+        ],
+        "props": {
+          "pd": [
+            -0.25,
+            0.3
+          ],
+          "pd2": [
+            0.25,
+            0.3
+          ],
+          "hn": [
+            0.131,
+            1.194
+          ],
+          "hf": [
+            0.406,
+            1.306
+          ]
+        }
+      },
+      {
+        "t": 0.583,
+        "hip": [
+          -0.05,
+          1.213
+        ],
+        "props": {
+          "pd": [
+            -0.217,
+            0.26
+          ],
+          "pd2": [
+            0.217,
+            0.34
+          ],
+          "hn": [
+            0.148,
+            1.204
+          ],
+          "hf": [
+            0.387,
+            1.301
+          ]
+        }
+      },
+      {
+        "t": 0.667,
+        "hip": [
+          -0.05,
+          1.213
+        ],
+        "props": {
+          "pd": [
+            -0.125,
+            0.231
+          ],
+          "pd2": [
+            0.125,
+            0.369
+          ],
+          "hn": [
+            0.196,
+            1.23
+          ],
+          "hf": [
+            0.334,
+            1.286
+          ]
+        }
+      },
+      {
+        "t": 0.75,
+        "hip": [
+          -0.05,
+          1.2
+        ],
+        "props": {
+          "pd": [
+            -0.0,
+            0.22
+          ],
+          "pd2": [
+            0.0,
+            0.38
+          ],
+          "hn": [
+            0.264,
+            1.261
+          ],
+          "hf": [
+            0.264,
+            1.261
+          ]
+        }
+      },
+      {
+        "t": 0.833,
+        "hip": [
+          -0.05,
+          1.187
+        ],
+        "props": {
+          "pd": [
+            0.125,
+            0.231
+          ],
+          "pd2": [
+            -0.125,
+            0.369
+          ],
+          "hn": [
+            0.334,
+            1.286
+          ],
+          "hf": [
+            0.196,
+            1.23
+          ]
+        }
+      },
+      {
+        "t": 0.917,
+        "hip": [
+          -0.05,
+          1.187
+        ],
+        "props": {
+          "pd": [
+            0.217,
+            0.26
+          ],
+          "pd2": [
+            -0.217,
+            0.34
+          ],
+          "hn": [
+            0.387,
+            1.301
+          ],
+          "hf": [
+            0.148,
+            1.204
+          ]
+        }
+      },
+      {
+        "t": 1.0,
+        "hip": [
+          -0.05,
+          1.2
+        ],
+        "props": {
+          "pd": [
+            0.25,
+            0.3
+          ],
+          "pd2": [
+            -0.25,
+            0.3
+          ],
+          "hn": [
+            0.406,
+            1.306
+          ],
+          "hf": [
+            0.131,
+            1.194
+          ]
+        }
+      }
+    ]
+  },
+  "Pular Corda": {
+    "duration": 0.8,
+    "cycle": true,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "apex",
+        "type": "point",
+        "at": [
+          0.05,
+          2.0
+        ]
+      },
+      {
+        "id": "rope",
+        "type": "rope",
+        "at": "apex",
+        "bulge": 0.28
+      }
+    ],
+    "base": {
+      "torso": 180,
+      "head": 0
+    },
+    "keyframes": [
+      {
+        "t": 0.0,
+        "hip": [
+          0.0,
+          1.03
+        ],
+        "props": {
+          "apex": [
+            0.05,
+            2.0
+          ]
+        },
+        "arm": {
+          "angles": [
+            24.0,
+            70.0
+          ]
+        },
+        "leg": {
+          "target": [
+            0.03,
+            0.155
+          ],
+          "foot": 26
+        },
+        "leg_far": {
+          "target": [
+            0.0,
+            0.155
+          ],
+          "foot": 26
+        }
+      },
+      {
+        "t": 0.125,
+        "hip": [
+          0.0,
+          1.03
+        ],
+        "props": {
+          "apex": [
+            0.757,
+            1.707
+          ]
+        },
+        "arm": {
+          "angles": [
+            22.24,
+            75.66
+          ]
+        },
+        "leg": {
+          "target": [
+            0.03,
+            0.155
+          ],
+          "foot": 26
+        },
+        "leg_far": {
+          "target": [
+            0.0,
+            0.155
+          ],
+          "foot": 26
+        }
+      },
+      {
+        "t": 0.25,
+        "hip": [
+          0.0,
+          1.03
+        ],
+        "props": {
+          "apex": [
+            1.03,
+            1.0
+          ]
+        },
+        "arm": {
+          "angles": [
+            18.0,
+            78.0
+          ]
+        },
+        "leg": {
+          "target": [
+            0.03,
+            0.155
+          ],
+          "foot": 26
+        },
+        "leg_far": {
+          "target": [
+            0.0,
+            0.155
+          ],
+          "foot": 26
+        }
+      },
+      {
+        "t": 0.375,
+        "hip": [
+          0.0,
+          1.065
+        ],
+        "props": {
+          "apex": [
+            0.743,
+            0.307
+          ]
+        },
+        "arm": {
+          "angles": [
+            13.76,
+            75.66
+          ]
+        },
+        "leg": {
+          "target": [
+            0.03,
+            0.19
+          ],
+          "foot": 26
+        },
+        "leg_far": {
+          "target": [
+            0.0,
+            0.19
+          ],
+          "foot": 26
+        }
+      },
+      {
+        "t": 0.5,
+        "hip": [
+          0.0,
+          1.1
+        ],
+        "props": {
+          "apex": [
+            0.05,
+            0.02
+          ]
+        },
+        "arm": {
+          "angles": [
+            12.0,
+            70.0
+          ]
+        },
+        "leg": {
+          "target": [
+            0.03,
+            0.225
+          ],
+          "foot": 26
+        },
+        "leg_far": {
+          "target": [
+            0.0,
+            0.225
+          ],
+          "foot": 26
+        }
+      },
+      {
+        "t": 0.625,
+        "hip": [
+          0.0,
+          1.065
+        ],
+        "props": {
+          "apex": [
+            -0.643,
+            0.307
+          ]
+        },
+        "arm": {
+          "angles": [
+            13.76,
+            64.34
+          ]
+        },
+        "leg": {
+          "target": [
+            0.03,
+            0.19
+          ],
+          "foot": 26
+        },
+        "leg_far": {
+          "target": [
+            0.0,
+            0.19
+          ],
+          "foot": 26
+        }
+      },
+      {
+        "t": 0.75,
+        "hip": [
+          0.0,
+          1.03
+        ],
+        "props": {
+          "apex": [
+            -0.93,
+            1.0
+          ]
+        },
+        "arm": {
+          "angles": [
+            18.0,
+            62.0
+          ]
+        },
+        "leg": {
+          "target": [
+            0.03,
+            0.155
+          ],
+          "foot": 26
+        },
+        "leg_far": {
+          "target": [
+            0.0,
+            0.155
+          ],
+          "foot": 26
+        }
+      },
+      {
+        "t": 0.875,
+        "hip": [
+          0.0,
+          1.03
+        ],
+        "props": {
+          "apex": [
+            -0.657,
+            1.707
+          ]
+        },
+        "arm": {
+          "angles": [
+            22.24,
+            64.34
+          ]
+        },
+        "leg": {
+          "target": [
+            0.03,
+            0.155
+          ],
+          "foot": 26
+        },
+        "leg_far": {
+          "target": [
+            0.0,
+            0.155
+          ],
+          "foot": 26
+        }
+      },
+      {
+        "t": 1.0,
+        "hip": [
+          0.0,
+          1.03
+        ],
+        "props": {
+          "apex": [
+            0.05,
+            2.0
+          ]
+        },
+        "arm": {
+          "angles": [
+            24.0,
+            70.0
+          ]
+        },
+        "leg": {
+          "target": [
+            0.03,
+            0.155
+          ],
+          "foot": 26
+        },
+        "leg_far": {
+          "target": [
+            0.0,
+            0.155
+          ],
+          "foot": 26
+        }
+      }
+    ]
+  },
+  "Burpee": {
+    "duration": 3.0,
+    "hold": 0.05,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      }
+    ],
+    "base": {},
+    "keyframes": [
+      {
+        "t": 0.0,
+        "hip": [
+          0.0,
+          1.09
+        ],
+        "torso": 180,
+        "head": 5,
+        "arm": {
+          "angles": [
+            170,
+            5
+          ]
+        },
+        "leg": {
+          "target": [
+            0.03,
+            0.2
+          ],
+          "foot": 28
+        },
+        "leg_far": {
+          "target": [
+            0.0,
+            0.2
+          ],
+          "foot": 28
+        }
+      },
+      {
+        "t": 0.3,
+        "hip": [
+          0.0,
+          0.965
+        ],
+        "torso": 180,
+        "head": 0,
+        "arm": {
+          "angles": [
+            12,
+            10
+          ]
+        },
+        "leg": {
+          "target": [
+            0.03,
+            0.08
+          ]
+        },
+        "leg_far": {
+          "target": [
+            0.0,
+            0.08
+          ]
+        }
+      },
+      {
+        "t": 0.6,
+        "hip": [
+          -0.2,
+          0.42
+        ],
+        "torso": 105,
+        "head": 20,
+        "arm": {
+          "target": [
+            0.45,
+            0.035
+          ]
+        },
+        "leg": {
+          "target": [
+            0.03,
+            0.08
+          ]
+        },
+        "leg_far": {
+          "target": [
+            0.0,
+            0.08
+          ]
+        }
+      },
+      {
+        "t": 1.0,
+        "hip": [
+          -0.033,
+          0.468
+        ],
+        "torso": 110.35,
+        "head": 8,
+        "arm": {
+          "target": [
+            0.45,
+            0.035
+          ]
+        },
+        "leg": {
+          "target": [
+            -0.877,
+            0.155
+          ],
+          "foot": 336
+        },
+        "leg_far": {
+          "target": [
+            -0.88,
+            0.155
+          ],
+          "foot": 336
+        }
+      }
+    ]
+  },
+  "Subida Alternada no Step": {
+    "duration": 3.4,
+    "cycle": true,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "step",
+        "type": "pad",
+        "points": [
+          [
+            0.36,
+            0.26
+          ],
+          [
+            0.9,
+            0.26
+          ]
+        ],
+        "legs": [
+          0.42,
+          0.85
+        ]
+      }
+    ],
+    "base": {
+      "head": 3
+    },
+    "keyframes": [
+      {
+        "t": 0.0,
+        "hip": [
+          0.0,
+          0.965
+        ],
+        "torso": 180,
+        "leg": {
+          "target": [
+            0.02,
+            0.08
+          ]
+        },
+        "leg_far": {
+          "target": [
+            -0.01,
+            0.08
+          ]
+        },
+        "arm": {
+          "angles": [
+            -15,
+            25
+          ]
+        },
+        "arm_far": {
+          "angles": [
+            15,
+            25
+          ]
+        }
+      },
+      {
+        "t": 0.083,
+        "hip": [
+          0.12,
+          1.0
+        ],
+        "torso": 170,
+        "leg": {
+          "target": [
+            0.62,
+            0.38
+          ]
+        },
+        "leg_far": {
+          "target": [
+            -0.01,
+            0.08
+          ]
+        },
+        "arm": {
+          "angles": [
+            -15,
+            25
+          ]
+        },
+        "arm_far": {
+          "angles": [
+            15,
+            25
+          ]
+        }
+      },
+      {
+        "t": 0.167,
+        "hip": [
+          0.42,
+          1.18
+        ],
+        "torso": 168,
+        "leg": {
+          "target": [
+            0.62,
+            0.38
+          ]
+        },
+        "leg_far": {
+          "target": [
+            0.3,
+            0.55
+          ],
+          "foot_rel": true
+        },
+        "arm": {
+          "angles": [
+            -15,
+            25
+          ]
+        },
+        "arm_far": {
+          "angles": [
+            15,
+            25
+          ]
+        }
+      },
+      {
+        "t": 0.25,
+        "hip": [
+          0.55,
+          1.265
+        ],
+        "torso": 178,
+        "leg": {
+          "target": [
+            0.62,
+            0.38
+          ]
+        },
+        "leg_far": {
+          "target": [
+            0.6,
+            0.38
+          ]
+        },
+        "arm": {
+          "angles": [
+            15,
+            25
+          ]
+        },
+        "arm_far": {
+          "angles": [
+            -15,
+            25
+          ]
+        }
+      },
+      {
+        "t": 0.333,
+        "hip": [
+          0.38,
+          1.18
+        ],
+        "torso": 176,
+        "leg": {
+          "target": [
+            0.3,
+            0.55
+          ],
+          "foot_rel": true
+        },
+        "leg_far": {
+          "target": [
+            0.6,
+            0.38
+          ]
+        },
+        "arm": {
+          "angles": [
+            15,
+            25
+          ]
+        },
+        "arm_far": {
+          "angles": [
+            -15,
+            25
+          ]
+        }
+      },
+      {
+        "t": 0.417,
+        "hip": [
+          0.06,
+          0.95
+        ],
+        "torso": 175,
+        "leg": {
+          "target": [
+            0.02,
+            0.08
+          ]
+        },
+        "leg_far": {
+          "target": [
+            0.6,
+            0.38
+          ]
+        },
+        "arm": {
+          "angles": [
+            15,
+            25
+          ]
+        },
+        "arm_far": {
+          "angles": [
+            -15,
+            25
+          ]
+        }
+      },
+      {
+        "t": 0.5,
+        "hip": [
+          0.0,
+          0.965
+        ],
+        "torso": 180,
+        "leg": {
+          "target": [
+            0.02,
+            0.08
+          ]
+        },
+        "leg_far": {
+          "target": [
+            -0.01,
+            0.08
+          ]
+        },
+        "arm": {
+          "angles": [
+            -15,
+            25
+          ]
+        },
+        "arm_far": {
+          "angles": [
+            15,
+            25
+          ]
+        }
+      },
+      {
+        "t": 0.583,
+        "hip": [
+          0.12,
+          1.0
+        ],
+        "torso": 170,
+        "leg": {
+          "target": [
+            0.02,
+            0.08
+          ]
+        },
+        "leg_far": {
+          "target": [
+            0.6,
+            0.38
+          ]
+        },
+        "arm": {
+          "angles": [
+            -15,
+            25
+          ]
+        },
+        "arm_far": {
+          "angles": [
+            15,
+            25
+          ]
+        }
+      },
+      {
+        "t": 0.667,
+        "hip": [
+          0.42,
+          1.18
+        ],
+        "torso": 168,
+        "leg": {
+          "target": [
+            0.3,
+            0.55
+          ],
+          "foot_rel": true
+        },
+        "leg_far": {
+          "target": [
+            0.6,
+            0.38
+          ]
+        },
+        "arm": {
+          "angles": [
+            -15,
+            25
+          ]
+        },
+        "arm_far": {
+          "angles": [
+            15,
+            25
+          ]
+        }
+      },
+      {
+        "t": 0.75,
+        "hip": [
+          0.55,
+          1.265
+        ],
+        "torso": 178,
+        "leg": {
+          "target": [
+            0.62,
+            0.38
+          ]
+        },
+        "leg_far": {
+          "target": [
+            0.6,
+            0.38
+          ]
+        },
+        "arm": {
+          "angles": [
+            15,
+            25
+          ]
+        },
+        "arm_far": {
+          "angles": [
+            -15,
+            25
+          ]
+        }
+      },
+      {
+        "t": 0.833,
+        "hip": [
+          0.38,
+          1.18
+        ],
+        "torso": 176,
+        "leg": {
+          "target": [
+            0.62,
+            0.38
+          ]
+        },
+        "leg_far": {
+          "target": [
+            0.3,
+            0.55
+          ],
+          "foot_rel": true
+        },
+        "arm": {
+          "angles": [
+            15,
+            25
+          ]
+        },
+        "arm_far": {
+          "angles": [
+            -15,
+            25
+          ]
+        }
+      },
+      {
+        "t": 0.917,
+        "hip": [
+          0.06,
+          0.95
+        ],
+        "torso": 175,
+        "leg": {
+          "target": [
+            0.62,
+            0.38
+          ]
+        },
+        "leg_far": {
+          "target": [
+            -0.01,
+            0.08
+          ]
+        },
+        "arm": {
+          "angles": [
+            15,
+            25
+          ]
+        },
+        "arm_far": {
+          "angles": [
+            -15,
+            25
+          ]
+        }
+      },
+      {
+        "t": 1.0,
+        "hip": [
+          0.0,
+          0.965
+        ],
+        "torso": 180,
+        "leg": {
+          "target": [
+            0.02,
+            0.08
+          ]
+        },
+        "leg_far": {
+          "target": [
+            -0.01,
+            0.08
+          ]
+        },
+        "arm": {
+          "angles": [
+            -15,
+            25
+          ]
+        },
+        "arm_far": {
+          "angles": [
+            15,
+            25
+          ]
+        }
+      }
+    ]
+  },
+  "Alongamento de Posteriores": {
+    "duration": 4.4,
+    "hold": 0.3,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      }
+    ],
+    "base": {
+      "hip": [
+        0.0,
+        0.1
+      ],
+      "leg": {
+        "target": [
+          0.88,
+          0.075
+        ],
+        "foot": 165
+      }
+    },
+    "keyframes": [
+      {
+        "torso": 178,
+        "head": 0,
+        "arm": {
+          "target": [
+            0.32,
+            0.16
+          ]
+        }
+      },
+      {
+        "torso": 118,
+        "head": 15,
+        "arm": {
+          "target": [
+            0.84,
+            0.13
+          ]
+        }
+      }
+    ]
+  },
+  "Alongamento de Quadríceps": {
+    "duration": 4.4,
+    "hold": 0.3,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "wall",
+        "type": "rod",
+        "points": [
+          [
+            0.55,
+            0.0
+          ],
+          [
+            0.55,
+            2.0
+          ]
+        ],
+        "thickness": 0.04
+      }
+    ],
+    "base": {
+      "hip": [
+        0.0,
+        0.97
+      ],
+      "torso": 180,
+      "head": 0,
+      "leg_far": {
+        "target": [
+          0.02,
+          0.08
+        ]
+      },
+      "arm_far": {
+        "target": [
+          0.52,
+          1.35
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "leg": {
+          "angles": [
+            0,
+            8
+          ]
+        },
+        "arm": {
+          "angles": [
+            6,
+            10
+          ]
+        }
+      },
+      {
+        "leg": {
+          "angles": [
+            -6,
+            155
+          ]
+        },
+        "arm": {
+          "target": "ankle",
+          "offset": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    ]
+  },
+  "Alongamento de Peitoral na Parede": {
+    "duration": 4.4,
+    "hold": 0.3,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "wall",
+        "type": "rod",
+        "points": [
+          [
+            -0.6,
+            0.0
+          ],
+          [
+            -0.6,
+            2.1
+          ]
+        ],
+        "thickness": 0.05
+      }
+    ],
+    "base": {
+      "torso": 180,
+      "leg": {
+        "target": [
+          0.05,
+          0.08
+        ]
+      },
+      "leg_far": {
+        "target": [
+          -0.12,
+          0.08
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "hip": [
+          -0.02,
+          0.97
+        ],
+        "head": 0,
+        "arm": {
+          "angles": [
+            8,
+            10
+          ]
+        }
+      },
+      {
+        "hip": [
+          0.07,
+          0.965
+        ],
+        "torso": 176,
+        "head": 5,
+        "arm": {
+          "target": [
+            -0.57,
+            1.45
+          ]
+        }
+      }
+    ]
+  },
+  "Alongamento de Ombro Cruzado": {
+    "duration": 4.4,
+    "hold": 0.3,
+    "view": "front",
+    "far_arm_front": true,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      }
+    ],
+    "base": {
+      "hip": [
+        0.0,
+        0.975
+      ],
+      "torso": 180,
+      "head": 0,
+      "leg": {
+        "target": [
+          0.12,
+          0.08
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "arm": {
+          "angles": [
+            8,
+            6
+          ]
+        },
+        "arm_far": {
+          "angles": [
+            8,
+            6
+          ]
+        }
+      },
+      {
+        "arm": {
+          "angles": [
+            -94,
+            4
+          ]
+        },
+        "arm_far": {
+          "target": [
+            -0.12,
+            1.42
+          ]
+        }
+      }
+    ]
+  },
+  "Alongamento de Flexores do Quadril": {
+    "duration": 4.4,
+    "hold": 0.3,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      }
+    ],
+    "base": {
+      "torso": 180,
+      "head": 0,
+      "leg": {
+        "target": [
+          0.45,
+          0.08
+        ]
+      },
+      "leg_far": {
+        "target": [
+          -0.45,
+          0.065
+        ],
+        "foot": 255
+      },
+      "arm": {
+        "target": "hip",
+        "offset": [
+          0.06,
+          0.06
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "hip": [
+          0.0,
+          0.51
+        ]
+      },
+      {
+        "hip": [
+          0.16,
+          0.47
+        ],
+        "torso": 183
+      }
+    ]
+  },
+  "Alongamento de Glúteos (Figura 4)": {
+    "duration": 4.4,
+    "hold": 0.3,
+    "view": "front",
+    "props": [
+      {
+        "id": "mat",
+        "type": "rod",
+        "points": [
+          [
+            -0.42,
+            1.78
+          ],
+          [
+            0.42,
+            1.78
+          ],
+          [
+            0.42,
+            -0.05
+          ],
+          [
+            -0.42,
+            -0.05
+          ],
+          [
+            -0.42,
+            1.78
+          ]
+        ],
+        "thickness": 0.02
+      }
+    ],
+    "base": {
+      "hip": [
+        0.0,
+        1.0
+      ],
+      "torso": 180,
+      "head": 0,
+      "leg": {
+        "target": "knee_far",
+        "offset": [
+          0.04,
+          0.02
+        ],
+        "scale": [
+          0.9,
+          1.0
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "leg_far": {
+          "angles": [
+            4,
+            8
+          ],
+          "scale": [
+            0.85,
+            0.75
+          ]
+        },
+        "arm": {
+          "angles": [
+            12,
+            0
+          ]
+        },
+        "arm_far": {
+          "angles": [
+            12,
+            0
+          ]
+        }
+      },
+      {
+        "leg_far": {
+          "angles": [
+            6,
+            10
+          ],
+          "scale": [
+            0.4,
+            0.62
+          ]
+        },
+        "arm": {
+          "target": "knee_far",
+          "offset": [
+            0.05,
+            0.05
+          ]
+        },
+        "arm_far": {
+          "target": "knee_far",
+          "offset": [
+            -0.05,
+            0.05
+          ]
+        }
+      }
+    ]
+  },
+  "Mobilidade de Quadril 90/90": {
+    "duration": 3.2,
+    "hold": 0.25,
+    "view": "front",
+    "zoom": 1.3,
+    "props": [
+      {
+        "id": "mat",
+        "type": "rod",
+        "points": [
+          [
+            -0.75,
+            1.55
+          ],
+          [
+            0.75,
+            1.55
+          ],
+          [
+            0.75,
+            0.2
+          ],
+          [
+            -0.75,
+            0.2
+          ],
+          [
+            -0.75,
+            1.55
+          ]
+        ],
+        "thickness": 0.02
+      }
+    ],
+    "base": {
+      "hip": [
+        0.0,
+        1.0
+      ],
+      "torso_scale": 0.55,
+      "head": 0,
+      "arm": {
+        "angles": [
+          150,
+          0
+        ],
+        "scale": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "torso": 172,
+        "leg": {
+          "angles": [
+            10,
+            92
+          ],
+          "foot": 0
+        },
+        "leg_far": {
+          "angles": [
+            92,
+            -92
+          ],
+          "foot": 270
+        }
+      },
+      {
+        "torso": 188,
+        "leg": {
+          "angles": [
+            92,
+            -92
+          ],
+          "foot": 90
+        },
+        "leg_far": {
+          "angles": [
+            10,
+            92
+          ],
+          "foot": 0
+        }
+      }
+    ]
+  },
+  "Mobilidade de Tornozelo na Parede": {
+    "duration": 2.6,
+    "hold": 0.2,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "wall",
+        "type": "rod",
+        "points": [
+          [
+            0.64,
+            0.0
+          ],
+          [
+            0.64,
+            2.0
+          ]
+        ],
+        "thickness": 0.05
+      }
+    ],
+    "base": {
+      "torso": 180,
+      "head": 0,
+      "leg": {
+        "target": [
+          0.42,
+          0.08
+        ]
+      },
+      "leg_far": {
+        "target": [
+          -0.45,
+          0.065
+        ],
+        "foot": 255
+      },
+      "arm": {
+        "target": [
+          0.61,
+          1.05
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "hip": [
+          0.0,
+          0.51
+        ]
+      },
+      {
+        "hip": [
+          0.15,
+          0.49
+        ],
+        "torso": 174
+      }
+    ]
+  },
+  "Mobilidade Torácica em Quatro Apoios": {
+    "duration": 3.0,
+    "hold": 0.22,
+    "view": "front",
+    "zoom": 1.5,
+    "props": [
+      {
+        "id": "floor",
+        "type": "rod",
+        "points": [
+          [
+            -0.36,
+            0.56
+          ],
+          [
+            0.36,
+            0.56
+          ],
+          [
+            0.6,
+            0.0
+          ],
+          [
+            -0.6,
+            0.0
+          ],
+          [
+            -0.36,
+            0.56
+          ]
+        ],
+        "thickness": 0.022
+      }
+    ],
+    "base": {
+      "hip": [
+        0.0,
+        0.47
+      ],
+      "torso_scale": 0.6,
+      "head": 0,
+      "arm_far": {
+        "target": [
+          -0.17,
+          0.5
+        ],
+        "scale": [
+          0.45,
+          0.45
+        ]
+      },
+      "leg": {
+        "angles": [
+          4,
+          175
+        ],
+        "scale": [
+          0.9,
+          0.15
+        ],
+        "foot": 180
+      },
+      "leg_far": {
+        "angles": [
+          4,
+          175
+        ],
+        "scale": [
+          0.9,
+          0.15
+        ],
+        "foot": 180
+      }
+    },
+    "keyframes": [
+      {
+        "torso": 172,
+        "arm": {
+          "angles": [
+            -62.683,
+            -133.528
+          ]
+        }
+      },
+      {
+        "torso": 194,
+        "arm": {
+          "angles": [
+            159.416,
+            133.528
+          ]
+        }
+      }
+    ]
+  },
+  "Crucifixo Inclinado com Halteres": {
+    "duration": 2.2,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "bench",
+        "type": "pad",
+        "points": [
+          [
+            0.4,
+            0.455
+          ],
+          [
+            0.095,
+            0.455
+          ],
+          [
+            -0.555,
+            0.83
+          ]
+        ],
+        "legs": [
+          0.25,
+          -0.3
+        ]
+      },
+      {
+        "id": "db",
+        "type": "dumbbell",
+        "at": "hand",
+        "pair": true
+      }
+    ],
+    "base": {
+      "hip": [
+        0.15,
+        0.55
+      ],
+      "torso": 240,
+      "head": 10,
+      "leg": {
+        "target": [
+          0.75,
+          0.08
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "arm": {
+          "angles": [
+            88,
+            12
+          ],
+          "scale": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "arm": {
+          "angles": [
+            62,
+            18
+          ],
+          "scale": [
+            0.3,
+            0.3
+          ]
+        }
+      }
+    ]
+  },
+  "Crossover de Baixo para Cima": {
+    "duration": 2.0,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "grip",
+        "type": "grip",
+        "at": "hand"
+      },
+      {
+        "id": "cable",
+        "type": "pulley",
+        "at": [
+          -0.04,
+          0.14
+        ],
+        "to": "grip",
+        "mount": [
+          0.0,
+          -0.1
+        ]
+      }
+    ],
+    "base": {
+      "hip": [
+        0.0,
+        0.965
+      ],
+      "torso": 176,
+      "head": 3,
+      "leg": {
+        "target": [
+          0.08,
+          0.08
+        ]
+      },
+      "leg_far": {
+        "target": [
+          -0.18,
+          0.08
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "arm": {
+          "angles": [
+            16,
+            14
+          ],
+          "scale": [
+            0.7,
+            0.8
+          ]
+        }
+      },
+      {
+        "arm": {
+          "angles": [
+            112,
+            22
+          ],
+          "scale": [
+            1,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Barra Fixa Supinada (Chin-up)": {
+    "duration": 2.4,
+    "props": [
+      {
+        "id": "bar",
+        "type": "pullup_bar",
+        "at": [
+          0.0,
+          2.25
+        ]
+      }
+    ],
+    "base": {
+      "head": 0,
+      "leg": {
+        "angles": [
+          18,
+          40
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "t": 0.0,
+        "shoulder": [
+          -0.085,
+          1.646
+        ],
+        "torso": 185.0,
+        "head": 0.0,
+        "arm": {
+          "angles": [
+            166.99,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "t": 0.25,
+        "shoulder": [
+          -0.089,
+          1.774
+        ],
+        "torso": 187.5,
+        "head": 2.0,
+        "arm": {
+          "angles": [
+            155.8,
+            10.74
+          ],
+          "scale": [
+            0.696,
+            0.894
+          ]
+        }
+      },
+      {
+        "t": 0.5,
+        "shoulder": [
+          -0.092,
+          1.903
+        ],
+        "torso": 190.0,
+        "head": 4.0,
+        "arm": {
+          "angles": [
+            140.26,
+            19.01
+          ],
+          "scale": [
+            0.269,
+            0.909
+          ]
+        }
+      },
+      {
+        "t": 0.75,
+        "shoulder": [
+          -0.096,
+          2.031
+        ],
+        "torso": 192.5,
+        "head": 6.0,
+        "arm": {
+          "angles": [
+            -12.5,
+            161.55
+          ],
+          "scale": [
+            0.233,
+            0.981
+          ]
+        }
+      },
+      {
+        "t": 1.0,
+        "shoulder": [
+          -0.1,
+          2.16
+        ],
+        "torso": 195.0,
+        "head": 8.0,
+        "arm": {
+          "angles": [
+            -28.24,
+            164.94
+          ],
+          "scale": [
+            0.582,
+            0.953
+          ]
+        }
+      }
+    ]
+  },
+  "Pulldown na Polia Alta (Braço Reto)": {
+    "duration": 2.0,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "col",
+        "type": "rod",
+        "points": [
+          [
+            0.8,
+            0.0
+          ],
+          [
+            0.8,
+            2.3
+          ]
+        ],
+        "thickness": 0.05
+      },
+      {
+        "id": "bar",
+        "type": "grip",
+        "at": "hand",
+        "r": 0.032
+      },
+      {
+        "id": "cable",
+        "type": "pulley",
+        "at": [
+          0.72,
+          2.2
+        ],
+        "to": "bar",
+        "mount": [
+          0.08,
+          0.0
+        ]
+      }
+    ],
+    "base": {
+      "hip": [
+        -0.14,
+        0.93
+      ],
+      "torso": 160,
+      "head": 12,
+      "leg": {
+        "target": [
+          0.04,
+          0.08
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "arm": {
+          "angles": [
+            148,
+            6
+          ]
+        }
+      },
+      {
+        "arm": {
+          "angles": [
+            12,
+            6
+          ]
+        }
+      }
+    ]
+  },
+  "Remada Baixa Unilateral na Polia": {
+    "duration": 2.2,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "seat",
+        "type": "pad",
+        "points": [
+          [
+            -0.3,
+            0.33
+          ],
+          [
+            0.2,
+            0.33
+          ]
+        ],
+        "legs": [
+          -0.05
+        ]
+      },
+      {
+        "id": "plate",
+        "type": "platform",
+        "at": [
+          0.8,
+          0.28
+        ],
+        "angle": 165,
+        "len": 0.4
+      },
+      {
+        "id": "handle",
+        "type": "grip",
+        "at": [
+          0.65,
+          0.62
+        ]
+      },
+      {
+        "id": "cable",
+        "type": "pulley",
+        "at": [
+          1.05,
+          0.42
+        ],
+        "to": "handle",
+        "mount": [
+          0.0,
+          -0.42
+        ]
+      }
+    ],
+    "base": {
+      "hip": [
+        0.0,
+        0.42
+      ],
+      "leg": {
+        "target": [
+          0.74,
+          0.26
+        ],
+        "foot": 152
+      },
+      "arm": {
+        "target": "handle"
+      },
+      "arm_far": {
+        "target": "knee",
+        "offset": [
+          -0.02,
+          0.06
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "torso": 158,
+        "head": 10,
+        "props": {
+          "handle": [
+            0.66,
+            0.62
+          ]
+        }
+      },
+      {
+        "torso": 186,
+        "head": 0,
+        "props": {
+          "handle": [
+            0.13,
+            0.66
+          ]
+        }
+      }
+    ]
+  },
+  "Remada Pendlay": {
+    "duration": 1.8,
+    "hold": 0.12,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "bar",
+        "type": "barbell",
+        "at": "hand",
+        "r": 0.2
+      }
+    ],
+    "base": {
+      "hip": [
+        -0.27,
+        0.78
+      ],
+      "torso": 95,
+      "head": 20,
+      "leg": {
+        "target": [
+          0.05,
+          0.08
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "arm": {
+          "angles": [
+            85,
+            0
+          ]
+        }
+      },
+      {
+        "arm": {
+          "angles": [
+            -36.29,
+            134.012
+          ]
+        }
+      }
+    ]
+  },
+  "Desenvolvimento Arnold": {
+    "duration": 2.0,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "seat",
+        "type": "pad",
+        "points": [
+          [
+            -0.2,
+            0.47
+          ],
+          [
+            0.22,
+            0.47
+          ]
+        ],
+        "legs": [
+          0.0
+        ]
+      },
+      {
+        "id": "back",
+        "type": "pad",
+        "points": [
+          [
+            -0.14,
+            0.52
+          ],
+          [
+            -0.14,
+            1.2
+          ]
+        ],
+        "legs": [
+          -0.14
+        ]
+      },
+      {
+        "id": "db",
+        "type": "dumbbell",
+        "at": "hand",
+        "pair": true
+      }
+    ],
+    "base": {
+      "hip": [
+        0.0,
+        0.565
+      ],
+      "torso": 180,
+      "leg": {
+        "target": [
+          0.48,
+          0.08
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "arm": {
+          "angles": [
+            72,
+            100
+          ],
+          "scale": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "t": 0.5,
+        "arm": {
+          "angles": [
+            120,
+            70
+          ],
+          "scale": [
+            0.45,
+            1
+          ]
+        }
+      },
+      {
+        "arm": {
+          "angles": [
+            172,
+            6
+          ],
+          "scale": [
+            1,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Elevação Lateral na Polia Baixa": {
+    "duration": 2.0,
+    "view": "front",
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "col",
+        "type": "rod",
+        "points": [
+          [
+            -0.62,
+            0.0
+          ],
+          [
+            -0.62,
+            1.9
+          ]
+        ],
+        "thickness": 0.05
+      },
+      {
+        "id": "grip",
+        "type": "grip",
+        "at": "hand"
+      },
+      {
+        "id": "cable",
+        "type": "pulley",
+        "at": [
+          -0.55,
+          0.12
+        ],
+        "to": "grip",
+        "mount": [
+          -0.07,
+          0.0
+        ]
+      }
+    ],
+    "base": {
+      "hip": [
+        0.0,
+        0.975
+      ],
+      "torso": 180,
+      "head": 0,
+      "leg": {
+        "target": [
+          0.12,
+          0.08
+        ]
+      },
+      "arm_far": {
+        "angles": [
+          20,
+          60
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "arm": {
+          "angles": [
+            -8,
+            6
+          ]
+        }
+      },
+      {
+        "arm": {
+          "angles": [
+            86,
+            8
+          ]
+        }
+      }
+    ]
+  },
+  "Encolhimento com Halteres": {
+    "duration": 1.8,
+    "view": "front",
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "db",
+        "type": "dumbbell",
+        "at": "hand",
+        "pair": true,
+        "r": 0.065
+      }
+    ],
+    "base": {
+      "hip": [
+        0.0,
+        0.975
+      ],
+      "torso": 180,
+      "head": 0,
+      "leg": {
+        "target": [
+          0.12,
+          0.08
+        ]
+      },
+      "arm": {
+        "angles": [
+          6,
+          4
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "torso_scale": 1.0
+      },
+      {
+        "torso_scale": 1.12,
+        "head": 3
+      }
+    ]
+  },
+  "Rosca Martelo com Corda na Polia": {
+    "duration": 2.0,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "col",
+        "type": "rod",
+        "points": [
+          [
+            0.66,
+            0.0
+          ],
+          [
+            0.66,
+            1.9
+          ]
+        ],
+        "thickness": 0.05
+      },
+      {
+        "id": "cable",
+        "type": "pulley",
+        "at": [
+          0.6,
+          0.12
+        ],
+        "to": "hand",
+        "mount": [
+          0.06,
+          0.0
+        ]
+      },
+      {
+        "id": "handle",
+        "type": "grip",
+        "at": "hand",
+        "r": 0.045
+      }
+    ],
+    "base": {
+      "hip": [
+        0.0,
+        0.975
+      ],
+      "leg": {
+        "target": [
+          0.0,
+          0.08
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "torso": 180,
+        "arm": {
+          "angles": [
+            8,
+            14
+          ]
+        }
+      },
+      {
+        "torso": 183,
+        "arm": {
+          "angles": [
+            18,
+            135
+          ]
+        }
+      }
+    ]
+  },
+  "Rosca Spider com Halteres": {
+    "duration": 2.0,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "bench",
+        "type": "pad",
+        "points": [
+          [
+            -0.337,
+            0.63
+          ],
+          [
+            0.094,
+            1.143
+          ]
+        ],
+        "legs": [
+          -0.12,
+          0.25
+        ],
+        "thickness": 0.07
+      },
+      {
+        "id": "db",
+        "type": "dumbbell",
+        "at": "hand",
+        "pair": true
+      }
+    ],
+    "base": {
+      "hip": [
+        -0.3,
+        0.86
+      ],
+      "torso": 140,
+      "head": 15,
+      "leg": {
+        "target": [
+          -0.62,
+          0.08
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "arm": {
+          "angles": [
+            40,
+            6
+          ]
+        }
+      },
+      {
+        "arm": {
+          "angles": [
+            44,
+            132
+          ]
+        }
+      }
+    ]
+  },
+  "Rosca Inversa com Barra W": {
+    "duration": 2.0,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "bar",
+        "type": "barbell",
+        "r": 0.17,
+        "at": "hand"
+      }
+    ],
+    "base": {
+      "hip": [
+        0.0,
+        0.975
+      ],
+      "leg": {
+        "target": [
+          0.0,
+          0.08
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "torso": 180,
+        "arm": {
+          "angles": [
+            6,
+            12
+          ]
+        }
+      },
+      {
+        "torso": 183,
+        "arm": {
+          "angles": [
+            18,
+            138
+          ]
+        }
+      }
+    ]
+  },
+  "Tríceps Francês Unilateral na Polia": {
+    "duration": 2.0,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "col",
+        "type": "rod",
+        "points": [
+          [
+            -0.62,
+            0.0
+          ],
+          [
+            -0.62,
+            1.9
+          ]
+        ],
+        "thickness": 0.05
+      },
+      {
+        "id": "grip",
+        "type": "grip",
+        "at": "hand"
+      },
+      {
+        "id": "cable",
+        "type": "pulley",
+        "at": [
+          -0.55,
+          0.14
+        ],
+        "to": "grip",
+        "mount": [
+          -0.07,
+          0.0
+        ]
+      }
+    ],
+    "base": {
+      "hip": [
+        0.0,
+        0.965
+      ],
+      "torso": 172,
+      "head": 5,
+      "leg": {
+        "target": [
+          0.22,
+          0.08
+        ]
+      },
+      "leg_far": {
+        "target": [
+          -0.22,
+          0.08
+        ]
+      },
+      "arm_far": {
+        "angles": [
+          6,
+          10
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "arm": {
+          "angles": [
+            172,
+            148
+          ]
+        }
+      },
+      {
+        "arm": {
+          "angles": [
+            176,
+            6
+          ]
+        }
+      }
+    ]
+  },
+  "Tríceps Coice na Polia": {
+    "duration": 2.0,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "col",
+        "type": "rod",
+        "points": [
+          [
+            0.72,
+            0.0
+          ],
+          [
+            0.72,
+            1.9
+          ]
+        ],
+        "thickness": 0.05
+      },
+      {
+        "id": "grip",
+        "type": "grip",
+        "at": "hand"
+      },
+      {
+        "id": "cable",
+        "type": "pulley",
+        "at": [
+          0.65,
+          0.14
+        ],
+        "to": "grip",
+        "mount": [
+          0.07,
+          0.0
+        ]
+      }
+    ],
+    "base": {
+      "hip": [
+        -0.12,
+        0.9
+      ],
+      "torso": 118,
+      "head": 12,
+      "leg": {
+        "target": [
+          0.12,
+          0.08
+        ]
+      },
+      "leg_far": {
+        "target": [
+          -0.3,
+          0.08
+        ]
+      },
+      "arm_far": {
+        "angles": [
+          62,
+          12
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "arm": {
+          "angles": [
+            -8,
+            92
+          ]
+        }
+      },
+      {
+        "arm": {
+          "angles": [
+            -10,
+            2
+          ]
+        }
+      }
+    ]
+  },
+  "Tríceps Testa com Corda na Polia": {
+    "duration": 2.0,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "col",
+        "type": "rod",
+        "points": [
+          [
+            -0.7,
+            0.0
+          ],
+          [
+            -0.7,
+            2.3
+          ]
+        ],
+        "thickness": 0.05
+      },
+      {
+        "id": "grip",
+        "type": "grip",
+        "at": "hand",
+        "r": 0.04
+      },
+      {
+        "id": "cable",
+        "type": "pulley",
+        "at": [
+          -0.62,
+          2.18
+        ],
+        "to": "grip",
+        "mount": [
+          -0.08,
+          0.0
+        ]
+      }
+    ],
+    "base": {
+      "hip": [
+        0.0,
+        0.95
+      ],
+      "torso": 142,
+      "head": 10,
+      "leg": {
+        "target": [
+          0.32,
+          0.08
+        ]
+      },
+      "leg_far": {
+        "target": [
+          -0.2,
+          0.08
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "arm": {
+          "angles": [
+            168,
+            140
+          ]
+        }
+      },
+      {
+        "arm": {
+          "angles": [
+            170,
+            8
+          ]
+        }
+      }
+    ]
+  },
+  "Afundo Reverso com Barra": {
+    "duration": 2.4,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "bar",
+        "type": "barbell",
+        "at": "shoulder",
+        "offset": [
+          -0.09,
+          0.0
+        ]
+      }
+    ],
+    "base": {
+      "torso": 180,
+      "leg": {
+        "target": [
+          0.06,
+          0.08
+        ]
+      },
+      "arm": {
+        "target": "bar",
+        "offset": [
+          0.02,
+          0.0
+        ],
+        "flip": true
+      }
+    },
+    "keyframes": [
+      {
+        "hip": [
+          0.0,
+          0.965
+        ],
+        "leg_far": {
+          "target": [
+            0.0,
+            0.08
+          ]
+        }
+      },
+      {
+        "t": 0.4,
+        "hip": [
+          -0.04,
+          0.84
+        ],
+        "leg_far": {
+          "target": [
+            -0.24,
+            0.22
+          ],
+          "foot_rel": true
+        }
+      },
+      {
+        "hip": [
+          -0.08,
+          0.53
+        ],
+        "leg_far": {
+          "target": [
+            -0.5,
+            0.13
+          ],
+          "foot": 40
+        }
+      }
+    ]
+  },
+  "Levantamento Terra Sumô": {
+    "duration": 2.2,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "bar",
+        "type": "barbell",
+        "at": [
+          0.1,
+          0.2
+        ],
+        "r": 0.19
+      }
+    ],
+    "base": {
+      "leg": {
+        "target": [
+          0.0,
+          0.08
+        ]
+      },
+      "arm": {
+        "target": "bar"
+      }
+    },
+    "keyframes": [
+      {
+        "hip": [
+          -0.2,
+          0.43
+        ],
+        "shoulder": [
+          0.1,
+          0.8
+        ],
+        "head": 15,
+        "props": {
+          "bar": [
+            0.12,
+            0.19
+          ]
+        },
+        "leg": {
+          "target": [
+            0.0,
+            0.08
+          ],
+          "scale": [
+            0.78,
+            1
+          ]
+        }
+      },
+      {
+        "t": 0.45,
+        "hip": [
+          -0.1,
+          0.72
+        ],
+        "shoulder": [
+          0.08,
+          1.18
+        ],
+        "head": 8,
+        "props": {
+          "bar": [
+            0.09,
+            0.63
+          ]
+        },
+        "leg": {
+          "target": [
+            0.0,
+            0.08
+          ],
+          "scale": [
+            0.9,
+            1
+          ]
+        }
+      },
+      {
+        "hip": [
+          0.0,
+          0.975
+        ],
+        "shoulder": [
+          0.0,
+          1.475
+        ],
+        "head": 0,
+        "props": {
+          "bar": [
+            0.04,
+            0.875
+          ]
+        },
+        "leg": {
+          "target": [
+            0.0,
+            0.08
+          ],
+          "scale": [
+            1,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Stiff Unilateral com Halter": {
+    "duration": 2.4,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "db",
+        "type": "dumbbell",
+        "at": "hand"
+      }
+    ],
+    "base": {
+      "leg_far": {
+        "target": [
+          0.04,
+          0.08
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "hip": [
+          0.0,
+          0.97
+        ],
+        "torso": 180,
+        "head": 0,
+        "leg": {
+          "angles": [
+            2,
+            6
+          ]
+        },
+        "arm": {
+          "angles": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "hip": [
+          -0.08,
+          0.93
+        ],
+        "torso": 96,
+        "head": 25,
+        "leg": {
+          "angles": [
+            0,
+            4
+          ],
+          "foot": 330
+        },
+        "arm": {
+          "angles": [
+            82,
+            4
+          ]
+        }
+      }
+    ]
+  },
+  "Abdução de Quadril na Polia Baixa": {
+    "duration": 2.0,
+    "view": "front",
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "col",
+        "type": "rod",
+        "points": [
+          [
+            -0.62,
+            0.0
+          ],
+          [
+            -0.62,
+            1.9
+          ]
+        ],
+        "thickness": 0.05
+      },
+      {
+        "id": "cable",
+        "type": "pulley",
+        "at": [
+          -0.55,
+          0.1
+        ],
+        "to": "ankle",
+        "mount": [
+          -0.07,
+          0.0
+        ]
+      }
+    ],
+    "base": {
+      "hip": [
+        0.0,
+        0.975
+      ],
+      "torso": 180,
+      "head": 0,
+      "leg_far": {
+        "target": [
+          -0.1,
+          0.08
+        ]
+      },
+      "arm_far": {
+        "target": [
+          -0.6,
+          1.15
+        ]
+      },
+      "arm": {
+        "angles": [
+          14,
+          50
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "leg": {
+          "angles": [
+            2,
+            0
+          ],
+          "foot": 90
+        }
+      },
+      {
+        "leg": {
+          "angles": [
+            36,
+            0
+          ],
+          "foot": 125
+        }
+      }
+    ]
+  },
+  "Panturrilha no Smith": {
+    "duration": 1.8,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "step",
+        "type": "pad",
+        "points": [
+          [
+            0.06,
+            0.1
+          ],
+          [
+            0.32,
+            0.1
+          ]
+        ],
+        "thickness": 0.08
+      },
+      {
+        "id": "rail",
+        "type": "rod",
+        "points": [
+          [
+            -0.08,
+            0.0
+          ],
+          [
+            -0.08,
+            2.15
+          ]
+        ],
+        "thickness": 0.03
+      },
+      {
+        "id": "bar",
+        "type": "barbell",
+        "at": "shoulder",
+        "offset": [
+          -0.09,
+          0.0
+        ]
+      }
+    ],
+    "base": {
+      "torso": 180,
+      "arm": {
+        "target": "bar",
+        "offset": [
+          0.02,
+          0.0
+        ],
+        "flip": true
+      }
+    },
+    "keyframes": [
+      {
+        "hip": [
+          -0.02,
+          1.03
+        ],
+        "leg": {
+          "target": [
+            -0.019,
+            0.135
+          ],
+          "foot": 95
+        }
+      },
+      {
+        "hip": [
+          0.052,
+          1.184
+        ],
+        "leg": {
+          "target": [
+            0.052,
+            0.289
+          ],
+          "foot": 35
+        }
+      }
+    ]
+  },
+  "Abdominal Pallof Press na Polia": {
+    "duration": 2.0,
+    "view": "front",
+    "zoom": 1.6,
+    "props": [
+      {
+        "id": "col",
+        "type": "ball",
+        "at": [
+          -0.85,
+          1.0
+        ],
+        "r": 0.06,
+        "layer": "back"
+      },
+      {
+        "id": "grip",
+        "type": "grip",
+        "at": [
+          0.0,
+          0.88
+        ],
+        "r": 0.035
+      },
+      {
+        "id": "cable",
+        "type": "pulley",
+        "at": [
+          -0.8,
+          0.88
+        ],
+        "to": "grip",
+        "mount": [
+          -0.05,
+          0.12
+        ]
+      }
+    ],
+    "base": {
+      "hip": [
+        0.0,
+        0.98
+      ],
+      "torso": 180,
+      "torso_scale": 0.1,
+      "head": 0,
+      "leg": {
+        "angles": [
+          8,
+          0
+        ],
+        "scale": [
+          0.05,
+          0.05
+        ],
+        "foot": 0
+      },
+      "arm": {
+        "target": "grip"
+      },
+      "arm_far": {
+        "target": "grip"
+      }
+    },
+    "keyframes": [
+      {
+        "props": {
+          "grip": [
+            0.0,
+            0.88
+          ]
+        }
+      },
+      {
+        "props": {
+          "grip": [
+            0.0,
+            0.5
+          ]
+        }
+      }
+    ]
+  },
+  "Abdominal Infra nas Paralelas": {
+    "duration": 2.2,
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "rest",
+        "type": "pad",
+        "points": [
+          [
+            -0.08,
+            1.2
+          ],
+          [
+            0.36,
+            1.2
+          ]
+        ],
+        "legs": [
+          0.3
+        ],
+        "thickness": 0.05,
+        "floor": 0.0
+      },
+      {
+        "id": "back",
+        "type": "rod",
+        "points": [
+          [
+            -0.15,
+            0.55
+          ],
+          [
+            -0.15,
+            1.5
+          ]
+        ],
+        "thickness": 0.08
+      }
+    ],
+    "base": {
+      "shoulder": [
+        -0.02,
+        1.53
+      ],
+      "arm": {
+        "angles": [
+          6,
+          88
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "torso": 182,
+        "leg": {
+          "angles": [
+            4,
+            8
+          ]
+        }
+      },
+      {
+        "torso": 188,
+        "head": 5,
+        "leg": {
+          "angles": [
+            108,
+            100
+          ]
+        }
+      }
+    ]
+  },
+  "Abdominal Oblíquo com Halter": {
+    "duration": 2.2,
+    "view": "front",
+    "props": [
+      {
+        "id": "floor",
+        "type": "floor"
+      },
+      {
+        "id": "db",
+        "type": "dumbbell",
+        "at": "hand",
+        "r": 0.065
+      }
+    ],
+    "base": {
+      "hip": [
+        0.0,
+        0.975
+      ],
+      "head": 0,
+      "leg": {
+        "target": [
+          0.13,
+          0.08
+        ]
+      },
+      "leg_far": {
+        "target": [
+          -0.13,
+          0.08
+        ]
+      },
+      "arm": {
+        "angles": [
+          3,
+          3
+        ]
+      },
+      "arm_far": {
+        "target": "head",
+        "offset": [
+          -0.1,
+          0.0
+        ]
+      }
+    },
+    "keyframes": [
+      {
+        "torso": 162
+      },
+      {
+        "torso": 192
+      }
+    ]
   }
 }

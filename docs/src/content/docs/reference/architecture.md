@@ -24,7 +24,7 @@ Gym Bud is about 5,200 lines of Dart (excluding generated code) in a single Flut
 flowchart LR
   subgraph Device
     GPS[(GPS)] --> LOC[LocationController<br/>locating · gps · manual · unknown]
-    DB[(SQLite<br/>Drift schema v4)] --> REPO[Repositories<br/>Catalog · Gym · Workout · Metrics]
+    DB[(SQLite<br/>Drift schema v5)] --> REPO[Repositories<br/>Catalog · Gym · Workout · Metrics]
     REPO -->|watch streams| PROV[Riverpod providers]
     LOC --> SUG[suggestionProvider]
     PROV -->|catalog · gyms · last 30 days| SUG
@@ -91,13 +91,14 @@ Kill the app mid-rest and reopen it, and the countdown resumes at the right seco
 
 ## Migrations
 
-`schemaVersion` is **4**. Drift's `MigrationStrategy` upgrades in place:
+`schemaVersion` is **5**. Drift's `MigrationStrategy` upgrades in place:
 
 | From | Change |
 | --- | --- |
 | v1 → v2 | Tracking modes: `trackingMode` on exercises; `mode`, `targetReps`, `targetSeconds`, `targetWeightKg` on workout exercises. `Workouts` is rebuilt (fixed rest columns replaced by `restCustomSec` and `timerEndsAt`), and `WorkoutSets` gains `durationSec`, with `reps` becoming optional |
 | v2 → v3 | `effort` column on `Workouts` |
 | v3 → v4 | No schema change. The seed catalog is applied additively in one transaction: new exercises and equipment are added by name, existing exercises only get the bundled animation when their `mediaPath` is empty. Muscle groups and mode of existing exercises are left alone |
+| v4 → v5 | No schema change. Same additive seed step, bringing the catalog from 96 to 168 exercises and from 28 to 48 equipment items. A database coming from v3 or older runs the step once |
 
 `PRAGMA foreign_keys = ON` runs on every open, so deleting a workout or exercise cascades to its links and sets.
 

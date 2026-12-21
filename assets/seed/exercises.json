@@ -27,7 +27,27 @@
   "Kettlebell até 16kg",
   "Elásticos",
   "Desenvolvimento Máquina",
-  "Supino Máquina"
+  "Supino Máquina",
+  "Hack Squat",
+  "Máquina de Glúteo",
+  "Cadeira Adutora",
+  "Voador Articulado",
+  "Remada Articulada",
+  "Pulldown Articulado",
+  "Elevação Pélvica Máquina",
+  "Panturrilha Sentado Máquina",
+  "Banco Scott",
+  "Banco Romano",
+  "Mini Band",
+  "Fita de Suspensão (TRX)",
+  "Bola Medicinal até 6kg",
+  "Step",
+  "Roda Abdominal",
+  "Corda de Pular",
+  "Esteira",
+  "Bicicleta Ergométrica",
+  "Remo Ergométrico",
+  "Elíptico"
  ],
  "exercises": [
   {
@@ -1110,6 +1130,869 @@
    "equipment": [],
    "mode": "reps",
    "media": "asset:assets/exercises/abdominal-canivete.webp"
+  },
+  {
+   "name": "Crucifixo no Voador Articulado",
+   "primary": "peito",
+   "secondary": [
+    "ombros"
+   ],
+   "equipment": [
+    "Voador Articulado"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/crucifixo-no-voador-articulado.webp"
+  },
+  {
+   "name": "Crucifixo Inverso no Voador Articulado",
+   "primary": "ombros",
+   "secondary": [
+    "costas"
+   ],
+   "equipment": [
+    "Voador Articulado"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/crucifixo-inverso-no-voador-articulado.webp"
+  },
+  {
+   "name": "Remada Articulada",
+   "primary": "costas",
+   "secondary": [
+    "biceps"
+   ],
+   "equipment": [
+    "Remada Articulada",
+    "Anilhas até 100kg"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/remada-articulada.webp"
+  },
+  {
+   "name": "Pulldown Articulado",
+   "primary": "costas",
+   "secondary": [
+    "biceps"
+   ],
+   "equipment": [
+    "Pulldown Articulado",
+    "Anilhas até 100kg"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/pulldown-articulado.webp"
+  },
+  {
+   "name": "Hack Squat",
+   "primary": "quadriceps",
+   "secondary": [
+    "gluteos"
+   ],
+   "equipment": [
+    "Hack Squat",
+    "Anilhas até 200kg"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/hack-squat.webp"
+  },
+  {
+   "name": "Agachamento Hack Reverso",
+   "primary": "gluteos",
+   "secondary": [
+    "posteriores",
+    "quadriceps"
+   ],
+   "equipment": [
+    "Hack Squat",
+    "Anilhas até 200kg"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/agachamento-hack-reverso.webp"
+  },
+  {
+   "name": "Coice na Máquina de Glúteo",
+   "primary": "gluteos",
+   "secondary": [
+    "posteriores"
+   ],
+   "equipment": [
+    "Máquina de Glúteo"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/coice-na-maquina-de-gluteo.webp"
+  },
+  {
+   "name": "Cadeira Adutora",
+   "primary": "quadriceps",
+   "secondary": [
+    "gluteos"
+   ],
+   "equipment": [
+    "Cadeira Adutora"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/cadeira-adutora.webp"
+  },
+  {
+   "name": "Elevação Pélvica na Máquina",
+   "primary": "gluteos",
+   "secondary": [
+    "posteriores"
+   ],
+   "equipment": [
+    "Elevação Pélvica Máquina",
+    "Anilhas até 100kg"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/elevacao-pelvica-na-maquina.webp"
+  },
+  {
+   "name": "Panturrilha Sentado na Máquina",
+   "primary": "panturrilhas",
+   "secondary": [],
+   "equipment": [
+    "Panturrilha Sentado Máquina",
+    "Anilhas até 100kg"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/panturrilha-sentado-na-maquina.webp"
+  },
+  {
+   "name": "Rosca Scott com Barra W",
+   "primary": "biceps",
+   "secondary": [],
+   "equipment": [
+    "Banco Scott",
+    "Barra W",
+    "Anilhas até 100kg"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/rosca-scott-com-barra-w.webp"
+  },
+  {
+   "name": "Rosca Scott Unilateral com Halter",
+   "primary": "biceps",
+   "secondary": [],
+   "equipment": [
+    "Banco Scott",
+    "Halteres até 10kg"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/rosca-scott-unilateral-com-halter.webp"
+  },
+  {
+   "name": "Hiperextensão Lombar no Banco Romano",
+   "primary": "posteriores",
+   "secondary": [
+    "gluteos",
+    "costas"
+   ],
+   "equipment": [
+    "Banco Romano"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/hiperextensao-lombar-no-banco-romano.webp"
+  },
+  {
+   "name": "Supino Inclinado no Smith",
+   "primary": "peito",
+   "secondary": [
+    "ombros",
+    "triceps"
+   ],
+   "equipment": [
+    "Smith",
+    "Banco Inclinado",
+    "Anilhas até 100kg"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/supino-inclinado-no-smith.webp"
+  },
+  {
+   "name": "Caminhada Lateral com Mini Band",
+   "primary": "gluteos",
+   "secondary": [
+    "quadriceps"
+   ],
+   "equipment": [
+    "Mini Band"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/caminhada-lateral-com-mini-band.webp"
+  },
+  {
+   "name": "Elevação Pélvica com Mini Band",
+   "primary": "gluteos",
+   "secondary": [
+    "posteriores"
+   ],
+   "equipment": [
+    "Mini Band"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/elevacao-pelvica-com-mini-band.webp"
+  },
+  {
+   "name": "Agachamento com Mini Band",
+   "primary": "quadriceps",
+   "secondary": [
+    "gluteos"
+   ],
+   "equipment": [
+    "Mini Band"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/agachamento-com-mini-band.webp"
+  },
+  {
+   "name": "Remada Invertida no TRX",
+   "primary": "costas",
+   "secondary": [
+    "biceps",
+    "abdomen"
+   ],
+   "equipment": [
+    "Fita de Suspensão (TRX)"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/remada-invertida-no-trx.webp"
+  },
+  {
+   "name": "Flexão no TRX",
+   "primary": "peito",
+   "secondary": [
+    "triceps",
+    "ombros",
+    "abdomen"
+   ],
+   "equipment": [
+    "Fita de Suspensão (TRX)"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/flexao-no-trx.webp"
+  },
+  {
+   "name": "Agachamento no TRX",
+   "primary": "quadriceps",
+   "secondary": [
+    "gluteos"
+   ],
+   "equipment": [
+    "Fita de Suspensão (TRX)"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/agachamento-no-trx.webp"
+  },
+  {
+   "name": "Abertura em Y no TRX",
+   "primary": "ombros",
+   "secondary": [
+    "costas"
+   ],
+   "equipment": [
+    "Fita de Suspensão (TRX)"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/abertura-em-y-no-trx.webp"
+  },
+  {
+   "name": "Rosca no TRX",
+   "primary": "biceps",
+   "secondary": [
+    "abdomen"
+   ],
+   "equipment": [
+    "Fita de Suspensão (TRX)"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/rosca-no-trx.webp"
+  },
+  {
+   "name": "Tríceps no TRX",
+   "primary": "triceps",
+   "secondary": [
+    "abdomen"
+   ],
+   "equipment": [
+    "Fita de Suspensão (TRX)"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/triceps-no-trx.webp"
+  },
+  {
+   "name": "Flexão de Joelhos no TRX",
+   "primary": "posteriores",
+   "secondary": [
+    "gluteos",
+    "abdomen"
+   ],
+   "equipment": [
+    "Fita de Suspensão (TRX)"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/flexao-de-joelhos-no-trx.webp"
+  },
+  {
+   "name": "Abdominal Pike no TRX",
+   "primary": "abdomen",
+   "secondary": [
+    "ombros"
+   ],
+   "equipment": [
+    "Fita de Suspensão (TRX)"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/abdominal-pike-no-trx.webp"
+  },
+  {
+   "name": "Arremesso de Bola Medicinal no Chão (Slam)",
+   "primary": "abdomen",
+   "secondary": [
+    "ombros",
+    "costas",
+    "gluteos"
+   ],
+   "equipment": [
+    "Bola Medicinal até 6kg"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/arremesso-de-bola-medicinal-no-chao-slam.webp"
+  },
+  {
+   "name": "Giro Russo com Bola Medicinal",
+   "primary": "abdomen",
+   "secondary": [],
+   "equipment": [
+    "Bola Medicinal até 6kg"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/giro-russo-com-bola-medicinal.webp"
+  },
+  {
+   "name": "Wall Ball com Bola Medicinal",
+   "primary": "quadriceps",
+   "secondary": [
+    "ombros",
+    "gluteos"
+   ],
+   "equipment": [
+    "Bola Medicinal até 6kg"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/wall-ball-com-bola-medicinal.webp"
+  },
+  {
+   "name": "Salto no Step",
+   "primary": "quadriceps",
+   "secondary": [
+    "gluteos",
+    "panturrilhas"
+   ],
+   "equipment": [
+    "Step"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/salto-no-step.webp"
+  },
+  {
+   "name": "Roda Abdominal",
+   "primary": "abdomen",
+   "secondary": [
+    "ombros",
+    "costas"
+   ],
+   "equipment": [
+    "Roda Abdominal"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/roda-abdominal.webp"
+  },
+  {
+   "name": "Turkish Get-Up com Kettlebell",
+   "primary": "ombros",
+   "secondary": [
+    "abdomen",
+    "gluteos",
+    "quadriceps"
+   ],
+   "equipment": [
+    "Kettlebell até 16kg"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/turkish-get-up-com-kettlebell.webp"
+  },
+  {
+   "name": "Prancha com Toque no Ombro",
+   "primary": "abdomen",
+   "secondary": [
+    "ombros",
+    "triceps"
+   ],
+   "equipment": [],
+   "mode": "reps",
+   "media": "asset:assets/exercises/prancha-com-toque-no-ombro.webp"
+  },
+  {
+   "name": "Caminhada Inclinada na Esteira",
+   "primary": "quadriceps",
+   "secondary": [
+    "gluteos",
+    "panturrilhas"
+   ],
+   "equipment": [
+    "Esteira"
+   ],
+   "mode": "time",
+   "media": "asset:assets/exercises/caminhada-inclinada-na-esteira.webp"
+  },
+  {
+   "name": "Corrida na Esteira",
+   "primary": "quadriceps",
+   "secondary": [
+    "posteriores",
+    "gluteos",
+    "panturrilhas"
+   ],
+   "equipment": [
+    "Esteira"
+   ],
+   "mode": "time",
+   "media": "asset:assets/exercises/corrida-na-esteira.webp"
+  },
+  {
+   "name": "Bicicleta Ergométrica",
+   "primary": "quadriceps",
+   "secondary": [
+    "posteriores",
+    "gluteos",
+    "panturrilhas"
+   ],
+   "equipment": [
+    "Bicicleta Ergométrica"
+   ],
+   "mode": "time",
+   "media": "asset:assets/exercises/bicicleta-ergometrica.webp"
+  },
+  {
+   "name": "Remo Ergométrico",
+   "primary": "costas",
+   "secondary": [
+    "quadriceps",
+    "posteriores",
+    "biceps",
+    "abdomen"
+   ],
+   "equipment": [
+    "Remo Ergométrico"
+   ],
+   "mode": "time",
+   "media": "asset:assets/exercises/remo-ergometrico.webp"
+  },
+  {
+   "name": "Elíptico",
+   "primary": "quadriceps",
+   "secondary": [
+    "gluteos",
+    "posteriores",
+    "ombros"
+   ],
+   "equipment": [
+    "Elíptico"
+   ],
+   "mode": "time",
+   "media": "asset:assets/exercises/eliptico.webp"
+  },
+  {
+   "name": "Pular Corda",
+   "primary": "panturrilhas",
+   "secondary": [
+    "quadriceps",
+    "ombros"
+   ],
+   "equipment": [
+    "Corda de Pular"
+   ],
+   "mode": "time",
+   "media": "asset:assets/exercises/pular-corda.webp"
+  },
+  {
+   "name": "Burpee",
+   "primary": "quadriceps",
+   "secondary": [
+    "peito",
+    "ombros",
+    "triceps",
+    "abdomen"
+   ],
+   "equipment": [],
+   "mode": "time",
+   "media": "asset:assets/exercises/burpee.webp"
+  },
+  {
+   "name": "Subida Alternada no Step",
+   "primary": "quadriceps",
+   "secondary": [
+    "gluteos",
+    "panturrilhas"
+   ],
+   "equipment": [
+    "Step"
+   ],
+   "mode": "time",
+   "media": "asset:assets/exercises/subida-alternada-no-step.webp"
+  },
+  {
+   "name": "Alongamento de Posteriores",
+   "primary": "posteriores",
+   "secondary": [
+    "gluteos"
+   ],
+   "equipment": [],
+   "mode": "time",
+   "media": "asset:assets/exercises/alongamento-de-posteriores.webp"
+  },
+  {
+   "name": "Alongamento de Quadríceps",
+   "primary": "quadriceps",
+   "secondary": [],
+   "equipment": [],
+   "mode": "time",
+   "media": "asset:assets/exercises/alongamento-de-quadriceps.webp"
+  },
+  {
+   "name": "Alongamento de Peitoral na Parede",
+   "primary": "peito",
+   "secondary": [
+    "ombros"
+   ],
+   "equipment": [],
+   "mode": "time",
+   "media": "asset:assets/exercises/alongamento-de-peitoral-na-parede.webp"
+  },
+  {
+   "name": "Alongamento de Ombro Cruzado",
+   "primary": "ombros",
+   "secondary": [],
+   "equipment": [],
+   "mode": "time",
+   "media": "asset:assets/exercises/alongamento-de-ombro-cruzado.webp"
+  },
+  {
+   "name": "Alongamento de Flexores do Quadril",
+   "primary": "quadriceps",
+   "secondary": [
+    "gluteos"
+   ],
+   "equipment": [],
+   "mode": "time",
+   "media": "asset:assets/exercises/alongamento-de-flexores-do-quadril.webp"
+  },
+  {
+   "name": "Alongamento de Glúteos (Figura 4)",
+   "primary": "gluteos",
+   "secondary": [
+    "posteriores"
+   ],
+   "equipment": [],
+   "mode": "time",
+   "media": "asset:assets/exercises/alongamento-de-gluteos-figura-4.webp"
+  },
+  {
+   "name": "Mobilidade de Quadril 90/90",
+   "primary": "gluteos",
+   "secondary": [
+    "posteriores"
+   ],
+   "equipment": [],
+   "mode": "time",
+   "media": "asset:assets/exercises/mobilidade-de-quadril-90-90.webp"
+  },
+  {
+   "name": "Mobilidade de Tornozelo na Parede",
+   "primary": "panturrilhas",
+   "secondary": [
+    "quadriceps"
+   ],
+   "equipment": [],
+   "mode": "time",
+   "media": "asset:assets/exercises/mobilidade-de-tornozelo-na-parede.webp"
+  },
+  {
+   "name": "Mobilidade Torácica em Quatro Apoios",
+   "primary": "costas",
+   "secondary": [
+    "ombros"
+   ],
+   "equipment": [],
+   "mode": "time",
+   "media": "asset:assets/exercises/mobilidade-toracica-em-quatro-apoios.webp"
+  },
+  {
+   "name": "Crucifixo Inclinado com Halteres",
+   "primary": "peito",
+   "secondary": [
+    "ombros"
+   ],
+   "equipment": [
+    "Halteres até 30kg",
+    "Banco Inclinado"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/crucifixo-inclinado-com-halteres.webp"
+  },
+  {
+   "name": "Crossover de Baixo para Cima",
+   "primary": "peito",
+   "secondary": [
+    "ombros"
+   ],
+   "equipment": [
+    "Crossover"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/crossover-de-baixo-para-cima.webp"
+  },
+  {
+   "name": "Barra Fixa Supinada (Chin-up)",
+   "primary": "costas",
+   "secondary": [
+    "biceps"
+   ],
+   "equipment": [
+    "Barra Fixa"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/barra-fixa-supinada-chin-up.webp"
+  },
+  {
+   "name": "Pulldown na Polia Alta (Braço Reto)",
+   "primary": "costas",
+   "secondary": [
+    "triceps",
+    "abdomen"
+   ],
+   "equipment": [
+    "Polia Alta"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/pulldown-na-polia-alta-braco-reto.webp"
+  },
+  {
+   "name": "Remada Baixa Unilateral na Polia",
+   "primary": "costas",
+   "secondary": [
+    "biceps"
+   ],
+   "equipment": [
+    "Polia Baixa"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/remada-baixa-unilateral-na-polia.webp"
+  },
+  {
+   "name": "Remada Pendlay",
+   "primary": "costas",
+   "secondary": [
+    "biceps",
+    "posteriores"
+   ],
+   "equipment": [
+    "Barra Olímpica 20kg",
+    "Anilhas até 100kg"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/remada-pendlay.webp"
+  },
+  {
+   "name": "Desenvolvimento Arnold",
+   "primary": "ombros",
+   "secondary": [
+    "triceps"
+   ],
+   "equipment": [
+    "Halteres até 30kg",
+    "Banco Reto"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/desenvolvimento-arnold.webp"
+  },
+  {
+   "name": "Elevação Lateral na Polia Baixa",
+   "primary": "ombros",
+   "secondary": [],
+   "equipment": [
+    "Polia Baixa"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/elevacao-lateral-na-polia-baixa.webp"
+  },
+  {
+   "name": "Encolhimento com Halteres",
+   "primary": "ombros",
+   "secondary": [
+    "costas"
+   ],
+   "equipment": [
+    "Halteres até 30kg"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/encolhimento-com-halteres.webp"
+  },
+  {
+   "name": "Rosca Martelo com Corda na Polia",
+   "primary": "biceps",
+   "secondary": [],
+   "equipment": [
+    "Polia Baixa"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/rosca-martelo-com-corda-na-polia.webp"
+  },
+  {
+   "name": "Rosca Spider com Halteres",
+   "primary": "biceps",
+   "secondary": [],
+   "equipment": [
+    "Halteres até 10kg",
+    "Banco Inclinado"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/rosca-spider-com-halteres.webp"
+  },
+  {
+   "name": "Rosca Inversa com Barra W",
+   "primary": "biceps",
+   "secondary": [],
+   "equipment": [
+    "Barra W",
+    "Anilhas até 100kg"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/rosca-inversa-com-barra-w.webp"
+  },
+  {
+   "name": "Tríceps Francês Unilateral na Polia",
+   "primary": "triceps",
+   "secondary": [],
+   "equipment": [
+    "Polia Baixa"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/triceps-frances-unilateral-na-polia.webp"
+  },
+  {
+   "name": "Tríceps Coice na Polia",
+   "primary": "triceps",
+   "secondary": [],
+   "equipment": [
+    "Polia Baixa"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/triceps-coice-na-polia.webp"
+  },
+  {
+   "name": "Tríceps Testa com Corda na Polia",
+   "primary": "triceps",
+   "secondary": [],
+   "equipment": [
+    "Polia Alta"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/triceps-testa-com-corda-na-polia.webp"
+  },
+  {
+   "name": "Afundo Reverso com Barra",
+   "primary": "quadriceps",
+   "secondary": [
+    "gluteos",
+    "posteriores"
+   ],
+   "equipment": [
+    "Barra Olímpica 20kg",
+    "Anilhas até 100kg",
+    "Rack de Agachamento"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/afundo-reverso-com-barra.webp"
+  },
+  {
+   "name": "Levantamento Terra Sumô",
+   "primary": "posteriores",
+   "secondary": [
+    "gluteos",
+    "quadriceps",
+    "costas"
+   ],
+   "equipment": [
+    "Barra Olímpica 20kg",
+    "Anilhas até 100kg"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/levantamento-terra-sumo.webp"
+  },
+  {
+   "name": "Stiff Unilateral com Halter",
+   "primary": "posteriores",
+   "secondary": [
+    "gluteos"
+   ],
+   "equipment": [
+    "Halteres até 10kg"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/stiff-unilateral-com-halter.webp"
+  },
+  {
+   "name": "Abdução de Quadril na Polia Baixa",
+   "primary": "gluteos",
+   "secondary": [],
+   "equipment": [
+    "Polia Baixa"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/abducao-de-quadril-na-polia-baixa.webp"
+  },
+  {
+   "name": "Panturrilha no Smith",
+   "primary": "panturrilhas",
+   "secondary": [],
+   "equipment": [
+    "Smith",
+    "Anilhas até 100kg"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/panturrilha-no-smith.webp"
+  },
+  {
+   "name": "Abdominal Pallof Press na Polia",
+   "primary": "abdomen",
+   "secondary": [
+    "ombros"
+   ],
+   "equipment": [
+    "Polia Baixa"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/abdominal-pallof-press-na-polia.webp"
+  },
+  {
+   "name": "Abdominal Infra nas Paralelas",
+   "primary": "abdomen",
+   "secondary": [],
+   "equipment": [
+    "Paralelas"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/abdominal-infra-nas-paralelas.webp"
+  },
+  {
+   "name": "Abdominal Oblíquo com Halter",
+   "primary": "abdomen",
+   "secondary": [],
+   "equipment": [
+    "Halteres até 30kg"
+   ],
+   "mode": "reps",
+   "media": "asset:assets/exercises/abdominal-obliquo-com-halter.webp"
   }
  ]
 }

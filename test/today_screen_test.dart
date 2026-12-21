@@ -61,7 +61,7 @@ void main() {
       await settle();
     }
 
-    // Só peso corporal: 2 exercícios de costas → só o Iniciante, incompleto.
+    // Só peso corporal: 3 exercícios de costas → só o Iniciante, incompleto.
     await pick('Costas');
     await tester.scrollUntilVisible(
       find.text('Costas · Iniciante'),
@@ -69,7 +69,7 @@ void main() {
       scrollable: list,
     );
     expect(find.text('Costas · Intermediário'), findsNothing);
-    expect(find.textContaining('só 2 de 4 viáveis aqui'), findsOneWidget);
+    expect(find.textContaining('só 3 de 4 viáveis aqui'), findsOneWidget);
 
     // Pernas junta quadríceps, posteriores, glúteos e panturrilhas: os 3 níveis.
     await pick('Pernas');

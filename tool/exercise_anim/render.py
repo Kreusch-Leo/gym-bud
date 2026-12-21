@@ -250,6 +250,8 @@ def frame_states(spec: dict) -> list[tuple[dict, float]]:
             pose["_breath"] = float(spec.get("breath", 0.9)) * math.sin(2 * math.pi * i / n)
             out.append((pose, 0.5 - 0.5 * math.cos(2 * math.pi * i / n)))
         return out
+    if spec.get("cycle"):  # ciclo contínuo (cardio): percorre os keyframes sem pausa nem volta
+        return [(pose_at(spec, i / n), 1.0) for i in range(n)]
     hold = float(spec.get("hold", 0.1))
     move = (1 - 2 * hold) / 2
     for i in range(n):
@@ -470,7 +472,7 @@ def seg_part(a, b, t0, t1, shift=(0.0, 0.0)):
 
 
 DEFAULT_LAYER = {"dumbbell": "near", "kettlebell": "near", "grip": "near", "band": "near",
-                 "roller": "near"}
+                 "roller": "near", "ball": "near", "loop": "near"}
 
 
 def build_scene(spec: dict, pose: dict, pulse: float = 1.0):
@@ -516,8 +518,12 @@ def build_scene(spec: dict, pose: dict, pulse: float = 1.0):
             torso.append(line([sk.pts["hip_far"], sk.pts["hip"]], W_LIMB * 1.3 * hw, hl_near))
     head_shapes = [line([shoulder, neck, head], W_NECK, BODY), circle(head, HEAD_R, fill=BODY)]
     # fundo, props afastados, membros afastados, tronco, membros próximos, props próximos, cabeça
-    shapes = (layers["back"] + layers["far"] + far_leg + far_arm + torso + near_leg + near_arm
-              + layers["near"] + head_shapes)
+    if spec.get("far_arm_front"):  # braço afastado por cima (ex.: mão que puxa o braço cruzado)
+        shapes = (layers["back"] + layers["far"] + far_leg + torso + near_leg + near_arm + far_arm
+                  + layers["near"] + head_shapes)
+    else:
+        shapes = (layers["back"] + layers["far"] + far_leg + far_arm + torso + near_leg + near_arm
+                  + layers["near"] + head_shapes)
     return shapes, sk
 
 
@@ -561,6 +567,27 @@ def draw_prop(sk: Skeleton, pid: str, layer: str, layers: dict, pair: bool):
         corner = add(pos, (dx, 0.0))
         out.append(line([pos, corner, add(corner, (0.0, dy))], w, col))
         layers["near"].append(circle(pos, 0.045, outline=col, w=w * 0.8))  # aro sobre a mão: pegada fechada
+        return
+    if t == "point":  # âncora invisível (ponta de corda, ponto de fixação animado)
+        return
+    if t == "rope":  # corda em arco: mão → ponta (at) → mão afastada, curvas para lados opostos
+        apex = sk.prop_point(pid)
+        bulge = float(p.get("bulge", 0.3))
+        pts = []
+        for a, b, sgn in ((sk.ref(p.get("from", "hand")), apex, 1), (apex, sk.ref(p.get("to", "hand_far")), -1)):
+            v = sub(b, a)
+            c = add(add(a, v, 0.5), (-v[1] * sgn, v[0] * sgn), bulge)
+            pts += [add(add(a, sub(c, a), 2 * k * (1 - k)), sub(b, a), k * k) for k in (i / 12 for i in range(13))]
+        out.append(line(pts, float(p.get("thickness", 0.014)), col))
+        return
+    if t == "ball":  # bola medicinal, roda abdominal, volante
+        pos = sk.prop_point(pid)
+        r = float(p.get("r", 0.11))
+        out += [circle(pos, r, fill=PLATE_FILL, outline=col, w=w), circle(pos, max(0.015, r * 0.18), fill=col)]
+        return
+    if t == "loop":  # mini band em volta das coxas (perfil)
+        pos = sk.prop_point(pid)
+        out.append(circle(pos, float(p.get("r", 0.06)), outline=HL_FAR, w=0.022))
         return
     if t == "parallel_bars":
         pos = sk.prop_point(pid)
@@ -727,6 +754,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--only", action="append", default=[], help="nome exato do exercício (repetível)")
     ap.add_argument("--group", help="só o grupo muscular principal (ex.: costas), conforme pesquisa.json")
+    ap.add_argument("--new", action="store_true", help='só os marcados "novo" em pesquisa.json')
     args = ap.parse_args(argv)
     poses = json.loads(POSES.read_text(encoding="utf-8"))
     poses = {k: v for k, v in poses.items() if not k.startswith("_")}
@@ -735,7 +763,8 @@ def main(argv=None):
     if unknown:
         sys.exit(f"sem pose para: {', '.join(unknown)}")
     names = [n for n in poses if (not args.only or n in args.only)
-             and (not args.group or cat.get(n, {}).get("primary") == args.group)]
+             and (not args.group or cat.get(n, {}).get("primary") == args.group)
+             and (not args.new or cat.get(n, {}).get("novo"))]
     items, sizes = [], []
     for name in names:
         spec = dict(poses[name])
@@ -751,7 +780,7 @@ def main(argv=None):
         contact_sheet(items, CONTACT)
         print(f"{len(items)} gerados · média {sum(sizes) / len(sizes):.1f} KB · folha: {CONTACT.relative_to(ROOT)}")
     missing = [n for n in cat if n not in poses]
-    if missing and not args.only and not args.group:
+    if missing and not args.only and not args.group and not args.new:
         print(f"sem pose ({len(missing)}): {', '.join(missing)}")
 
 
