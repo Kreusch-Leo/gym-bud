@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/confirm.dart';
 import '../../core/equipment_checklist.dart';
 import '../../data/repositories.dart';
 import '../../providers.dart';
@@ -137,6 +138,16 @@ class _GymEditScreenState extends ConsumerState<GymEditScreen> {
   }
 
   Future<void> _delete() async {
+    if (!await confirm(
+      context,
+      title: 'Excluir ${widget.existing!.gym.name}?',
+      message:
+          'A lista de equipamentos do local é apagada. Os treinos feitos nele '
+          'continuam no histórico, sem o local.',
+      action: 'Excluir',
+    )) {
+      return;
+    }
     final id = widget.existing!.gym.id;
     await ref.read(gymRepoProvider).deleteGym(id);
     if (ref.read(locationProvider).gymId == id) {

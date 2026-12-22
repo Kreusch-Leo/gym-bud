@@ -7,6 +7,22 @@ Entries come from the commit history on `main`, newest first. The app has no tag
 
 <p class="gb-kicker">Unreleased</p>
 
+## Fixes to workouts, backup and deletion (schema v6)
+
+### Fixes
+
+- A timed set is always logged on the exercise that was counting, even after closing and reopening the app or removing or swapping an exercise.
+- A paused timer survives closing the app.
+- The workout no longer gets stuck when the last timer ends with a sheet or dialog open.
+- Raising the sets of a finished exercise reopens it, instead of letting the workout end early.
+- **Import** can restore edited exercises and gyms (it asks first), keeps different measurements from the same date, no longer changes your targets when loading old workouts, and rejects impossible values.
+
+### Changes
+
+- Deleting an exercise that has workouts archives it, so its history is kept.
+- Deleting a gym or a measurement asks for confirmation.
+- **Schema v6** adds `Exercises.archived`, `Workouts.timerPausedMs` and `Workouts.currentExerciseId`.
+
 ## 72 more exercises with animations (schema v5)
 
 ### Features

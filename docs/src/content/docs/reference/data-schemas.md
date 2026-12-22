@@ -1,6 +1,6 @@
 ---
 title: Data schemas
-description: The SQLite tables behind Gym Bud (Drift, schema v5) and the JSON format used for the seed catalog, backups and imports.
+description: The SQLite tables behind Gym Bud (Drift, schema v6) and the JSON format used for the seed catalog, backups and imports.
 ---
 
 Gym Bud stores data in two places only:
@@ -18,7 +18,7 @@ Enums are stored by their Dart `name`, both in the database and in JSON. The nam
 | `TrackingMode` | `reps`, `time` | Repetições, Tempo |
 | `Effort` | `hard`, `right`, `easy` | Muito difícil, Na medida, Muito fácil |
 
-## Database (schema v5)
+## Database (schema v6)
 
 Foreign keys are enforced (`PRAGMA foreign_keys = ON`). Deletes cascade unless noted.
 
@@ -41,6 +41,7 @@ Foreign keys are enforced (`PRAGMA foreign_keys = ON`). Deletes cascade unless n
 | `secondaryMuscles` | text (JSON list of `MuscleGroup`) | Each counts 0.5 per set. Default `[]` |
 | `mediaPath` | text? | Local GIF or image file, or a bundled asset written `asset:assets/exercises/<slug>.webp` |
 | `trackingMode` | `TrackingMode` | Default `reps` |
+| `archived` | bool | Default `false`. Deleting an exercise that has workouts archives it: it leaves lists and suggestions, its history stays. Creating an exercise with the same name brings it back. Added in v6 |
 
 **`ExerciseEquipments`** (`exerciseId`, `equipmentId`; composite key). This is everything an exercise needs. All of it must be present for the exercise to be feasible.
 
@@ -70,6 +71,8 @@ Foreign keys are enforced (`PRAGMA foreign_keys = ON`). Deletes cascade unless n
 | `restCustomSec` | int? | Custom rest; `null` = smart rest |
 | `restEndsAt` | datetime? | End of the current rest |
 | `timerEndsAt` | datetime? | End of the current time-mode set |
+| `timerPausedMs` | int? | Time left on a paused time-mode set. Added in v6 |
+| `currentExerciseId` | int? | The `WorkoutExercises` row in progress, which the timer belongs to; `null` = first pending. Not a foreign key. Added in v6 |
 | `effort` | `Effort`? | Added in v3 |
 
 **`WorkoutExercises`**
@@ -150,7 +153,7 @@ One format serves the seed, backups and imports. Every top-level key is optional
 
 | Object | Fields |
 | --- | --- |
-| exercise | `name`, `primary` (required); `secondary`, `equipment`, `media`, `mode` |
+| exercise | `name`, `primary` (required); `secondary`, `equipment`, `media`, `mode`, `archived` |
 | gym | `name`; `lat`, `lng`, `radius` (default 100), `equipment` |
 | workout | `startedAt`; `endedAt`, `gym`, `effort`, `exercises[]` |
 | workout exercise | `exercise` (exercise name), `sets[]` |
@@ -161,11 +164,13 @@ References between objects use **names**, never database ids, so a file can move
 
 ### Import rules
 
-- **Additive only.** Nothing is updated or deleted. Equipment, exercises and gyms that already exist (same name) are skipped. A workout is skipped if one with the same `startedAt` exists, and a metric if one with the same `date` exists. Re-importing the same file is a no-op.
+- **Additive by default.** Nothing is deleted. Equipment, exercises and gyms are matched by name, and existing ones are left alone. If any exercise or gym differs from the file, the app then asks whether to keep yours or use the file's data; fields the file leaves out stay as they are.
+- A workout is skipped if one with the same `startedAt` (to the second) exists, and a metric if one with the same `date` and the same values exists. Re-importing the same file is a no-op.
+- Importing old workouts doesn't change your next targets, which come from the most recent set by date.
 - **All or nothing.** The import runs in one transaction. Any error rolls back the whole file.
 - Unknown equipment names are created on the fly.
 - `media` is kept if it is a bundled asset (`asset:` prefix) or a file that exists on the device; otherwise it is dropped. Export writes it back unchanged.
-- A workout without `endedAt` is closed at `startedAt`, and a set without `at` takes the workout's `startedAt`.
+- A workout without `endedAt`, or with one earlier than `startedAt`, is closed at `startedAt`, and a set without `at` takes the workout's `startedAt`.
 
 The import fails with a message for:
 
@@ -173,10 +178,13 @@ The import fails with a message for:
 | --- | --- |
 | `Grupo muscular inválido em "…"` | `primary` is not a `MuscleGroup` name |
 | `Treino referencia exercício desconhecido: "…"` | A workout names an exercise that is neither in the file nor in the database |
+| `… com valor inválido: …` | A number out of range: weight below 0, reps or seconds below 1, a metric or radius not above 0, latitude beyond ±90 or longitude beyond ±180 |
+| `… sem repetições nem tempo` | A set has neither `reps` nor `seconds` |
 | `Arquivo fora do formato esperado (…)` | Wrong types or missing required fields |
 
 ### Export rules
 
 - Everything is exported **except a workout still in progress**.
 - Dates are UTC ISO 8601, and the file is indented with 2 spaces.
+- `archived` is written only for archived exercises.
 - Sets include only the fields they have: `reps` for reps mode, `seconds` for time mode.

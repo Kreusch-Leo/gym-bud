@@ -46,6 +46,10 @@ class Exercises extends Table {
   /// Modo padrão do exercício; cada treino pode trocar o seu (ver [WorkoutExercises.mode]).
   TextColumn get trackingMode =>
       textEnum<TrackingMode>().withDefault(Constant(TrackingMode.reps.name))();
+
+  /// Excluído pelo usuário, mas com treinos registrados: some das listas e do
+  /// planejamento e continua no histórico.
+  BoolColumn get archived => boolean().withDefault(const Constant(false))();
 }
 
 /// Lista estrita: o exercício só é viável se TODOS os equipamentos estiverem no local.
@@ -93,6 +97,14 @@ class Workouts extends Table {
 
   /// Fim da contagem do exercício por tempo em andamento; `null` = parada.
   DateTimeColumn get timerEndsAt => dateTime().nullable()();
+
+  /// Tempo restante de uma contagem pausada, em ms; `null` = não há pausa.
+  IntColumn get timerPausedMs => integer().nullable()();
+
+  /// Item do treino em execução ([WorkoutExercises.id]), dono da contagem em
+  /// andamento ou pausada; `null` = o primeiro ainda não concluído. Sem chave
+  /// estrangeira: as duas tabelas se referenciariam em círculo.
+  IntColumn get currentExerciseId => integer().nullable()();
 
   /// Percepção de esforço informada na conclusão; `null` = não informada.
   TextColumn get effort => textEnum<Effort>().nullable()();
@@ -166,7 +178,7 @@ class AppDatabase extends _$AppDatabase {
   final Future<String> Function()? loadSeed;
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -189,6 +201,8 @@ class AppDatabase extends _$AppDatabase {
             newColumns: [
               workouts.restCustomSec,
               workouts.timerEndsAt,
+              workouts.timerPausedMs,
+              workouts.currentExerciseId,
               workouts.effort,
             ],
           ),
@@ -196,10 +210,18 @@ class AppDatabase extends _$AppDatabase {
         await m.alterTable(
           TableMigration(workoutSets, newColumns: [workoutSets.durationSec]),
         );
-      } else if (from < 3) {
-        // Quem vem da v1 já ganhou a coluna ao recriar a tabela acima.
-        await m.addColumn(workouts, workouts.effort);
+      } else {
+        // Quem vem da v1 já ganhou estas colunas ao recriar a tabela acima.
+        await transaction(() async {
+          if (from < 3) await m.addColumn(workouts, workouts.effort);
+          if (from < 6) {
+            await m.addColumn(workouts, workouts.timerPausedMs);
+            await m.addColumn(workouts, workouts.currentExerciseId);
+          }
+        });
       }
+      // Antes do catálogo: aplicá-lo já lê a tabela com o esquema atual.
+      if (from < 6) await m.addColumn(exercises, exercises.archived);
       if (from < 5) {
         // Catálogo novo (v4: 96 exercícios com animação; v5: mais 72): só
         // acrescenta. Uma aplicação cobre quem vem de qualquer versão anterior.

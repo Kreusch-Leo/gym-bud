@@ -3,6 +3,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/confirm.dart';
 import '../../core/format.dart';
 import '../../data/database.dart';
 import '../../data/repositories.dart';
@@ -101,8 +102,17 @@ class _MetricsScreenState extends ConsumerState<MetricsScreen> {
                   trailing: IconButton(
                     icon: const Icon(Icons.delete_outline),
                     tooltip: 'Excluir medição',
-                    onPressed: () =>
-                        ref.read(metricsRepoProvider).delete(p.metric.id),
+                    onPressed: () async {
+                      if (await confirm(
+                        context,
+                        title: 'Excluir medição?',
+                        message:
+                            'A medição de ${formatDate(p.metric.date)} será apagada.',
+                        action: 'Excluir',
+                      )) {
+                        await ref.read(metricsRepoProvider).delete(p.metric.id);
+                      }
+                    },
                   ),
                 ),
             ],

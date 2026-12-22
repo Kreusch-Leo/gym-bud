@@ -52,7 +52,7 @@ Prefer a fixed rest? Use **Editar descanso** in the workout menu and switch to *
 
 ### Timers that survive anything
 
-Rest and time-mode timers are not in-memory countdowns. When one starts, its **end time is written to the database** (`restEndsAt`, `timerEndsAt` on the workout row), and the screen derives the remaining time from it. Backgrounding the app, a process kill or a reboot all leave the timer correct when you come back.
+Rest and time-mode timers are not in-memory countdowns. When one starts, its **end time is written to the database** (`restEndsAt`, `timerEndsAt` on the workout row), and the screen derives the remaining time from it. A paused timer stores the time left, so it stays paused. Backgrounding the app, a process kill or a reboot all leave the timer correct when you come back.
 
 Two local notifications cover the time away from the screen:
 

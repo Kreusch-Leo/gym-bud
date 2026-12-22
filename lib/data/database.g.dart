@@ -263,6 +263,21 @@ class $ExercisesTable extends Exercises
     requiredDuringInsert: false,
     defaultValue: Constant(TrackingMode.reps.name),
   ).withConverter<TrackingMode>($ExercisesTable.$convertertrackingMode);
+  static const VerificationMeta _archivedMeta = const VerificationMeta(
+    'archived',
+  );
+  @override
+  late final GeneratedColumn<bool> archived = GeneratedColumn<bool>(
+    'archived',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("archived" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -271,6 +286,7 @@ class $ExercisesTable extends Exercises
     secondaryMuscles,
     mediaPath,
     trackingMode,
+    archived,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -299,6 +315,12 @@ class $ExercisesTable extends Exercises
       context.handle(
         _mediaPathMeta,
         mediaPath.isAcceptableOrUnknown(data['media_path']!, _mediaPathMeta),
+      );
+    }
+    if (data.containsKey('archived')) {
+      context.handle(
+        _archivedMeta,
+        archived.isAcceptableOrUnknown(data['archived']!, _archivedMeta),
       );
     }
     return context;
@@ -340,6 +362,10 @@ class $ExercisesTable extends Exercises
           data['${effectivePrefix}tracking_mode'],
         )!,
       ),
+      archived: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}archived'],
+      )!,
     );
   }
 
@@ -372,6 +398,10 @@ class Exercise extends DataClass implements Insertable<Exercise> {
 
   /// Modo padrão do exercício; cada treino pode trocar o seu (ver [WorkoutExercises.mode]).
   final TrackingMode trackingMode;
+
+  /// Excluído pelo usuário, mas com treinos registrados: some das listas e do
+  /// planejamento e continua no histórico.
+  final bool archived;
   const Exercise({
     required this.id,
     required this.name,
@@ -379,6 +409,7 @@ class Exercise extends DataClass implements Insertable<Exercise> {
     required this.secondaryMuscles,
     this.mediaPath,
     required this.trackingMode,
+    required this.archived,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -403,6 +434,7 @@ class Exercise extends DataClass implements Insertable<Exercise> {
         $ExercisesTable.$convertertrackingMode.toSql(trackingMode),
       );
     }
+    map['archived'] = Variable<bool>(archived);
     return map;
   }
 
@@ -416,6 +448,7 @@ class Exercise extends DataClass implements Insertable<Exercise> {
           ? const Value.absent()
           : Value(mediaPath),
       trackingMode: Value(trackingMode),
+      archived: Value(archived),
     );
   }
 
@@ -437,6 +470,7 @@ class Exercise extends DataClass implements Insertable<Exercise> {
       trackingMode: $ExercisesTable.$convertertrackingMode.fromJson(
         serializer.fromJson<String>(json['trackingMode']),
       ),
+      archived: serializer.fromJson<bool>(json['archived']),
     );
   }
   @override
@@ -455,6 +489,7 @@ class Exercise extends DataClass implements Insertable<Exercise> {
       'trackingMode': serializer.toJson<String>(
         $ExercisesTable.$convertertrackingMode.toJson(trackingMode),
       ),
+      'archived': serializer.toJson<bool>(archived),
     };
   }
 
@@ -465,6 +500,7 @@ class Exercise extends DataClass implements Insertable<Exercise> {
     List<MuscleGroup>? secondaryMuscles,
     Value<String?> mediaPath = const Value.absent(),
     TrackingMode? trackingMode,
+    bool? archived,
   }) => Exercise(
     id: id ?? this.id,
     name: name ?? this.name,
@@ -472,6 +508,7 @@ class Exercise extends DataClass implements Insertable<Exercise> {
     secondaryMuscles: secondaryMuscles ?? this.secondaryMuscles,
     mediaPath: mediaPath.present ? mediaPath.value : this.mediaPath,
     trackingMode: trackingMode ?? this.trackingMode,
+    archived: archived ?? this.archived,
   );
   Exercise copyWithCompanion(ExercisesCompanion data) {
     return Exercise(
@@ -487,6 +524,7 @@ class Exercise extends DataClass implements Insertable<Exercise> {
       trackingMode: data.trackingMode.present
           ? data.trackingMode.value
           : this.trackingMode,
+      archived: data.archived.present ? data.archived.value : this.archived,
     );
   }
 
@@ -498,7 +536,8 @@ class Exercise extends DataClass implements Insertable<Exercise> {
           ..write('primaryMuscle: $primaryMuscle, ')
           ..write('secondaryMuscles: $secondaryMuscles, ')
           ..write('mediaPath: $mediaPath, ')
-          ..write('trackingMode: $trackingMode')
+          ..write('trackingMode: $trackingMode, ')
+          ..write('archived: $archived')
           ..write(')'))
         .toString();
   }
@@ -511,6 +550,7 @@ class Exercise extends DataClass implements Insertable<Exercise> {
     secondaryMuscles,
     mediaPath,
     trackingMode,
+    archived,
   );
   @override
   bool operator ==(Object other) =>
@@ -521,7 +561,8 @@ class Exercise extends DataClass implements Insertable<Exercise> {
           other.primaryMuscle == this.primaryMuscle &&
           other.secondaryMuscles == this.secondaryMuscles &&
           other.mediaPath == this.mediaPath &&
-          other.trackingMode == this.trackingMode);
+          other.trackingMode == this.trackingMode &&
+          other.archived == this.archived);
 }
 
 class ExercisesCompanion extends UpdateCompanion<Exercise> {
@@ -531,6 +572,7 @@ class ExercisesCompanion extends UpdateCompanion<Exercise> {
   final Value<List<MuscleGroup>> secondaryMuscles;
   final Value<String?> mediaPath;
   final Value<TrackingMode> trackingMode;
+  final Value<bool> archived;
   const ExercisesCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
@@ -538,6 +580,7 @@ class ExercisesCompanion extends UpdateCompanion<Exercise> {
     this.secondaryMuscles = const Value.absent(),
     this.mediaPath = const Value.absent(),
     this.trackingMode = const Value.absent(),
+    this.archived = const Value.absent(),
   });
   ExercisesCompanion.insert({
     this.id = const Value.absent(),
@@ -546,6 +589,7 @@ class ExercisesCompanion extends UpdateCompanion<Exercise> {
     this.secondaryMuscles = const Value.absent(),
     this.mediaPath = const Value.absent(),
     this.trackingMode = const Value.absent(),
+    this.archived = const Value.absent(),
   }) : name = Value(name),
        primaryMuscle = Value(primaryMuscle);
   static Insertable<Exercise> custom({
@@ -555,6 +599,7 @@ class ExercisesCompanion extends UpdateCompanion<Exercise> {
     Expression<String>? secondaryMuscles,
     Expression<String>? mediaPath,
     Expression<String>? trackingMode,
+    Expression<bool>? archived,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -563,6 +608,7 @@ class ExercisesCompanion extends UpdateCompanion<Exercise> {
       if (secondaryMuscles != null) 'secondary_muscles': secondaryMuscles,
       if (mediaPath != null) 'media_path': mediaPath,
       if (trackingMode != null) 'tracking_mode': trackingMode,
+      if (archived != null) 'archived': archived,
     });
   }
 
@@ -573,6 +619,7 @@ class ExercisesCompanion extends UpdateCompanion<Exercise> {
     Value<List<MuscleGroup>>? secondaryMuscles,
     Value<String?>? mediaPath,
     Value<TrackingMode>? trackingMode,
+    Value<bool>? archived,
   }) {
     return ExercisesCompanion(
       id: id ?? this.id,
@@ -581,6 +628,7 @@ class ExercisesCompanion extends UpdateCompanion<Exercise> {
       secondaryMuscles: secondaryMuscles ?? this.secondaryMuscles,
       mediaPath: mediaPath ?? this.mediaPath,
       trackingMode: trackingMode ?? this.trackingMode,
+      archived: archived ?? this.archived,
     );
   }
 
@@ -613,6 +661,9 @@ class ExercisesCompanion extends UpdateCompanion<Exercise> {
         $ExercisesTable.$convertertrackingMode.toSql(trackingMode.value),
       );
     }
+    if (archived.present) {
+      map['archived'] = Variable<bool>(archived.value);
+    }
     return map;
   }
 
@@ -624,7 +675,8 @@ class ExercisesCompanion extends UpdateCompanion<Exercise> {
           ..write('primaryMuscle: $primaryMuscle, ')
           ..write('secondaryMuscles: $secondaryMuscles, ')
           ..write('mediaPath: $mediaPath, ')
-          ..write('trackingMode: $trackingMode')
+          ..write('trackingMode: $trackingMode, ')
+          ..write('archived: $archived')
           ..write(')'))
         .toString();
   }
@@ -1526,6 +1578,28 @@ class $WorkoutsTable extends Workouts with TableInfo<$WorkoutsTable, Workout> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _timerPausedMsMeta = const VerificationMeta(
+    'timerPausedMs',
+  );
+  @override
+  late final GeneratedColumn<int> timerPausedMs = GeneratedColumn<int>(
+    'timer_paused_ms',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _currentExerciseIdMeta = const VerificationMeta(
+    'currentExerciseId',
+  );
+  @override
+  late final GeneratedColumn<int> currentExerciseId = GeneratedColumn<int>(
+    'current_exercise_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   @override
   late final GeneratedColumnWithTypeConverter<Effort?, String> effort =
       GeneratedColumn<String>(
@@ -1544,6 +1618,8 @@ class $WorkoutsTable extends Workouts with TableInfo<$WorkoutsTable, Workout> {
     restCustomSec,
     restEndsAt,
     timerEndsAt,
+    timerPausedMs,
+    currentExerciseId,
     effort,
   ];
   @override
@@ -1608,6 +1684,24 @@ class $WorkoutsTable extends Workouts with TableInfo<$WorkoutsTable, Workout> {
         ),
       );
     }
+    if (data.containsKey('timer_paused_ms')) {
+      context.handle(
+        _timerPausedMsMeta,
+        timerPausedMs.isAcceptableOrUnknown(
+          data['timer_paused_ms']!,
+          _timerPausedMsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('current_exercise_id')) {
+      context.handle(
+        _currentExerciseIdMeta,
+        currentExerciseId.isAcceptableOrUnknown(
+          data['current_exercise_id']!,
+          _currentExerciseIdMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -1645,6 +1739,14 @@ class $WorkoutsTable extends Workouts with TableInfo<$WorkoutsTable, Workout> {
         DriftSqlType.dateTime,
         data['${effectivePrefix}timer_ends_at'],
       ),
+      timerPausedMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}timer_paused_ms'],
+      ),
+      currentExerciseId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}current_exercise_id'],
+      ),
       effort: $WorkoutsTable.$convertereffortn.fromSql(
         attachedDatabase.typeMapping.read(
           DriftSqlType.string,
@@ -1680,6 +1782,14 @@ class Workout extends DataClass implements Insertable<Workout> {
   /// Fim da contagem do exercício por tempo em andamento; `null` = parada.
   final DateTime? timerEndsAt;
 
+  /// Tempo restante de uma contagem pausada, em ms; `null` = não há pausa.
+  final int? timerPausedMs;
+
+  /// Item do treino em execução ([WorkoutExercises.id]), dono da contagem em
+  /// andamento ou pausada; `null` = o primeiro ainda não concluído. Sem chave
+  /// estrangeira: as duas tabelas se referenciariam em círculo.
+  final int? currentExerciseId;
+
   /// Percepção de esforço informada na conclusão; `null` = não informada.
   final Effort? effort;
   const Workout({
@@ -1690,6 +1800,8 @@ class Workout extends DataClass implements Insertable<Workout> {
     this.restCustomSec,
     this.restEndsAt,
     this.timerEndsAt,
+    this.timerPausedMs,
+    this.currentExerciseId,
     this.effort,
   });
   @override
@@ -1711,6 +1823,12 @@ class Workout extends DataClass implements Insertable<Workout> {
     }
     if (!nullToAbsent || timerEndsAt != null) {
       map['timer_ends_at'] = Variable<DateTime>(timerEndsAt);
+    }
+    if (!nullToAbsent || timerPausedMs != null) {
+      map['timer_paused_ms'] = Variable<int>(timerPausedMs);
+    }
+    if (!nullToAbsent || currentExerciseId != null) {
+      map['current_exercise_id'] = Variable<int>(currentExerciseId);
     }
     if (!nullToAbsent || effort != null) {
       map['effort'] = Variable<String>(
@@ -1739,6 +1857,12 @@ class Workout extends DataClass implements Insertable<Workout> {
       timerEndsAt: timerEndsAt == null && nullToAbsent
           ? const Value.absent()
           : Value(timerEndsAt),
+      timerPausedMs: timerPausedMs == null && nullToAbsent
+          ? const Value.absent()
+          : Value(timerPausedMs),
+      currentExerciseId: currentExerciseId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(currentExerciseId),
       effort: effort == null && nullToAbsent
           ? const Value.absent()
           : Value(effort),
@@ -1758,6 +1882,8 @@ class Workout extends DataClass implements Insertable<Workout> {
       restCustomSec: serializer.fromJson<int?>(json['restCustomSec']),
       restEndsAt: serializer.fromJson<DateTime?>(json['restEndsAt']),
       timerEndsAt: serializer.fromJson<DateTime?>(json['timerEndsAt']),
+      timerPausedMs: serializer.fromJson<int?>(json['timerPausedMs']),
+      currentExerciseId: serializer.fromJson<int?>(json['currentExerciseId']),
       effort: $WorkoutsTable.$convertereffortn.fromJson(
         serializer.fromJson<String?>(json['effort']),
       ),
@@ -1774,6 +1900,8 @@ class Workout extends DataClass implements Insertable<Workout> {
       'restCustomSec': serializer.toJson<int?>(restCustomSec),
       'restEndsAt': serializer.toJson<DateTime?>(restEndsAt),
       'timerEndsAt': serializer.toJson<DateTime?>(timerEndsAt),
+      'timerPausedMs': serializer.toJson<int?>(timerPausedMs),
+      'currentExerciseId': serializer.toJson<int?>(currentExerciseId),
       'effort': serializer.toJson<String?>(
         $WorkoutsTable.$convertereffortn.toJson(effort),
       ),
@@ -1788,6 +1916,8 @@ class Workout extends DataClass implements Insertable<Workout> {
     Value<int?> restCustomSec = const Value.absent(),
     Value<DateTime?> restEndsAt = const Value.absent(),
     Value<DateTime?> timerEndsAt = const Value.absent(),
+    Value<int?> timerPausedMs = const Value.absent(),
+    Value<int?> currentExerciseId = const Value.absent(),
     Value<Effort?> effort = const Value.absent(),
   }) => Workout(
     id: id ?? this.id,
@@ -1799,6 +1929,12 @@ class Workout extends DataClass implements Insertable<Workout> {
         : this.restCustomSec,
     restEndsAt: restEndsAt.present ? restEndsAt.value : this.restEndsAt,
     timerEndsAt: timerEndsAt.present ? timerEndsAt.value : this.timerEndsAt,
+    timerPausedMs: timerPausedMs.present
+        ? timerPausedMs.value
+        : this.timerPausedMs,
+    currentExerciseId: currentExerciseId.present
+        ? currentExerciseId.value
+        : this.currentExerciseId,
     effort: effort.present ? effort.value : this.effort,
   );
   Workout copyWithCompanion(WorkoutsCompanion data) {
@@ -1816,6 +1952,12 @@ class Workout extends DataClass implements Insertable<Workout> {
       timerEndsAt: data.timerEndsAt.present
           ? data.timerEndsAt.value
           : this.timerEndsAt,
+      timerPausedMs: data.timerPausedMs.present
+          ? data.timerPausedMs.value
+          : this.timerPausedMs,
+      currentExerciseId: data.currentExerciseId.present
+          ? data.currentExerciseId.value
+          : this.currentExerciseId,
       effort: data.effort.present ? data.effort.value : this.effort,
     );
   }
@@ -1830,6 +1972,8 @@ class Workout extends DataClass implements Insertable<Workout> {
           ..write('restCustomSec: $restCustomSec, ')
           ..write('restEndsAt: $restEndsAt, ')
           ..write('timerEndsAt: $timerEndsAt, ')
+          ..write('timerPausedMs: $timerPausedMs, ')
+          ..write('currentExerciseId: $currentExerciseId, ')
           ..write('effort: $effort')
           ..write(')'))
         .toString();
@@ -1844,6 +1988,8 @@ class Workout extends DataClass implements Insertable<Workout> {
     restCustomSec,
     restEndsAt,
     timerEndsAt,
+    timerPausedMs,
+    currentExerciseId,
     effort,
   );
   @override
@@ -1857,6 +2003,8 @@ class Workout extends DataClass implements Insertable<Workout> {
           other.restCustomSec == this.restCustomSec &&
           other.restEndsAt == this.restEndsAt &&
           other.timerEndsAt == this.timerEndsAt &&
+          other.timerPausedMs == this.timerPausedMs &&
+          other.currentExerciseId == this.currentExerciseId &&
           other.effort == this.effort);
 }
 
@@ -1868,6 +2016,8 @@ class WorkoutsCompanion extends UpdateCompanion<Workout> {
   final Value<int?> restCustomSec;
   final Value<DateTime?> restEndsAt;
   final Value<DateTime?> timerEndsAt;
+  final Value<int?> timerPausedMs;
+  final Value<int?> currentExerciseId;
   final Value<Effort?> effort;
   const WorkoutsCompanion({
     this.id = const Value.absent(),
@@ -1877,6 +2027,8 @@ class WorkoutsCompanion extends UpdateCompanion<Workout> {
     this.restCustomSec = const Value.absent(),
     this.restEndsAt = const Value.absent(),
     this.timerEndsAt = const Value.absent(),
+    this.timerPausedMs = const Value.absent(),
+    this.currentExerciseId = const Value.absent(),
     this.effort = const Value.absent(),
   });
   WorkoutsCompanion.insert({
@@ -1887,6 +2039,8 @@ class WorkoutsCompanion extends UpdateCompanion<Workout> {
     this.restCustomSec = const Value.absent(),
     this.restEndsAt = const Value.absent(),
     this.timerEndsAt = const Value.absent(),
+    this.timerPausedMs = const Value.absent(),
+    this.currentExerciseId = const Value.absent(),
     this.effort = const Value.absent(),
   }) : startedAt = Value(startedAt);
   static Insertable<Workout> custom({
@@ -1897,6 +2051,8 @@ class WorkoutsCompanion extends UpdateCompanion<Workout> {
     Expression<int>? restCustomSec,
     Expression<DateTime>? restEndsAt,
     Expression<DateTime>? timerEndsAt,
+    Expression<int>? timerPausedMs,
+    Expression<int>? currentExerciseId,
     Expression<String>? effort,
   }) {
     return RawValuesInsertable({
@@ -1907,6 +2063,8 @@ class WorkoutsCompanion extends UpdateCompanion<Workout> {
       if (restCustomSec != null) 'rest_custom_sec': restCustomSec,
       if (restEndsAt != null) 'rest_ends_at': restEndsAt,
       if (timerEndsAt != null) 'timer_ends_at': timerEndsAt,
+      if (timerPausedMs != null) 'timer_paused_ms': timerPausedMs,
+      if (currentExerciseId != null) 'current_exercise_id': currentExerciseId,
       if (effort != null) 'effort': effort,
     });
   }
@@ -1919,6 +2077,8 @@ class WorkoutsCompanion extends UpdateCompanion<Workout> {
     Value<int?>? restCustomSec,
     Value<DateTime?>? restEndsAt,
     Value<DateTime?>? timerEndsAt,
+    Value<int?>? timerPausedMs,
+    Value<int?>? currentExerciseId,
     Value<Effort?>? effort,
   }) {
     return WorkoutsCompanion(
@@ -1929,6 +2089,8 @@ class WorkoutsCompanion extends UpdateCompanion<Workout> {
       restCustomSec: restCustomSec ?? this.restCustomSec,
       restEndsAt: restEndsAt ?? this.restEndsAt,
       timerEndsAt: timerEndsAt ?? this.timerEndsAt,
+      timerPausedMs: timerPausedMs ?? this.timerPausedMs,
+      currentExerciseId: currentExerciseId ?? this.currentExerciseId,
       effort: effort ?? this.effort,
     );
   }
@@ -1957,6 +2119,12 @@ class WorkoutsCompanion extends UpdateCompanion<Workout> {
     if (timerEndsAt.present) {
       map['timer_ends_at'] = Variable<DateTime>(timerEndsAt.value);
     }
+    if (timerPausedMs.present) {
+      map['timer_paused_ms'] = Variable<int>(timerPausedMs.value);
+    }
+    if (currentExerciseId.present) {
+      map['current_exercise_id'] = Variable<int>(currentExerciseId.value);
+    }
     if (effort.present) {
       map['effort'] = Variable<String>(
         $WorkoutsTable.$convertereffortn.toSql(effort.value),
@@ -1975,6 +2143,8 @@ class WorkoutsCompanion extends UpdateCompanion<Workout> {
           ..write('restCustomSec: $restCustomSec, ')
           ..write('restEndsAt: $restEndsAt, ')
           ..write('timerEndsAt: $timerEndsAt, ')
+          ..write('timerPausedMs: $timerPausedMs, ')
+          ..write('currentExerciseId: $currentExerciseId, ')
           ..write('effort: $effort')
           ..write(')'))
         .toString();
@@ -4044,6 +4214,7 @@ typedef $$ExercisesTableCreateCompanionBuilder = ExercisesCompanion Function({
   Value<List<MuscleGroup>> secondaryMuscles,
   Value<String?> mediaPath,
   Value<TrackingMode> trackingMode,
+  Value<bool> archived,
 });
 typedef $$ExercisesTableUpdateCompanionBuilder = ExercisesCompanion Function({
   Value<int> id,
@@ -4052,6 +4223,7 @@ typedef $$ExercisesTableUpdateCompanionBuilder = ExercisesCompanion Function({
   Value<List<MuscleGroup>> secondaryMuscles,
   Value<String?> mediaPath,
   Value<TrackingMode> trackingMode,
+  Value<bool> archived,
 });
 
 final class $$ExercisesTableReferences
@@ -4140,6 +4312,11 @@ class $$ExercisesTableFilterComposer
   get trackingMode => $composableBuilder(
     column: $table.trackingMode,
     builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<bool> get archived => $composableBuilder(
+    column: $table.archived,
+    builder: (column) => ColumnFilters(column),
   );
 
   Expression<bool> exerciseEquipmentsRefs(
@@ -4231,6 +4408,11 @@ class $$ExercisesTableOrderingComposer
     column: $table.trackingMode,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<bool> get archived => $composableBuilder(
+    column: $table.archived,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$ExercisesTableAnnotationComposer
@@ -4268,6 +4450,9 @@ class $$ExercisesTableAnnotationComposer
         column: $table.trackingMode,
         builder: (column) => column,
       );
+
+  GeneratedColumn<bool> get archived =>
+      $composableBuilder(column: $table.archived, builder: (column) => column);
 
   Expression<T> exerciseEquipmentsRefs<T extends Object>(
     Expression<T> Function($$ExerciseEquipmentsTableAnnotationComposer a) f,
@@ -4359,6 +4544,7 @@ class $$ExercisesTableTableManager
                     const Value.absent(),
                 Value<String?> mediaPath = const Value.absent(),
                 Value<TrackingMode> trackingMode = const Value.absent(),
+                Value<bool> archived = const Value.absent(),
               }) => ExercisesCompanion(
                 id: id,
                 name: name,
@@ -4366,6 +4552,7 @@ class $$ExercisesTableTableManager
                 secondaryMuscles: secondaryMuscles,
                 mediaPath: mediaPath,
                 trackingMode: trackingMode,
+                archived: archived,
               ),
           createCompanionCallback:
               ({
@@ -4376,6 +4563,7 @@ class $$ExercisesTableTableManager
                     const Value.absent(),
                 Value<String?> mediaPath = const Value.absent(),
                 Value<TrackingMode> trackingMode = const Value.absent(),
+                Value<bool> archived = const Value.absent(),
               }) => ExercisesCompanion.insert(
                 id: id,
                 name: name,
@@ -4383,6 +4571,7 @@ class $$ExercisesTableTableManager
                 secondaryMuscles: secondaryMuscles,
                 mediaPath: mediaPath,
                 trackingMode: trackingMode,
+                archived: archived,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -5560,6 +5749,8 @@ typedef $$WorkoutsTableCreateCompanionBuilder = WorkoutsCompanion Function({
   Value<int?> restCustomSec,
   Value<DateTime?> restEndsAt,
   Value<DateTime?> timerEndsAt,
+  Value<int?> timerPausedMs,
+  Value<int?> currentExerciseId,
   Value<Effort?> effort,
 });
 typedef $$WorkoutsTableUpdateCompanionBuilder = WorkoutsCompanion Function({
@@ -5570,6 +5761,8 @@ typedef $$WorkoutsTableUpdateCompanionBuilder = WorkoutsCompanion Function({
   Value<int?> restCustomSec,
   Value<DateTime?> restEndsAt,
   Value<DateTime?> timerEndsAt,
+  Value<int?> timerPausedMs,
+  Value<int?> currentExerciseId,
   Value<Effort?> effort,
 });
 
@@ -5651,6 +5844,16 @@ class $$WorkoutsTableFilterComposer
 
   ColumnFilters<DateTime> get timerEndsAt => $composableBuilder(
     column: $table.timerEndsAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get timerPausedMs => $composableBuilder(
+    column: $table.timerPausedMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get currentExerciseId => $composableBuilder(
+    column: $table.currentExerciseId,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -5748,6 +5951,16 @@ class $$WorkoutsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get timerPausedMs => $composableBuilder(
+    column: $table.timerPausedMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get currentExerciseId => $composableBuilder(
+    column: $table.currentExerciseId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get effort => $composableBuilder(
     column: $table.effort,
     builder: (column) => ColumnOrderings(column),
@@ -5807,6 +6020,16 @@ class $$WorkoutsTableAnnotationComposer
 
   GeneratedColumn<DateTime> get timerEndsAt => $composableBuilder(
     column: $table.timerEndsAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get timerPausedMs => $composableBuilder(
+    column: $table.timerPausedMs,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get currentExerciseId => $composableBuilder(
+    column: $table.currentExerciseId,
     builder: (column) => column,
   );
 
@@ -5897,6 +6120,8 @@ class $$WorkoutsTableTableManager
                 Value<int?> restCustomSec = const Value.absent(),
                 Value<DateTime?> restEndsAt = const Value.absent(),
                 Value<DateTime?> timerEndsAt = const Value.absent(),
+                Value<int?> timerPausedMs = const Value.absent(),
+                Value<int?> currentExerciseId = const Value.absent(),
                 Value<Effort?> effort = const Value.absent(),
               }) => WorkoutsCompanion(
                 id: id,
@@ -5906,6 +6131,8 @@ class $$WorkoutsTableTableManager
                 restCustomSec: restCustomSec,
                 restEndsAt: restEndsAt,
                 timerEndsAt: timerEndsAt,
+                timerPausedMs: timerPausedMs,
+                currentExerciseId: currentExerciseId,
                 effort: effort,
               ),
           createCompanionCallback:
@@ -5917,6 +6144,8 @@ class $$WorkoutsTableTableManager
                 Value<int?> restCustomSec = const Value.absent(),
                 Value<DateTime?> restEndsAt = const Value.absent(),
                 Value<DateTime?> timerEndsAt = const Value.absent(),
+                Value<int?> timerPausedMs = const Value.absent(),
+                Value<int?> currentExerciseId = const Value.absent(),
                 Value<Effort?> effort = const Value.absent(),
               }) => WorkoutsCompanion.insert(
                 id: id,
@@ -5926,6 +6155,8 @@ class $$WorkoutsTableTableManager
                 restCustomSec: restCustomSec,
                 restEndsAt: restEndsAt,
                 timerEndsAt: timerEndsAt,
+                timerPausedMs: timerPausedMs,
+                currentExerciseId: currentExerciseId,
                 effort: effort,
               ),
           withReferenceMapper: (p0) => p0

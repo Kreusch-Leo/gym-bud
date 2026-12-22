@@ -24,7 +24,7 @@ Gym Bud is about 5,200 lines of Dart (excluding generated code) in a single Flut
 flowchart LR
   subgraph Device
     GPS[(GPS)] --> LOC[LocationController<br/>locating · gps · manual · unknown]
-    DB[(SQLite<br/>Drift schema v5)] --> REPO[Repositories<br/>Catalog · Gym · Workout · Metrics]
+    DB[(SQLite<br/>Drift schema v6)] --> REPO[Repositories<br/>Catalog · Gym · Workout · Metrics]
     REPO -->|watch streams| PROV[Riverpod providers]
     LOC --> SUG[suggestionProvider]
     PROV -->|catalog · gyms · last 30 days| SUG
@@ -84,14 +84,15 @@ The search is deterministic: ties are broken by exercise ids. So `test/planner_t
 The active workout is an ordinary row in `Workouts` with `endedAt = null`. At most one exists at a time. No state lives only in memory:
 
 - logging a set inserts a `WorkoutSets` row and writes `restEndsAt` in the same transaction;
-- time-mode exercises write `timerEndsAt`;
+- time-mode exercises write `timerEndsAt`, or `timerPausedMs` while paused;
+- `currentExerciseId` records which exercise is in progress, so a timer always logs its set on the right one;
 - the UI computes "time left" as `endsAt − now` on every tick.
 
 Kill the app mid-rest and reopen it, and the countdown resumes at the right second. A local notification is scheduled for the same instant.
 
 ## Migrations
 
-`schemaVersion` is **5**. Drift's `MigrationStrategy` upgrades in place:
+`schemaVersion` is **6**. Drift's `MigrationStrategy` upgrades in place:
 
 | From | Change |
 | --- | --- |
@@ -99,8 +100,9 @@ Kill the app mid-rest and reopen it, and the countdown resumes at the right seco
 | v2 → v3 | `effort` column on `Workouts` |
 | v3 → v4 | No schema change. The seed catalog is applied additively in one transaction: new exercises and equipment are added by name, existing exercises only get the bundled animation when their `mediaPath` is empty. Muscle groups and mode of existing exercises are left alone |
 | v4 → v5 | No schema change. Same additive seed step, bringing the catalog from 96 to 168 exercises and from 28 to 48 equipment items. A database coming from v3 or older runs the step once |
+| v5 → v6 | `archived` on `Exercises`; `timerPausedMs` and `currentExerciseId` on `Workouts` |
 
-`PRAGMA foreign_keys = ON` runs on every open, so deleting a workout or exercise cascades to its links and sets.
+`PRAGMA foreign_keys = ON` runs on every open, so deleting a workout cascades to its links and sets. An exercise with workouts is archived instead of deleted, which keeps its history.
 
 ## Tests
 
@@ -110,5 +112,7 @@ Kill the app mid-rest and reopen it, and the countdown resumes at the right seco
 | `test/data_test.dart` | Seed, tracking modes and rest, smart rest, v1, v2 and v3 migrations, seed assets on disk, backup round-trip (bundled media included) and rejection, BMI, estimates, restart and effort |
 | `test/active_workout_screen_test.dart` | Step-by-step session UI, rest and timers |
 | `test/workout_flow_test.dart` | Overview → session → completion → history |
+| `test/regression_data_test.dart` | Exercise in progress and pause, reopening a done exercise, archiving, backup restore and validation, v5 migration |
+| `test/regression_screen_test.dart` | Timer after reopening or removing an exercise, pause, workout ending with a sheet or dialog open, delete confirmations |
 
 Run them with `flutter test`.

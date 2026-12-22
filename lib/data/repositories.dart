@@ -33,6 +33,14 @@ class WorkoutDetail {
   final Workout workout;
   final List<WorkoutEntry> entries;
 
+  /// Exercício em execução: o escolhido ou, sem escolha, o primeiro não concluído.
+  WorkoutEntry? get current =>
+      entries
+          .where((e) => e.link.id == workout.currentExerciseId)
+          .firstOrNull ??
+      entries.where((e) => !e.link.done).firstOrNull ??
+      entries.firstOrNull;
+
   int get totalSets => entries.fold(0, (sum, e) => sum + e.sets.length);
 
   /// Séries previstas: a meta de cada exercício.
@@ -96,13 +104,17 @@ class CatalogRepository {
   Future<void> deleteEquipment(int id) =>
       (db.delete(db.equipments)..where((t) => t.id.equals(id))).go();
 
+  /// Exercícios disponíveis; os arquivados (ver [deleteExercise]) ficam de fora.
   Stream<List<ExerciseInfo>> watchExercises() {
-    final query = db.select(db.exercises).join([
-      leftOuterJoin(
-        db.exerciseEquipments,
-        db.exerciseEquipments.exerciseId.equalsExp(db.exercises.id),
-      ),
-    ])..orderBy([OrderingTerm.asc(db.exercises.name)]);
+    final query =
+        db.select(db.exercises).join([
+            leftOuterJoin(
+              db.exerciseEquipments,
+              db.exerciseEquipments.exerciseId.equalsExp(db.exercises.id),
+            ),
+          ])
+          ..where(db.exercises.archived.equals(false))
+          ..orderBy([OrderingTerm.asc(db.exercises.name)]);
     return query.watch().map((rows) {
       final byId = <int, ExerciseInfo>{};
       for (final row in rows) {
@@ -119,6 +131,7 @@ class CatalogRepository {
   }
 
   /// Cria (id nulo) ou atualiza um exercício e substitui sua lista de equipamentos.
+  /// Criar com o nome de um arquivado o traz de volta, com o histórico dele.
   Future<int> saveExercise({
     int? id,
     required String name,
@@ -134,13 +147,22 @@ class CatalogRepository {
       secondaryMuscles: Value(secondary),
       mediaPath: Value(mediaPath),
       trackingMode: Value(trackingMode),
+      archived: const Value(false),
     );
-    final exerciseId = id ?? await db.into(db.exercises).insert(row);
-    if (id != null) {
-      await (db.update(db.exercises)..where((t) => t.id.equals(id))).write(row);
+    final existingId =
+        id ??
+        (await (db.select(db.exercises)
+                  ..where((t) => t.name.equals(name) & t.archived.equals(true)))
+                .getSingleOrNull())
+            ?.id;
+    final exerciseId = existingId ?? await db.into(db.exercises).insert(row);
+    if (existingId != null) {
+      await (db.update(
+        db.exercises,
+      )..where((t) => t.id.equals(existingId))).write(row);
       await (db.delete(
         db.exerciseEquipments,
-      )..where((t) => t.exerciseId.equals(id))).go();
+      )..where((t) => t.exerciseId.equals(existingId))).go();
     }
     await db.batch((b) {
       b.insertAll(db.exerciseEquipments, [
@@ -154,8 +176,22 @@ class CatalogRepository {
     return exerciseId;
   });
 
-  Future<void> deleteExercise(int id) =>
-      (db.delete(db.exercises)..where((t) => t.id.equals(id))).go();
+  /// Apaga o exercício ou, se algum treino o usa, só o arquiva: apagá-lo levaria
+  /// junto as séries do histórico.
+  Future<void> deleteExercise(int id) => db.transaction(() async {
+    final used =
+        await (db.select(db.workoutExercises)
+              ..where((t) => t.exerciseId.equals(id))
+              ..limit(1))
+            .getSingleOrNull();
+    if (used == null) {
+      await (db.delete(db.exercises)..where((t) => t.id.equals(id))).go();
+    } else {
+      await (db.update(db.exercises)..where((t) => t.id.equals(id))).write(
+        const ExercisesCompanion(archived: Value(true)),
+      );
+    }
+  });
 }
 
 class GymRepository {
@@ -318,7 +354,7 @@ class WorkoutRepository {
 
   /// As metas partem da última série feita deste exercício; sem histórico, do modo
   /// padrão do exercício e dos padrões das colunas.
-  Future<void> _insertExercise(
+  Future<int> _insertExercise(
     int workoutId,
     int exerciseId,
     int position,
@@ -327,7 +363,7 @@ class WorkoutRepository {
       db.exercises,
     )..where((t) => t.id.equals(exerciseId))).getSingle();
     final last = await lastSetOf(exerciseId);
-    await db
+    return db
         .into(db.workoutExercises)
         .insert(
           WorkoutExercisesCompanion.insert(
@@ -381,15 +417,31 @@ class WorkoutRepository {
         if (sets.isNotEmpty) {
           throw StateError('Exercício com séries registradas não é trocado.');
         }
+        final wasCurrent =
+            (await byId(link.workoutId))?.currentExerciseId == link.id;
         await removeExercise(workoutExerciseId);
-        await _insertExercise(link.workoutId, exerciseId, link.position);
+        final id = await _insertExercise(
+          link.workoutId,
+          exerciseId,
+          link.position,
+        );
+        if (wasCurrent) await selectExercise(link.workoutId, id);
       });
 
-  Future<void> removeExercise(int workoutExerciseId) => (db.delete(
-    db.workoutExercises,
-  )..where((t) => t.id.equals(workoutExerciseId))).go();
+  /// Remove o item e, se era o exercício em execução, a contagem dele: ela não
+  /// pode virar uma série do próximo.
+  Future<void> removeExercise(int workoutExerciseId) =>
+      db.transaction(() async {
+        await (db.delete(
+          db.workoutExercises,
+        )..where((t) => t.id.equals(workoutExerciseId))).go();
+        await (db.update(db.workouts)
+              ..where((t) => t.currentExerciseId.equals(workoutExerciseId)))
+            .write(_stopped);
+      });
 
   /// Ajusta as metas do exercício no treino; o que não for passado fica como está.
+  /// Mudar as séries reavalia se o exercício está concluído.
   Future<void> setTargets(
     int workoutExerciseId, {
     TrackingMode? mode,
@@ -397,90 +449,104 @@ class WorkoutRepository {
     int? reps,
     int? seconds,
     double? weightKg,
-  }) =>
-      (db.update(
-        db.workoutExercises,
-      )..where((t) => t.id.equals(workoutExerciseId))).write(
-        WorkoutExercisesCompanion(
-          mode: Value.absentIfNull(mode),
-          targetSets: Value.absentIfNull(sets),
-          targetReps: Value.absentIfNull(reps),
-          targetSeconds: Value.absentIfNull(seconds),
-          targetWeightKg: Value.absentIfNull(weightKg),
-        ),
-      );
+  }) => db.transaction(() async {
+    await (db.update(
+      db.workoutExercises,
+    )..where((t) => t.id.equals(workoutExerciseId))).write(
+      WorkoutExercisesCompanion(
+        mode: Value.absentIfNull(mode),
+        targetSets: Value.absentIfNull(sets),
+        targetReps: Value.absentIfNull(reps),
+        targetSeconds: Value.absentIfNull(seconds),
+        targetWeightKg: Value.absentIfNull(weightKg),
+        done: sets == null
+            ? const Value.absent()
+            : Value(await _setCount(workoutExerciseId) >= sets),
+      ),
+    );
+  });
+
+  Future<int> _setCount(int workoutExerciseId) async => (await (db.select(
+    db.workoutSets,
+  )..where((t) => t.workoutExerciseId.equals(workoutExerciseId))).get()).length;
 
   /// Registra uma série com as metas atuais do exercício e inicia o descanso. O
-  /// exercício fica concluído ao atingir `targetSets`.
+  /// exercício fica concluído ao atingir `targetSets`, e o próximo pendente (em
+  /// ordem circular) passa a ser o atual.
   ///
   /// Devolve o fim do descanso, ou `null` se não sobrou exercício pendente (o treino
   /// acabou). Durante um descanso não há série a concluir: a chamada é ignorada e
   /// devolve o descanso em andamento.
-  Future<DateTime?> completeSet(int workoutExerciseId) =>
-      db.transaction(() async {
-        final link = await (db.select(
-          db.workoutExercises,
-        )..where((t) => t.id.equals(workoutExerciseId))).getSingle();
-        final workout = await (db.select(
-          db.workouts,
-        )..where((t) => t.id.equals(link.workoutId))).getSingle();
-        if (workout.restEndsAt != null) return workout.restEndsAt;
+  Future<DateTime?> completeSet(
+    int workoutExerciseId,
+  ) => db.transaction(() async {
+    final link = await (db.select(
+      db.workoutExercises,
+    )..where((t) => t.id.equals(workoutExerciseId))).getSingle();
+    final workout = await (db.select(
+      db.workouts,
+    )..where((t) => t.id.equals(link.workoutId))).getSingle();
+    if (workout.restEndsAt != null) return workout.restEndsAt;
 
-        final now = DateTime.now();
-        final timed = link.mode == TrackingMode.time;
-        await db
-            .into(db.workoutSets)
-            .insert(
-              WorkoutSetsCompanion.insert(
-                workoutExerciseId: workoutExerciseId,
-                weightKg: link.targetWeightKg,
-                reps: Value(timed ? null : link.targetReps),
-                durationSec: Value(timed ? link.targetSeconds : null),
-                doneAt: now,
-              ),
-            );
-        final sets = await (db.select(
-          db.workoutSets,
-        )..where((t) => t.workoutExerciseId.equals(workoutExerciseId))).get();
-        final exerciseDone = sets.length >= link.targetSets;
-        if (exerciseDone) {
-          await (db.update(db.workoutExercises)
-                ..where((t) => t.id.equals(workoutExerciseId)))
-              .write(const WorkoutExercisesCompanion(done: Value(true)));
-        }
-        final pending =
-            await (db.select(db.workoutExercises)..where(
-                  (t) => t.workoutId.equals(workout.id) & t.done.equals(false),
-                ))
-                .get();
-        final restEndsAt = pending.isEmpty
-            ? null
-            : now.add(
-                Duration(
-                  seconds:
-                      workout.restCustomSec ??
-                      smartRestSec(
-                        mode: link.mode,
-                        weightKg: link.targetWeightKg,
-                        sameExercise: !exerciseDone,
-                      ),
-                ),
-              );
-        await (db.update(
-          db.workouts,
-        )..where((t) => t.id.equals(workout.id))).write(
-          WorkoutsCompanion(
-            restEndsAt: Value(restEndsAt),
-            timerEndsAt: const Value(null),
+    final now = DateTime.now();
+    final timed = link.mode == TrackingMode.time;
+    await db
+        .into(db.workoutSets)
+        .insert(
+          WorkoutSetsCompanion.insert(
+            workoutExerciseId: workoutExerciseId,
+            weightKg: link.targetWeightKg,
+            reps: Value(timed ? null : link.targetReps),
+            durationSec: Value(timed ? link.targetSeconds : null),
+            doneAt: now,
           ),
         );
-        return restEndsAt;
-      });
+    final exerciseDone = await _setCount(workoutExerciseId) >= link.targetSets;
+    if (exerciseDone) {
+      await (db.update(db.workoutExercises)
+            ..where((t) => t.id.equals(workoutExerciseId)))
+          .write(const WorkoutExercisesCompanion(done: Value(true)));
+    }
+    final pending =
+        await (db.select(db.workoutExercises)
+              ..where(
+                (t) => t.workoutId.equals(workout.id) & t.done.equals(false),
+              )
+              ..orderBy([(t) => OrderingTerm.asc(t.position)]))
+            .get();
+    final next = exerciseDone
+        ? pending.where((e) => e.position > link.position).firstOrNull ??
+              pending.firstOrNull
+        : link;
+    final restEndsAt = pending.isEmpty
+        ? null
+        : now.add(
+            Duration(
+              seconds:
+                  workout.restCustomSec ??
+                  smartRestSec(
+                    mode: link.mode,
+                    weightKg: link.targetWeightKg,
+                    sameExercise: !exerciseDone,
+                  ),
+            ),
+          );
+    await (db.update(db.workouts)..where((t) => t.id.equals(workout.id))).write(
+      WorkoutsCompanion(
+        restEndsAt: Value(restEndsAt),
+        timerEndsAt: const Value(null),
+        timerPausedMs: const Value(null),
+        currentExerciseId: Value(next?.id),
+      ),
+    );
+    return restEndsAt;
+  });
 
   Future<void> deleteSet(int setId) =>
       (db.delete(db.workoutSets)..where((t) => t.id.equals(setId))).go();
 
-  /// Última série registrada do exercício: é de onde saem as metas iniciais.
+  /// Última série feita do exercício: é de onde saem as metas iniciais. Vale a data
+  /// da série, não a ordem de gravação: um treino antigo pode ser importado depois.
   Future<WorkoutSet?> lastSetOf(int exerciseId) {
     final query =
         db.select(db.workoutSets).join([
@@ -492,7 +558,10 @@ class WorkoutRepository {
             ),
           ])
           ..where(db.workoutExercises.exerciseId.equals(exerciseId))
-          ..orderBy([OrderingTerm.desc(db.workoutSets.id)])
+          ..orderBy([
+            OrderingTerm.desc(db.workoutSets.doneAt),
+            OrderingTerm.desc(db.workoutSets.id),
+          ])
           ..limit(1);
     return query.map((row) => row.readTable(db.workoutSets)).getSingleOrNull();
   }
@@ -502,10 +571,46 @@ class WorkoutRepository {
         WorkoutsCompanion(restEndsAt: Value(endsAt)),
       );
 
-  Future<void> setTimerEndsAt(int workoutId, DateTime? endsAt) =>
+  /// Nenhum exercício escolhido e nenhuma contagem.
+  static const _stopped = WorkoutsCompanion(
+    timerEndsAt: Value(null),
+    timerPausedMs: Value(null),
+    currentExerciseId: Value(null),
+  );
+
+  /// Passa a executar [workoutExerciseId], zerando a contagem (em andamento ou
+  /// pausada).
+  Future<void> selectExercise(int workoutId, int workoutExerciseId) =>
       (db.update(db.workouts)..where((t) => t.id.equals(workoutId))).write(
-        WorkoutsCompanion(timerEndsAt: Value(endsAt)),
+        _stopped.copyWith(currentExerciseId: Value(workoutExerciseId)),
       );
+
+  /// Inicia (ou retoma) a contagem do exercício por tempo, que passa a ser o atual:
+  /// a série vai para ele mesmo que o app feche ou a ordem do treino mude.
+  Future<void> startTimer(
+    int workoutId,
+    int workoutExerciseId,
+    Duration duration,
+  ) => (db.update(db.workouts)..where((t) => t.id.equals(workoutId))).write(
+    WorkoutsCompanion(
+      timerEndsAt: Value(DateTime.now().add(duration)),
+      timerPausedMs: const Value(null),
+      currentExerciseId: Value(workoutExerciseId),
+    ),
+  );
+
+  /// Pausa a contagem em andamento, guardando o que falta.
+  Future<void> pauseTimer(int workoutId) => db.transaction(() async {
+    final endsAt = (await byId(workoutId))?.timerEndsAt;
+    if (endsAt == null) return;
+    final left = endsAt.difference(DateTime.now()).inMilliseconds;
+    await (db.update(db.workouts)..where((t) => t.id.equals(workoutId))).write(
+      WorkoutsCompanion(
+        timerEndsAt: const Value(null),
+        timerPausedMs: Value(left < 0 ? 0 : left),
+      ),
+    );
+  });
 
   Future<void> setEffort(int workoutId, Effort? effort) =>
       (db.update(db.workouts)..where((t) => t.id.equals(workoutId))).write(
@@ -529,10 +634,9 @@ class WorkoutRepository {
     )..where((t) => t.workoutId.equals(workoutId))).get();
     final now = DateTime.now();
     await (db.update(db.workouts)..where((t) => t.id.equals(workoutId))).write(
-      WorkoutsCompanion(
+      _stopped.copyWith(
         startedAt: Value(now),
         restEndsAt: Value(entries.isEmpty ? null : now.add(prepareDuration)),
-        timerEndsAt: const Value(null),
       ),
     );
   });
@@ -560,10 +664,9 @@ class WorkoutRepository {
       return false;
     }
     await (db.update(db.workouts)..where((t) => t.id.equals(workoutId))).write(
-      WorkoutsCompanion(
+      _stopped.copyWith(
         endedAt: Value(DateTime.now()),
         restEndsAt: const Value(null),
-        timerEndsAt: const Value(null),
       ),
     );
     return true;

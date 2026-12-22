@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/confirm.dart';
 import '../../core/exercise_media.dart';
 import '../../core/format.dart';
 import '../../core/muscle_group.dart';
@@ -454,10 +455,11 @@ class _WorkoutOverviewScreenState extends ConsumerState<WorkoutOverviewScreen> {
       return;
     }
     if (entry.sets.isNotEmpty &&
-        !await _confirm(
-          'Remover ${entry.exercise.name}?',
-          'As ${entry.sets.length} séries registradas serão apagadas.',
-          'Remover',
+        !await confirm(
+          context,
+          title: 'Remover ${entry.exercise.name}?',
+          message: 'As ${entry.sets.length} séries registradas serão apagadas.',
+          action: 'Remover',
         )) {
       return;
     }
@@ -472,10 +474,12 @@ class _WorkoutOverviewScreenState extends ConsumerState<WorkoutOverviewScreen> {
   /// séries a perder.
   Future<void> _restart(WorkoutDetail detail) async {
     if (detail.totalSets > 0 &&
-        !await _confirm(
-          'Reiniciar treino?',
-          'As ${detail.totalSets} séries registradas serão apagadas e o tempo volta a zero.',
-          'Reiniciar',
+        !await confirm(
+          context,
+          title: 'Reiniciar treino?',
+          message:
+              'As ${detail.totalSets} séries registradas serão apagadas e o tempo volta a zero.',
+          action: 'Reiniciar',
         )) {
       return;
     }
@@ -488,24 +492,4 @@ class _WorkoutOverviewScreenState extends ConsumerState<WorkoutOverviewScreen> {
     }
     if (mounted) _openActive(context);
   }
-
-  Future<bool> _confirm(String title, String message, String action) async =>
-      await showDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: Text(title),
-          content: Text(message),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: const Text('Cancelar'),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(context, true),
-              child: Text(action),
-            ),
-          ],
-        ),
-      ) ??
-      false;
 }

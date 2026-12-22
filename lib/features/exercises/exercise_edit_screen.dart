@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
+import '../../core/confirm.dart';
 import '../../core/equipment_checklist.dart';
 import '../../core/exercise_media.dart';
 import '../../core/muscle_group.dart';
@@ -76,31 +77,23 @@ class _ExerciseEditScreenState extends ConsumerState<ExerciseEditScreen> {
           );
       if (mounted) Navigator.of(context).pop();
     } catch (_) {
-      _message('Já existe um exercício com esse nome.');
+      _message(
+        'Já existe um exercício com esse nome, talvez entre os excluídos.',
+      );
     }
   }
 
   Future<void> _delete() async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Excluir exercício?'),
-        content: const Text(
-          'As séries deste exercício também saem do histórico.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancelar'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Excluir'),
-          ),
-        ],
-      ),
-    );
-    if (confirmed != true) return;
+    if (!await confirm(
+      context,
+      title: 'Excluir exercício?',
+      message:
+          'Ele sai das listas e das sugestões. As séries já feitas continuam no '
+          'histórico; para trazê-lo de volta, crie um exercício com o mesmo nome.',
+      action: 'Excluir',
+    )) {
+      return;
+    }
     await ref
         .read(catalogProvider)
         .deleteExercise(widget.existing!.exercise.id);

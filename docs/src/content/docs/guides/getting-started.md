@@ -66,7 +66,7 @@ Next time the app opens near that gym, the GPS fix is matched to it automaticall
 
 ## Bring your data
 
-If you have a backup from another device, use the menu on **Hoje** and pick **Importar JSON**. Import only ever adds data: exercises, equipment and gyms already present (matched by name) are left alone. The format is documented in [Data schemas](/gym-bud/reference/data-schemas/).
+If you have a backup from another device, use the menu on **Hoje** and pick **Importar JSON**. Import never deletes anything. Exercises and gyms you already have (matched by name) are left alone; if the file's version differs, the app asks whether to use it. The format is documented in [Data schemas](/gym-bud/reference/data-schemas/).
 
 ## Next
 

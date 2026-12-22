@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/confirm.dart';
 import '../../core/format.dart';
 import '../../data/repositories.dart';
 import '../../providers.dart';
@@ -142,26 +143,12 @@ class HistoryScreen extends ConsumerWidget {
     WidgetRef ref,
     int workoutId,
   ) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Excluir treino?'),
-        content: const Text(
-          'O treino sai do histórico e do cálculo de equilíbrio.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancelar'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Excluir'),
-          ),
-        ],
-      ),
-    );
-    if (confirmed == true) {
+    if (await confirm(
+      context,
+      title: 'Excluir treino?',
+      message: 'O treino sai do histórico e do cálculo de equilíbrio.',
+      action: 'Excluir',
+    )) {
       await ref.read(workoutRepoProvider).delete(workoutId);
     }
   }

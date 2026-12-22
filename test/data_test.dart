@@ -19,6 +19,16 @@ AppDatabase open({bool seed = true}) => AppDatabase(
       : null,
 );
 
+/// Deixa o banco com o esquema da v3 à v5, que é o atual sem as colunas da v6.
+Future<void> downgrade(AppDatabase db, int version) async {
+  await db.customStatement('ALTER TABLE workouts DROP COLUMN timer_paused_ms');
+  await db.customStatement(
+    'ALTER TABLE workouts DROP COLUMN current_exercise_id',
+  );
+  await db.customStatement('ALTER TABLE exercises DROP COLUMN archived');
+  await db.customStatement('PRAGMA user_version = $version');
+}
+
 void main() {
   test('seed inicial carrega o catálogo na criação do banco', () async {
     final db = open();
@@ -117,7 +127,7 @@ void main() {
     await repo.setTargets(byReps.id, sets: 1, reps: 16, weightKg: 20);
 
     // Série por tempo, com outra série do mesmo exercício a seguir: descanso curto.
-    await repo.setTimerEndsAt(id, DateTime.now());
+    await repo.startTimer(id, timed.id, Duration.zero);
     var rest = (await repo.completeSet(timed.id))!;
     active = (await repo.watchActive().first)!;
     expect(active.workout.timerEndsAt, isNull);
@@ -457,6 +467,9 @@ void main() {
     final db = AppDatabase(
       executor: NativeDatabase.memory(
         setup: (raw) => raw.execute('''
+          CREATE TABLE exercises (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL UNIQUE,
+            primary_muscle TEXT NOT NULL, secondary_muscles TEXT NOT NULL DEFAULT '[]', media_path TEXT NULL,
+            tracking_mode TEXT NOT NULL DEFAULT 'reps');
           CREATE TABLE gyms (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL UNIQUE,
             latitude REAL NULL, longitude REAL NULL, radius_m REAL NOT NULL DEFAULT 100.0);
           CREATE TABLE workouts (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, started_at INTEGER NOT NULL,
@@ -534,7 +547,7 @@ void main() {
       addTearDown(() => dir.delete(recursive: true));
       final file = File('${dir.path}/db.sqlite');
 
-      // Banco v3: o esquema não mudou na v4, só o catálogo.
+      // Banco v3: o esquema não mudou na v4 nem na v5, só o catálogo.
       final v3 = AppDatabase(executor: NativeDatabase(file));
       final catalog = CatalogRepository(v3);
       await catalog.saveExercise(
@@ -571,7 +584,7 @@ void main() {
       await workouts.setTargets(link, weightKg: 50, reps: 8);
       await workouts.completeSet(link);
       await workouts.finish(workout);
-      await v3.customStatement('PRAGMA user_version = 3');
+      await downgrade(v3, 3);
       await v3.close();
 
       final db = AppDatabase(
@@ -652,7 +665,7 @@ void main() {
     await workouts.completeSet(link);
     await workouts.finish(workout);
     // Banco v4: o esquema não mudou na v5, só o catálogo.
-    await v4.customStatement('PRAGMA user_version = 4');
+    await downgrade(v4, 4);
     await v4.close();
 
     final db = AppDatabase(

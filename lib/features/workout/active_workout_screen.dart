@@ -5,6 +5,7 @@ import 'package:flutter/cupertino.dart'
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/confirm.dart';
 import '../../core/exercise_media.dart';
 import '../../core/format.dart';
 import '../../core/tracking_mode.dart';
@@ -33,12 +34,6 @@ class ActiveWorkoutScreen extends ConsumerStatefulWidget {
 
 class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
   late final Timer _ticker;
-
-  /// Exercício escolhido à mão; `null` = o primeiro ainda não concluído.
-  int? _selectedId;
-
-  /// Tempo restante de uma contagem pausada; `null` = não há pausa.
-  Duration? _paused;
 
   /// Último prazo (descanso ou contagem) já tratado: o banco leva um instante para
   /// refletir a transição, e o mesmo prazo não pode dispará-la duas vezes.
@@ -73,17 +68,12 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
         _endRest(detail);
       } else if (due(workout.timerEndsAt)) {
         _handled = workout.timerEndsAt;
-        final current = _current(detail);
+        final current = detail.current;
         if (current != null) _complete(detail, current);
       }
     }
     setState(() {});
   }
-
-  WorkoutEntry? _current(WorkoutDetail detail) =>
-      detail.entries.where((e) => e.link.id == _selectedId).firstOrNull ??
-      detail.entries.where((e) => !e.link.done).firstOrNull ??
-      detail.entries.firstOrNull;
 
   // --- Transições -----------------------------------------------------------
 
@@ -94,27 +84,11 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
     _completing = true;
     try {
       final restEndsAt = await _repo.completeSet(entry.link.id);
-      _paused = null;
       if (restEndsAt == null) {
         await _close(savedId: await _finishAndGetId(detail.workout));
         return;
       }
       await ref.read(notificationsProvider).scheduleRestEnd(restEndsAt);
-      // Exercício concluído: o próximo pendente (em ordem circular) assume a tela.
-      if (mounted && entry.sets.length + 1 >= entry.link.targetSets) {
-        final i = detail.entries.indexOf(entry);
-        final others = [
-          ...detail.entries.skip(i + 1),
-          ...detail.entries.take(i),
-        ];
-        setState(
-          () => _selectedId = others
-              .where((e) => !e.link.done)
-              .firstOrNull
-              ?.link
-              .id,
-        );
-      }
     } finally {
       _completing = false;
     }
@@ -124,9 +98,13 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
   Future<void> _endRest(WorkoutDetail detail) async {
     await _repo.setRestEndsAt(detail.workout.id, null);
     await ref.read(notificationsProvider).cancelRestEnd();
-    final link = _current(detail)?.link;
+    final link = detail.current?.link;
     if (link != null && link.mode == TrackingMode.time) {
-      await _startTimer(detail.workout, Duration(seconds: link.targetSeconds));
+      await _repo.startTimer(
+        detail.workout.id,
+        link.id,
+        Duration(seconds: link.targetSeconds),
+      );
     }
   }
 
@@ -136,28 +114,8 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
     await ref.read(notificationsProvider).scheduleRestEnd(endsAt);
   }
 
-  Future<void> _startTimer(Workout workout, Duration duration) {
-    _paused = null;
-    return _repo.setTimerEndsAt(workout.id, DateTime.now().add(duration));
-  }
-
-  Future<void> _pauseTimer(Workout workout) {
-    setState(() => _paused = workout.timerEndsAt!.difference(DateTime.now()));
-    return _repo.setTimerEndsAt(workout.id, null);
-  }
-
-  /// Zera a contagem (em andamento ou pausada) ao trocar de exercício ou de modo.
-  Future<void> _resetTimer(Workout workout) async {
-    setState(() => _paused = null);
-    if (workout.timerEndsAt != null) {
-      await _repo.setTimerEndsAt(workout.id, null);
-    }
-  }
-
-  Future<void> _select(Workout workout, WorkoutEntry entry) {
-    setState(() => _selectedId = entry.link.id);
-    return _resetTimer(workout);
-  }
+  Future<void> _select(Workout workout, WorkoutEntry entry) =>
+      _repo.selectExercise(workout.id, entry.link.id);
 
   Future<void> _step(WorkoutDetail detail, WorkoutEntry current, int delta) {
     final entries = detail.entries;
@@ -172,7 +130,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
   Future<void> _selectMode(Workout workout, WorkoutEntry entry) async {
     final mode = await _showSelectModeSheet(context, entry.link.mode);
     if (mode == null || mode == entry.link.mode) return;
-    await _resetTimer(workout);
+    await _select(workout, entry); // zera a contagem
     await _repo.setTargets(entry.link.id, mode: mode);
   }
 
@@ -197,10 +155,11 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
 
   Future<void> _removeExercise(WorkoutEntry entry) async {
     if (entry.sets.isNotEmpty &&
-        !await _confirm(
-          'Remover ${entry.exercise.name}?',
-          'As ${entry.sets.length} séries registradas serão apagadas.',
-          'Remover',
+        !await confirm(
+          context,
+          title: 'Remover ${entry.exercise.name}?',
+          message: 'As ${entry.sets.length} séries registradas serão apagadas.',
+          action: 'Remover',
         )) {
       return;
     }
@@ -208,10 +167,12 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
   }
 
   Future<void> _finish(WorkoutDetail detail) async {
-    if (!await _confirm(
-      'Finalizar treino?',
-      '${detail.totalSets} séries registradas em ${detail.entries.where((e) => e.sets.isNotEmpty).length} exercícios.',
-      'Finalizar',
+    if (!await confirm(
+      context,
+      title: 'Finalizar treino?',
+      message:
+          '${detail.totalSets} séries registradas em ${detail.entries.where((e) => e.sets.isNotEmpty).length} exercícios.',
+      action: 'Finalizar',
     )) {
       return;
     }
@@ -230,36 +191,24 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
     return workout.id;
   }
 
-  Future<bool> _explainHealthConnect() async =>
-      await showDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: const Text('Enviar treinos ao Health Connect?'),
-          content: const Text(
-            'O Gym Bud pode gravar cada treino finalizado (início, fim e tipo: '
-            'musculação) no Health Connect, para que outros apps, como o Manager, '
-            'o vejam. Nada é lido, e você pode revogar a qualquer momento nas '
-            'configurações do Health Connect.',
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: const Text('Agora não'),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(context, true),
-              child: const Text('Permitir'),
-            ),
-          ],
-        ),
-      ) ??
-      false;
+  Future<bool> _explainHealthConnect() => confirm(
+    context,
+    title: 'Enviar treinos ao Health Connect?',
+    message:
+        'O Gym Bud pode gravar cada treino finalizado (início, fim e tipo: '
+        'musculação) no Health Connect, para que outros apps, como o Manager, '
+        'o vejam. Nada é lido, e você pode revogar a qualquer momento nas '
+        'configurações do Health Connect.',
+    action: 'Permitir',
+    cancel: 'Agora não',
+  );
 
   Future<void> _discard(Workout workout) async {
-    if (!await _confirm(
-      'Descartar treino?',
-      'Nada deste treino vai para o histórico.',
-      'Descartar',
+    if (!await confirm(
+      context,
+      title: 'Descartar treino?',
+      message: 'Nada deste treino vai para o histórico.',
+      action: 'Descartar',
     )) {
       return;
     }
@@ -274,6 +223,10 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
     await notifications.cancelWorkoutRunning();
     if (!mounted) return;
     final navigator = Navigator.of(context);
+    // A contagem pode acabar com uma folha ou diálogo aberto: a troca abaixo tem de
+    // tirar esta tela da pilha, não o que estiver por cima dela.
+    final self = ModalRoute.of(context);
+    navigator.popUntil((route) => route == self || route.isFirst);
     if (savedId != null) {
       await navigator.pushReplacement(
         MaterialPageRoute<void>(
@@ -288,26 +241,6 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
     navigator.popUntil((route) => route.isFirst);
   }
 
-  Future<bool> _confirm(String title, String message, String action) async =>
-      await showDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: Text(title),
-          content: Text(message),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: const Text('Cancelar'),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(context, true),
-              child: Text(action),
-            ),
-          ],
-        ),
-      ) ??
-      false;
-
   /// Lista do treino: pular para um exercício, remover ou adicionar.
   void _showExercises() => showModalBottomSheet<void>(
     context: context,
@@ -316,7 +249,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
       builder: (context, ref, _) {
         final detail = ref.watch(activeWorkoutProvider).value;
         if (detail == null) return const SizedBox.shrink();
-        final current = _current(detail);
+        final current = detail.current;
         return ListView(
           shrinkWrap: true,
           children: [
@@ -364,7 +297,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
     }
     final workout = detail.workout;
     final now = DateTime.now();
-    final current = _current(detail);
+    final current = detail.current;
     final resting = workout.restEndsAt != null && current != null;
     // O descanso antes da primeira série é o "Prepare-se" (início ou reinício).
     final preparing = resting && detail.totalSets == 0;
@@ -446,9 +379,13 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
     final timed = link.mode == TrackingMode.time;
     final running = workout.timerEndsAt != null;
     final total = Duration(seconds: link.targetSeconds);
-    final remaining = workout.timerEndsAt?.difference(now) ?? _paused ?? total;
+    final paused = switch (workout.timerPausedMs) {
+      final ms? => Duration(milliseconds: ms),
+      null => null,
+    };
+    final remaining = workout.timerEndsAt?.difference(now) ?? paused ?? total;
     // Metas só mudam com a contagem parada no início.
-    final idle = !running && _paused == null;
+    final idle = !running && paused == null;
     final doneSets = detail.totalSets;
     final plannedSets = detail.entries.fold(
       0,
@@ -603,8 +540,8 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                   onPressed: !timed
                       ? () => _complete(detail, entry)
                       : running
-                      ? () => _pauseTimer(workout)
-                      : () => _startTimer(workout, remaining),
+                      ? () => _repo.pauseTimer(workout.id)
+                      : () => _repo.startTimer(workout.id, link.id, remaining),
                   child: Icon(
                     !timed
                         ? Icons.check

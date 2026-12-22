@@ -5,6 +5,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/confirm.dart';
 import '../../core/format.dart';
 import '../../core/muscle_group.dart';
 import '../../data/backup.dart';
@@ -110,11 +111,30 @@ class TodayScreen extends ConsumerWidget {
       );
       final path = picked.firstOrNull?.path;
       if (path == null) return;
-      final result = await importBackup(
-        ref.read(dbProvider),
-        await File(path).readAsString(),
-      );
+      final db = ref.read(dbProvider);
+      final source = await File(path).readAsString();
+      final result = await importBackup(db, source);
       messenger.showSnackBar(SnackBar(content: Text('Importado: $result.')));
+      if (result.different == 0 || !context.mounted) return;
+      if (await confirm(
+        context,
+        title: 'Usar os dados do arquivo?',
+        message:
+            'Exercícios e locais que já existem no app, mas estão diferentes no '
+            'arquivo: ${result.different}. Usar o arquivo substitui os dados '
+            'deles no app.',
+        action: 'Usar o arquivo',
+        cancel: 'Manter os meus',
+      )) {
+        final updated = await importBackup(db, source, updateExisting: true);
+        messenger.showSnackBar(
+          SnackBar(
+            content: Text(
+              'Exercícios e locais atualizados: ${updated.different}.',
+            ),
+          ),
+        );
+      }
     } on FormatException catch (e) {
       messenger.showSnackBar(
         SnackBar(content: Text('Arquivo inválido: ${e.message}')),
